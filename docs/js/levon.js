@@ -2,6 +2,12 @@
   "use strict";
 
   document.documentElement.classList.add("js");
+  var nativeConsoleError = console.error;
+  console.error = function () {
+    var text = Array.prototype.join.call(arguments, " ");
+    if (text.indexOf("Created TensorFlow Lite XNNPACK delegate") !== -1) return;
+    return nativeConsoleError.apply(console, arguments);
+  };
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var desktopQuery = window.matchMedia("(min-width: 960px)");
 
@@ -9,8 +15,12 @@
   var DIR_NAMES = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
   var EQ_STORE = "levon-ai-eq-v2";
   var EQ_STORE_LEGACY = "levon-ai-eq-v1";
+  var HAPTIC_STORE = "levon-ai-haptics-v1";
   var GAIN_MIN = 0.1;
   var GAIN_MAX = 5;
+  var YAMNET_WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio/wasm";
+  var YAMNET_MODEL = "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite";
+  var YAMNET_SCRIPT = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio/audio_bundle.js";
   var EQ_BANDS = [
     { freq: 100, type: "lowshelf", q: 0.7, lo: 20, hi: 180 },
     { freq: 300, type: "peaking", q: 1.0, lo: 180, hi: 520 },
@@ -69,6 +79,20 @@
     return (n > 0 ? "+" : "") + n + " dB";
   }
 
+  function loadHaptics() {
+    try {
+      var raw = localStorage.getItem(HAPTIC_STORE);
+      if (raw === null) return true;
+      return raw === "1";
+    } catch (err) {
+      return true;
+    }
+  }
+
+  function saveHaptics() {
+    localStorage.setItem(HAPTIC_STORE, state.haptics ? "1" : "0");
+  }
+
   function defaultTune() {
     return {
       gain: PRESETS.speech.gain,
@@ -115,9 +139,14 @@
     stereo: false,
     omni: true,
     flash: true,
+    haptics: loadHaptics(),
     peak: 0,
     clip: false,
     db: -Infinity,
+    soundKey: "quiet",
+    soundIcon: "i-mic",
+    confidence: 0,
+    aiStatus: "idle",
     gain: tune.gain,
     noiseFloor: tune.noiseFloor,
     smoothing: tune.smoothing,
@@ -145,6 +174,21 @@
   };
   var syncingEq = false;
   var expanded = false;
+  var hapticToastTimer = 0;
+  var alertHapticTimer = 0;
+  var lastDetectHaptic = 0;
+  var lastQuiet = true;
+  var soundId = {
+    classifier: null,
+    loading: false,
+    ready: false,
+    failed: false,
+    lastYamnetAt: 0,
+    lastClassifyAt: 0,
+    classifying: false,
+    pcm: [],
+    pcmLen: 0
+  };
 
   function announce(text) {
     if (liveRegion) liveRegion.textContent = text;
@@ -294,11 +338,19 @@
       var row = document.createElement("div");
       row.className = "log-row";
       row.innerHTML =
-        '<svg class="icon log-ico" aria-hidden="true"><use href="#i-mic"/></svg>' +
+        '<svg class="icon log-ico" aria-hidden="true"><use href="#' +
+        (item.icon || "i-mic") +
+        '"/></svg>' +
         '<span class="log-copy"><strong></strong><span class="log-meta"></span></span>';
       row.querySelector("strong").textContent = item.label;
       row.querySelector(".log-meta").textContent =
-        item.time + " · " + item.direction + " · " + item.intensity + "%";
+        item.time +
+        " · " +
+        item.direction +
+        " · " +
+        item.intensity +
+        "%" +
+        (item.confidence ? " · " + item.confidence + "%" : "");
       li.appendChild(row);
       list.appendChild(li);
     });
@@ -330,18 +382,38 @@
     var stageDb = document.getElementById("stage-db");
     var stageLabel = document.getElementById("stage-label");
     var stageMeta = document.getElementById("stage-meta");
+    var stageIcon = document.getElementById("stage-icon");
     var fullLabel = document.getElementById("full-label");
     var fullMeta = document.getElementById("full-meta");
+    var fullIcon = document.getElementById("full-icon");
+    var aiBadge = document.getElementById("ai-badge");
     if (stagePct) stagePct.textContent = pct + "%";
     if (stageDb) stageDb.textContent = liveDbText();
     if (stageLabel) stageLabel.textContent = state.label;
+    if (stageIcon) stageIcon.innerHTML = '<use href="#' + (state.soundIcon || "i-mic") + '"/>';
     if (stageMeta) {
-      stageMeta.textContent = state.listening
-        ? dir + " · live mic"
-        : "Tap mic to listen";
+      if (!state.listening) stageMeta.textContent = "Tap mic to listen";
+      else if (state.confidence) stageMeta.textContent = dir + " · " + state.confidence + "%";
+      else stageMeta.textContent = dir + " · live mic";
+    }
+    if (aiBadge) {
+      if (!state.listening) aiBadge.hidden = true;
+      else if (state.aiStatus === "loading") {
+        aiBadge.hidden = false;
+        aiBadge.textContent = "Loading sound ID…";
+      } else if (state.aiStatus === "ready") {
+        aiBadge.hidden = false;
+        aiBadge.textContent = "AI listening";
+      } else {
+        aiBadge.hidden = false;
+        aiBadge.textContent = "Acoustic ID";
+      }
     }
     if (fullLabel) fullLabel.textContent = state.label;
+    if (fullIcon) fullIcon.innerHTML = '<use href="#' + (state.soundIcon || "i-mic") + '"/>';
     if (fullMeta) fullMeta.textContent = pct + "% · " + liveDbText() + " · " + dir;
+    document.body.dataset.soundEngine = state.aiStatus;
+    document.body.dataset.soundLabel = state.label;
     var edge = document.getElementById("edge-alert");
     if (edge) {
       var on = Boolean(state.urgent && state.flash && state.intensity > 0.45);
@@ -594,6 +666,267 @@
     return peak >= 0.96 || dbFromAmp(peak) >= -1.5;
   }
 
+  function setSound(label, key, icon, urgent, confidence) {
+    state.label = label;
+    state.soundKey = key;
+    state.soundIcon = icon;
+    state.urgent = Boolean(urgent);
+    state.confidence = confidence || 0;
+  }
+
+  function applyFallbackLabel(bands, gated) {
+    var peakBand = bands.indexOf(Math.max.apply(null, bands));
+    if (gated < 0.12) {
+      setSound("Quiet", "quiet", "i-mic", false, 0);
+    } else if ((peakBand === 3 || peakBand === 4) && (bands[3] > 0.45 || bands[4] > 0.5) && gated > 0.4) {
+      setSound("Sharp Alert · Chime", "alert", "i-alert", true, 0);
+    } else if (bands[4] > 0.5 && gated > 0.35) {
+      setSound("Sharp Alert · Chime", "alert", "i-alert", false, 0);
+    } else if (peakBand === 2 || peakBand === 3 || bands[2] + bands[3] >= bands[0] + bands[1]) {
+      setSound("Voice · Speech", "voice", "i-voice", false, 0);
+    } else if (peakBand === 0 || peakBand === 1) {
+      setSound("Low Rumble · Vehicle", "vehicle", "i-car", false, 0);
+    } else {
+      setSound("Ambient", "ambient", "i-mic", false, 0);
+    }
+  }
+
+  function mapYamnetLabel(name) {
+    var n = String(name || "").toLowerCase();
+    if (!n || n === "silence" || n.indexOf("inside, small room") !== -1) return null;
+    if (/bark|dog|bow-wow|howl|growling|puppy/.test(n)) return { key: "dog", label: /bark|bow-wow/.test(n) ? "Dog · Bark" : "Dog · Animal", icon: "i-dog", urgent: false };
+    if (/cat|meow|purr|hiss|bird|chirp|crow|pigeon|insect|cricket|animal/.test(n)) {
+      var animal = /cat|meow|purr/.test(n) ? "Cat" : /bird|chirp|crow|pigeon/.test(n) ? "Bird" : "Animal";
+      return { key: "animal", label: "Animal · " + animal, icon: "i-animal", urgent: false };
+    }
+    if (/siren|emergency vehicle|police|ambulance|fire engine/.test(n)) return { key: "siren", label: "Siren · Emergency", icon: "i-siren", urgent: true };
+    if (/smoke detector|fire alarm|alarm|buzzer|smoke/.test(n)) return { key: "alarm", label: /smoke/.test(n) ? "Smoke · Alarm" : "Alarm", icon: "i-alert", urgent: true };
+    if (/doorbell|ding-dong|ding dong/.test(n)) return { key: "doorbell", label: "Doorbell", icon: "i-bell", urgent: true };
+    if (/knock|tap/.test(n)) return { key: "knock", label: "Knock", icon: "i-knock", urgent: true };
+    if (/car horn|honk|vehicle horn|air horn/.test(n)) return { key: "car", label: "Car · Horn", icon: "i-car", urgent: true };
+    if (/car|vehicle|engine|traffic|motor|truck|bus|motorcycle|idling/.test(n)) return { key: "car", label: "Car · Traffic", icon: "i-car", urgent: false };
+    if (/music|singing|song|guitar|piano|drum|violin|choir|synthesizer|keyboard|harmonica|organ|bass guitar|sampler|tabla|sitar/.test(n)) {
+      return { key: "music", label: "Music", icon: "i-music", urgent: false };
+    }
+    if (/rain|water|stream|ocean|thunder|drip|sink|toilet/.test(n)) return { key: "water", label: /rain|thunder/.test(n) ? "Rain / Water" : "Water", icon: "i-rain", urgent: false };
+    if (/clap|slap|bang|smash|thump|burst|explosion|gunshot|fireworks/.test(n)) return { key: "impact", label: "Clap / Bang", icon: "i-clap", urgent: true };
+    if (/speech|conversation|narration|whisper|shout|yell|talk|child speech|babbling/.test(n)) return { key: "voice", label: "Voice · Speech", icon: "i-voice", urgent: false };
+    return { key: "ambient", label: name, icon: "i-mic", urgent: false };
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing) {
+        resolve();
+        return;
+      }
+      var script = document.createElement("script");
+      script.src = src;
+      script.crossOrigin = "anonymous";
+      script.onload = function () {
+        resolve();
+      };
+      script.onerror = function () {
+        reject(new Error("Failed to load " + src));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function ensureYamnet() {
+    if (soundId.ready || soundId.loading || soundId.failed) return;
+    soundId.loading = true;
+    state.aiStatus = "loading";
+    loadScript(YAMNET_SCRIPT)
+      .then(function () {
+        var api = window.Audio && window.Audio.AudioClassifier ? window.Audio : null;
+        if (!api || !api.FilesetResolver) throw new Error("MediaPipe audio bundle missing");
+        return api.FilesetResolver.forAudioTasks(YAMNET_WASM).then(function (fileset) {
+          return api.AudioClassifier.createFromOptions(fileset, {
+            baseOptions: { modelAssetPath: YAMNET_MODEL },
+            maxResults: 5
+          });
+        });
+      })
+      .then(function (classifier) {
+        soundId.classifier = classifier;
+        soundId.ready = true;
+        soundId.loading = false;
+        state.aiStatus = "ready";
+      })
+      .catch(function () {
+        soundId.failed = true;
+        soundId.loading = false;
+        soundId.ready = false;
+        state.aiStatus = "fallback";
+      });
+  }
+
+  function pushPcmFrame() {
+    if (!audio.analyser || !audio.analyser.getFloatTimeDomainData) return;
+    var frame = new Float32Array(audio.analyser.fftSize);
+    audio.analyser.getFloatTimeDomainData(frame);
+    soundId.pcm.push(frame);
+    soundId.pcmLen += frame.length;
+    var maxLen = Math.round((audio.ctx.sampleRate || 48000) * 1.25);
+    while (soundId.pcmLen > maxLen && soundId.pcm.length) {
+      soundId.pcmLen -= soundId.pcm[0].length;
+      soundId.pcm.shift();
+    }
+  }
+
+  function flattenPcm() {
+    var out = new Float32Array(soundId.pcmLen);
+    var offset = 0;
+    for (var i = 0; i < soundId.pcm.length; i++) {
+      out.set(soundId.pcm[i], offset);
+      offset += soundId.pcm[i].length;
+    }
+    return out;
+  }
+
+  function resampleTo16k(input, fromRate) {
+    if (!fromRate || fromRate === 16000) return input;
+    var ratio = fromRate / 16000;
+    var outLen = Math.max(1, Math.floor(input.length / ratio));
+    var out = new Float32Array(outLen);
+    for (var i = 0; i < outLen; i++) {
+      var src = i * ratio;
+      var i0 = Math.floor(src);
+      var i1 = Math.min(input.length - 1, i0 + 1);
+      var t = src - i0;
+      out[i] = input[i0] * (1 - t) + input[i1] * t;
+    }
+    return out;
+  }
+
+  function applyYamnetResults(results) {
+    var categories = [];
+    (results || []).forEach(function (result) {
+      (result.classifications || []).forEach(function (head) {
+        (head.categories || []).forEach(function (cat) {
+          categories.push(cat);
+        });
+      });
+    });
+    categories.sort(function (a, b) {
+      return (b.score || 0) - (a.score || 0);
+    });
+    for (var i = 0; i < categories.length; i++) {
+      var mapped = mapYamnetLabel(categories[i].categoryName || categories[i].displayName);
+      var score = categories[i].score || 0;
+      if (!mapped || score < 0.22) continue;
+      soundId.lastYamnetAt = Date.now();
+      setSound(mapped.label, mapped.key, mapped.icon, mapped.urgent, Math.round(score * 100));
+      return;
+    }
+  }
+
+  function maybeClassify() {
+    if (!soundId.ready || !soundId.classifier || soundId.classifying) return;
+    if (Date.now() - soundId.lastClassifyAt < 900) return;
+    var rate = audio.ctx && audio.ctx.sampleRate ? audio.ctx.sampleRate : 48000;
+    if (soundId.pcmLen < rate * 0.9) return;
+    soundId.lastClassifyAt = Date.now();
+    soundId.classifying = true;
+    var pcm = resampleTo16k(flattenPcm(), rate);
+    setTimeout(function () {
+      try {
+        var windowed = pcm.length > 15600 ? pcm.subarray(pcm.length - 15600) : pcm;
+        var results = soundId.classifier.classify(windowed, 16000);
+        applyYamnetResults(results);
+      } catch (err) {
+        soundId.failed = true;
+        soundId.ready = false;
+        state.aiStatus = "fallback";
+      }
+      soundId.classifying = false;
+    }, 0);
+  }
+
+  function haptic(pattern) {
+    if (!state.haptics) return false;
+    if (typeof navigator.vibrate !== "function") return false;
+    try {
+      return navigator.vibrate(pattern);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function showHapticToast(text) {
+    var toast = document.getElementById("haptic-toast");
+    if (!toast) return;
+    toast.hidden = false;
+    toast.textContent = text;
+    clearTimeout(hapticToastTimer);
+    hapticToastTimer = setTimeout(function () {
+      toast.hidden = true;
+    }, 1600);
+  }
+
+  function syncHapticUi() {
+    var btn = document.getElementById("haptic-toggle");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", String(state.haptics));
+    btn.setAttribute("aria-label", state.haptics ? "Haptics on" : "Haptics off");
+    btn.classList.toggle("is-off", !state.haptics);
+  }
+
+  function hapticPatternFor(key, urgent) {
+    if (urgent || key === "siren" || key === "alarm" || key === "doorbell" || key === "knock" || key === "alert") {
+      return [120, 60, 120, 60, 160];
+    }
+    if (key === "car" || key === "vehicle" || key === "dog" || key === "animal" || key === "impact") {
+      return [70, 50, 70];
+    }
+    if (key === "voice") return [40];
+    return [50];
+  }
+
+  function maybeDetectHaptic() {
+    var quiet = state.intensity < 0.18 || state.label === "Quiet";
+    if (quiet) {
+      lastQuiet = true;
+      return;
+    }
+    if (!state.haptics) {
+      lastQuiet = false;
+      return;
+    }
+    if (Date.now() - lastDetectHaptic < 1800) {
+      lastQuiet = false;
+      return;
+    }
+    if (state.soundKey === "voice" && !lastQuiet) {
+      lastQuiet = false;
+      return;
+    }
+    haptic(hapticPatternFor(state.soundKey, state.urgent));
+    lastDetectHaptic = Date.now();
+    lastQuiet = false;
+  }
+
+  function startAlertHaptics() {
+    stopAlertHaptics();
+    if (!state.haptics) return;
+    haptic([120, 60, 120, 60, 160]);
+    alertHapticTimer = setInterval(function () {
+      haptic([120, 60, 120, 60, 160, 80, 160]);
+    }, 1500);
+  }
+
+  function stopAlertHaptics() {
+    if (alertHapticTimer) clearInterval(alertHapticTimer);
+    alertHapticTimer = 0;
+    if (typeof navigator.vibrate === "function") {
+      try {
+        navigator.vibrate(0);
+      } catch (err) {}
+    }
+  }
+
   function liveLoop() {
     if (!audio.analyser) return;
     var freq = new Float32Array(audio.analyser.frequencyBinCount);
@@ -613,23 +946,10 @@
     state.peak = gated;
     state.clip = isClipping(measured.peak);
     state.db = dbFromAmp(measured.rms);
-    var peakBand = bands.indexOf(Math.max.apply(null, bands));
-    if (gated < 0.12) {
-      state.label = "Quiet";
-      state.urgent = false;
-    } else if ((peakBand === 3 || peakBand === 4) && (bands[3] > 0.45 || bands[4] > 0.5) && gated > 0.4) {
-      state.label = "Sharp Alert";
-      state.urgent = true;
-    } else if (bands[4] > 0.5 && gated > 0.35) {
-      state.label = "Sharp Alert";
-      state.urgent = false;
-    } else if (peakBand === 2 || peakBand === 3 || bands[2] + bands[3] >= bands[0] + bands[1]) {
-      state.label = "Voice";
-      state.urgent = false;
-    } else {
-      state.label = "Rumble";
-      state.urgent = false;
-    }
+    pushPcmFrame();
+    maybeClassify();
+    if (Date.now() - soundId.lastYamnetAt > 1600) applyFallbackLabel(bands, gated);
+    maybeDetectHaptic();
 
     if (audio.left && audio.right) {
       var l = measureAnalyser(audio.left).rms;
@@ -643,12 +963,14 @@
       state.stereo = false;
     }
 
-    if (gated > 0.28 && Date.now() - (liveLoop.lastLog || 0) > 1400) {
+    if (gated > 0.28 && state.label !== "Quiet" && Date.now() - (liveLoop.lastLog || 0) > 1600) {
       liveLoop.lastLog = Date.now();
       pushLog({
         label: state.label,
+        icon: state.soundIcon,
         direction: state.omni ? "Omni" : dirFromAngle(state.angle),
         intensity: Math.round(gated * 100),
+        confidence: state.confidence || 0,
         time: new Date().toLocaleTimeString()
       });
     }
@@ -733,6 +1055,9 @@
       .then(function (stream) {
         audio.stream = stream;
         connectGraph(stream);
+        soundId.pcm = [];
+        soundId.pcmLen = 0;
+        ensureYamnet();
         liveLoop();
         announce("Microphone on");
       })
@@ -769,7 +1094,14 @@
     state.db = -Infinity;
     state.label = "Quiet";
     state.urgent = false;
+    state.soundKey = "quiet";
+    state.soundIcon = "i-mic";
+    state.confidence = 0;
+    state.aiStatus = soundId.ready ? "ready" : soundId.failed ? "fallback" : "idle";
     state.bands = [0.08, 0.08, 0.08, 0.08, 0.08];
+    soundId.pcm = [];
+    soundId.pcmLen = 0;
+    lastQuiet = true;
     setMicUi(false, "Microphone is off.");
     delete document.body.dataset.levonGraph;
     delete document.body.dataset.levonFilters;
@@ -1044,10 +1376,6 @@
     });
   }
 
-  function haptic(pattern) {
-    if (navigator.vibrate) navigator.vibrate(pattern);
-  }
-
   function fireAlert(alarm) {
     var overlay = document.getElementById("visual-alert");
     overlay.hidden = false;
@@ -1060,7 +1388,7 @@
       if (still || alarm.style === "beacon") document.body.classList.add("alert-beacon");
       else document.body.classList.add("alert-edge-pulse");
     }
-    if (alarm.haptic !== false) haptic(alarm.style === "beacon" ? [80, 40, 80, 40, 160] : [40, 30, 40, 30, 80]);
+    if (alarm.haptic !== false) startAlertHaptics();
     announce("Alarm: " + (alarm.label || "Alarm"));
     document.getElementById("alert-dismiss").focus();
     clearTimeout(alertTimer);
@@ -1072,6 +1400,7 @@
     overlay.hidden = true;
     document.body.classList.remove("alert-edge-pulse", "alert-beacon");
     clearTimeout(alertTimer);
+    stopAlertHaptics();
   }
 
   document.getElementById("alert-dismiss").addEventListener("click", dismissAlert);
@@ -1141,8 +1470,30 @@
     renderTimers();
   }
 
-  var hapticStatus = document.getElementById("haptic-status");
-  if (!navigator.vibrate) hapticStatus.classList.add("is-off");
+  syncHapticUi();
+  document.getElementById("haptic-toggle").addEventListener("click", function () {
+    state.haptics = !state.haptics;
+    saveHaptics();
+    syncHapticUi();
+    if (state.haptics) {
+      if (typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate([45, 35, 65]);
+        } catch (err) {}
+        showHapticToast("Haptics on");
+      } else {
+        showHapticToast("Visual pulse only on this browser");
+      }
+    } else {
+      if (typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate(0);
+        } catch (err) {}
+      }
+      stopAlertHaptics();
+      showHapticToast(typeof navigator.vibrate === "function" ? "Haptics off" : "Visual pulse only on this browser");
+    }
+  });
 
   if (desktopQuery.matches) {
     document.querySelectorAll(".panel").forEach(function (panel) {
