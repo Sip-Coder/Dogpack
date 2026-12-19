@@ -68,6 +68,32 @@
     }
   }
 
+  /* YouTube: poster facade until the visitor asks to play */
+  var videoPlay = document.getElementById("video-play");
+  var videoFrame = document.getElementById("video-frame");
+
+  function mountVideo() {
+    if (!videoFrame || videoFrame.querySelector("iframe")) return;
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/BEP5ZYDe-u4?autoplay=1&rel=0";
+    iframe.title = "Six Airbags Took My Hearing. Then Came Levon.";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.setAttribute("allowfullscreen", "");
+    videoFrame.replaceChildren(iframe);
+    iframe.focus();
+  }
+
+  if (videoPlay && videoFrame) {
+    videoPlay.addEventListener("click", mountVideo);
+    videoPlay.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        mountVideo();
+      }
+    });
+  }
+
   /* Apple Music: load only when asked, so the first paint stays light */
   var loadMusic = document.getElementById("load-music");
   var musicBox = document.getElementById("music-box");

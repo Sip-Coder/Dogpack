@@ -19,6 +19,7 @@ The site is plain HTML, CSS, and vanilla JavaScript. No build step is required.
 ## What the site includes
 
 - Flipping business-card hero and the pack mission
+- Featured video: Six Airbags Took My Hearing. Then Came Levon.
 - Gabriel’s story from I Can’t Hear the Rain, with Levon’s letter
 - Dog Pack Tees custom printing, quote form, and Stripe payment link
 - 3 Dogs 1 Pack sample gear preview and size chart
