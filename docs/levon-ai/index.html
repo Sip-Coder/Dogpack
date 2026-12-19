@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110E0C">
+  <meta name="description" content="Levon AI — a visual and tactile companion for people who are deaf or hard of hearing. Named for Gabriel St. James’s hearing dog Levon.">
+  <title>Levon AI — Sound made visible</title>
+  <link rel="icon" href="../assets/dpc-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=levon1">
+  <link rel="stylesheet" href="../css/levon.css?v=levon1">
+</head>
+<body class="levon-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="house-tabbar">
+      <div class="wrap house-tabbar-inner">
+        <img class="house-tab-emblem" src="../assets/tees/dpt-mark.svg" alt="" width="28" height="28">
+        <nav class="house-tabs" aria-label="House">
+          <a class="house-tab" href="../">The House</a>
+          <a class="house-tab is-active" href="./" aria-current="page">Levon AI</a>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="../assets/tees/dpt-mark.svg" alt="" width="40" height="40">
+        <span class="brand-name">Levon AI<span class="brand-sub">Sound made visible.</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#compass">Compass</a>
+        <a href="#alarms">Alarms</a>
+        <a href="#story">Story</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-mobile wrap" id="nav-mobile" aria-label="Mobile">
+      <a href="#compass">Compass</a>
+      <a href="#alarms">Alarms</a>
+      <a href="#story">Story</a>
+    </nav>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>LEVON AI · SOUND MADE VISIBLE · HEARING DOG · I CAN'T HEAR THE RAIN · LAS VEGAS, NV · VISUAL ALERTS · TACTILE COMPANION</span>
+      <span>LEVON AI · SOUND MADE VISIBLE · HEARING DOG · I CAN'T HEAR THE RAIN · LAS VEGAS, NV · VISUAL ALERTS · TACTILE COMPANION</span>
+    </div>
+  </div>
+
+  <button type="button" class="compass-dock frame" id="compass-dock" aria-haspopup="dialog" aria-controls="compass-hud" aria-expanded="false" aria-label="Open Audio Awareness Compass">
+    <canvas id="compass-mini" width="168" height="168" aria-hidden="true"></canvas>
+    <span class="compass-dock-meta">
+      <span class="compass-dock-kicker">Audio Compass</span>
+      <span class="compass-dock-label" id="compass-dock-label">Quiet</span>
+      <span class="compass-dock-dir" id="compass-dock-dir">—</span>
+    </span>
+    <span class="compass-dock-bar" aria-hidden="true"><span id="compass-dock-fill"></span></span>
+  </button>
+
+  <div class="edge-alert" id="edge-alert" hidden aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="hero levon-hero" id="top" aria-labelledby="hero-title">
+      <div class="ripple-motif" aria-hidden="true">
+        <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#D4A44C" stroke-width="1.1">
+            <circle cx="200" cy="200" r="28"/>
+            <circle cx="200" cy="200" r="56"/>
+            <circle cx="200" cy="200" r="88"/>
+            <circle cx="200" cy="200" r="124"/>
+            <circle cx="200" cy="200" r="164"/>
+            <circle cx="200" cy="200" r="198"/>
+          </g>
+          <g fill="none" stroke="#8eb8c9" stroke-width="0.7" opacity="0.7">
+            <circle cx="200" cy="200" r="42"/>
+            <circle cx="200" cy="200" r="106"/>
+            <circle cx="200" cy="200" r="180"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wrap levon-hero-grid">
+        <div class="hero-copy">
+          <p class="chapter">06 · Levon AI</p>
+          <p class="eyebrow">Named for Levon · I Can’t Hear the Rain</p>
+          <h1 id="hero-title">When you can’t hear the rain.</h1>
+          <p class="lead">When you can’t hear the doorbell, the siren, or the rain—Levon turns sound into sight and touch.</p>
+          <p>Levon is Gabriel’s hearing dog. This companion is built in his name: a practical visual and tactile workspace for people who are deaf or hard of hearing. Watch the compass. Set a silent alarm. Feel the alert.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#compass">Open the compass</a>
+            <a class="btn" href="#alarms">Set a visual alarm</a>
+          </div>
+        </div>
+        <aside class="levon-hero-card frame">
+          <img class="paw-mark" src="../assets/paw-print.svg" alt="" width="92" height="108">
+          <p class="eyebrow">Hearing-dog companion</p>
+          <h2>Sight and touch, on watch.</h2>
+          <p>A trained hearing dog alerts to the sounds that keep a house safe. Levon AI does the same work on a screen: direction, intensity, and a silent visual alarm you cannot miss.</p>
+          <p class="note">Simulator mode works immediately. Live microphone listening is opt-in.</p>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="stitch">
+
+    <section class="section levon-compass-section" id="compass" aria-labelledby="compass-title">
+      <div class="wrap">
+        <p class="chapter">Audio Awareness Compass</p>
+        <p class="eyebrow">Direction · intensity · frequency</p>
+        <h2 id="compass-title">See where the sound is coming from.</h2>
+        <p class="lead">The compact compass stays in the top-right corner. Tap it to enlarge the HUD. Use the simulator with no permissions, or opt in to live listening.</p>
+
+        <div class="mode-row" role="tablist" aria-label="Compass mode">
+          <button type="button" class="mode-btn" id="mode-sim" role="tab" aria-selected="true" aria-controls="sim-panel">Sound Simulator</button>
+          <button type="button" class="mode-btn" id="mode-live" role="tab" aria-selected="false" aria-controls="live-panel">Live Phone / Mic</button>
+        </div>
+
+        <div class="compass-workspace">
+          <div class="compass-stage frame">
+            <canvas id="compass-stage" width="420" height="420" aria-label="Directional audio radar"></canvas>
+            <p class="compass-stage-readout">
+              <span id="stage-label">Listening for a simulated event</span>
+              <span id="stage-meta">Direction — · Intensity 0%</span>
+            </p>
+          </div>
+
+          <div class="compass-controls">
+            <div id="sim-panel" role="tabpanel" aria-labelledby="mode-sim">
+              <p class="eyebrow">Quick-trigger sounds</p>
+              <div class="sound-grid" id="sound-grid">
+                <button type="button" class="sound-btn" data-sound="doorbell">Doorbell</button>
+                <button type="button" class="sound-btn" data-sound="smoke">Smoke Alarm</button>
+                <button type="button" class="sound-btn" data-sound="siren">Emergency Siren</button>
+                <button type="button" class="sound-btn" data-sound="knock">Knock at Door</button>
+                <button type="button" class="sound-btn" data-sound="bark">Dog Bark</button>
+                <button type="button" class="sound-btn" data-sound="name">Name Called</button>
+                <button type="button" class="sound-btn" data-sound="horn">Car Horn</button>
+                <button type="button" class="sound-btn" data-sound="rain">Rain &amp; Thunder</button>
+              </div>
+              <fieldset class="dir-fieldset">
+                <legend>Compass direction</legend>
+                <div class="dir-grid" id="dir-grid">
+                  <button type="button" class="dir-btn" data-dir="N" aria-pressed="true">N</button>
+                  <button type="button" class="dir-btn" data-dir="NE" aria-pressed="false">NE</button>
+                  <button type="button" class="dir-btn" data-dir="E" aria-pressed="false">E</button>
+                  <button type="button" class="dir-btn" data-dir="SE" aria-pressed="false">SE</button>
+                  <button type="button" class="dir-btn" data-dir="S" aria-pressed="false">S</button>
+                  <button type="button" class="dir-btn" data-dir="SW" aria-pressed="false">SW</button>
+                  <button type="button" class="dir-btn" data-dir="W" aria-pressed="false">W</button>
+                  <button type="button" class="dir-btn" data-dir="NW" aria-pressed="false">NW</button>
+                  <button type="button" class="dir-btn" data-dir="random" aria-pressed="false">Random</button>
+                </div>
+              </fieldset>
+            </div>
+
+            <div id="live-panel" role="tabpanel" aria-labelledby="mode-live" hidden>
+              <p class="eyebrow">Opt-in live listening</p>
+              <p>Live mode uses the Web Audio API. Nothing is recorded or uploaded. The compass reads level, frequency bands, and stereo balance when two channels are available.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-solid" id="mic-start">Start microphone</button>
+                <button type="button" class="btn" id="mic-stop" disabled>Stop microphone</button>
+              </div>
+              <p class="note" id="mic-status">Microphone is off. Simulator mode is ready with zero permissions.</p>
+              <p class="note" id="mic-fallback" hidden>This microphone is mono. Direction is shown as an omnidirectional intensity pulse until a stereo input is available.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section levon-alarms-section" id="alarms" aria-labelledby="alarms-title">
+      <div class="wrap">
+        <p class="chapter">Alarms &amp; Reminders</p>
+        <p class="eyebrow">Visual · haptic · silent</p>
+        <h2 id="alarms-title">A house that flashes instead of ringing.</h2>
+        <p class="lead">Set a time, choose a visual style, and test the alert. When a timer or alarm reaches zero, the screen itself becomes the bell.</p>
+
+        <div class="alarm-layout">
+          <form class="alarm-form card" id="alarm-form">
+            <p class="eyebrow">New alarm</p>
+            <label>Label
+              <input type="text" id="alarm-label" name="label" maxlength="48" required placeholder="Evening medication">
+            </label>
+            <label>Time
+              <input type="time" id="alarm-time" name="time" required>
+            </label>
+            <label>Category
+              <select id="alarm-category" name="category">
+                <option>Wake Up</option>
+                <option>Medication</option>
+                <option>Doorbell Watch</option>
+                <option>Pack Walk</option>
+                <option>Kitchen / Oven</option>
+                <option>Appointment</option>
+              </select>
+            </label>
+            <fieldset class="day-fieldset">
+              <legend>Repeat days</legend>
+              <div class="day-grid" id="alarm-days">
+                <label><input type="checkbox" name="day" value="Sun"> Sun</label>
+                <label><input type="checkbox" name="day" value="Mon" checked> Mon</label>
+                <label><input type="checkbox" name="day" value="Tue" checked> Tue</label>
+                <label><input type="checkbox" name="day" value="Wed" checked> Wed</label>
+                <label><input type="checkbox" name="day" value="Thu" checked> Thu</label>
+                <label><input type="checkbox" name="day" value="Fri" checked> Fri</label>
+                <label><input type="checkbox" name="day" value="Sat"> Sat</label>
+              </div>
+            </fieldset>
+            <label>Visual Alert Style
+              <select id="alarm-style" name="style">
+                <option value="gold">Warm Gold Pulse</option>
+                <option value="beacon">High-Contrast Beacon</option>
+                <option value="rain">Gentle Rain Ripple</option>
+              </select>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="alarm-haptic" name="haptic" checked>
+              Haptic vibration when supported
+            </label>
+            <button type="submit" class="btn btn-solid">Save alarm</button>
+          </form>
+
+          <div class="timer-card card">
+            <p class="eyebrow">Quick visual timers</p>
+            <h3>One-tap countdowns</h3>
+            <div class="timer-quick" id="timer-quick">
+              <button type="button" class="btn" data-mins="5">5m</button>
+              <button type="button" class="btn" data-mins="10">10m</button>
+              <button type="button" class="btn" data-mins="15">15m</button>
+              <button type="button" class="btn" data-mins="30">30m</button>
+            </div>
+            <form class="timer-custom" id="timer-form">
+              <label>Custom minutes
+                <input type="number" id="timer-mins" min="1" max="180" value="2" required>
+              </label>
+              <label>Reminder label
+                <input type="text" id="timer-label" maxlength="48" placeholder="Oven check">
+              </label>
+              <button type="submit" class="btn btn-solid">Start reminder</button>
+            </form>
+            <div class="live-timers" id="live-timers" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="alarm-list-head">
+          <h3>Saved alarms</h3>
+          <p class="note">Stored on this device. Starter examples are ready to test.</p>
+        </div>
+        <div class="alarm-list" id="alarm-list"></div>
+      </div>
+    </section>
+
+    <section class="section levon-story" id="story" aria-labelledby="story-title">
+      <div class="wrap split">
+        <div>
+          <p class="chapter">The rain</p>
+          <p class="eyebrow">I Can’t Hear the Rain</p>
+          <h2 id="story-title">Levon hears what the house cannot say out loud.</h2>
+          <p class="lead">Gabriel lost his hearing when six airbags went off. The first sounds to go were the small ones: rain, a kettle, a knock. Levon is the dog who will bring those sounds back as a nudge, a look, a presence at the door.</p>
+          <p>Levon AI is the same promise in software. It does not replace a hearing dog. It keeps watch in light and vibration until the real Levon is home.</p>
+          <p><a href="../#story">Read Gabriel’s story</a></p>
+        </div>
+        <figure class="frame">
+          <picture>
+            <source srcset="../assets/embroidered-sunset.webp" type="image/webp">
+            <img src="../assets/embroidered-sunset.jpg" alt="Embroidered sunset-road artwork showing a person and dog heading toward the horizon" width="1100" height="469">
+          </picture>
+          <figcaption class="note">A Real Life Begins · Gabriel and the road ahead.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/tees/dpt-mark.svg" alt="" width="44" height="44">
+        <p>Levon AI · The Dog Pack Company · Las Vegas, Nevada</p>
+      </div>
+      <p>Sound made visible. Every dog needs a pack.</p>
+      <p>© <span id="year">2026</span> The Dog Pack Company</p>
+    </div>
+  </footer>
+
+  <div class="hud-backdrop" id="hud-backdrop" hidden></div>
+  <div class="compass-hud frame" id="compass-hud" role="dialog" aria-modal="true" aria-labelledby="hud-title" hidden>
+    <div class="hud-head">
+      <div>
+        <p class="eyebrow">Audio Awareness Compass</p>
+        <h2 id="hud-title">Full-focus radar</h2>
+      </div>
+      <button type="button" class="btn" id="hud-close">Close</button>
+    </div>
+    <div class="hud-grid">
+      <div class="hud-radar">
+        <canvas id="compass-hud-canvas" width="520" height="520" aria-label="Enlarged directional audio radar"></canvas>
+        <canvas id="spectrum-canvas" width="520" height="92" aria-label="Live frequency spectrum"></canvas>
+        <p class="hud-readout">
+          <strong id="hud-label">Quiet</strong>
+          <span id="hud-meta">Direction — · 0 dB · Simulator</span>
+        </p>
+      </div>
+      <div class="hud-side">
+        <label class="slider-row">Sensitivity
+          <input type="range" id="sensitivity" min="10" max="100" value="62">
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="flash-toggle" checked>
+          Urgent-alert visual flash
+        </label>
+        <p class="eyebrow">Simulator</p>
+        <div class="sound-grid compact" id="hud-sound-grid">
+          <button type="button" class="sound-btn" data-sound="doorbell">Doorbell</button>
+          <button type="button" class="sound-btn" data-sound="smoke">Smoke Alarm</button>
+          <button type="button" class="sound-btn" data-sound="siren">Emergency Siren</button>
+          <button type="button" class="sound-btn" data-sound="knock">Knock at Door</button>
+          <button type="button" class="sound-btn" data-sound="bark">Dog Bark</button>
+          <button type="button" class="sound-btn" data-sound="name">Name Called</button>
+          <button type="button" class="sound-btn" data-sound="horn">Car Horn</button>
+          <button type="button" class="sound-btn" data-sound="rain">Rain &amp; Thunder</button>
+        </div>
+        <div class="dir-grid compact" id="hud-dir-grid">
+          <button type="button" class="dir-btn" data-dir="N" aria-pressed="true">N</button>
+          <button type="button" class="dir-btn" data-dir="NE" aria-pressed="false">NE</button>
+          <button type="button" class="dir-btn" data-dir="E" aria-pressed="false">E</button>
+          <button type="button" class="dir-btn" data-dir="SE" aria-pressed="false">SE</button>
+          <button type="button" class="dir-btn" data-dir="S" aria-pressed="false">S</button>
+          <button type="button" class="dir-btn" data-dir="SW" aria-pressed="false">SW</button>
+          <button type="button" class="dir-btn" data-dir="W" aria-pressed="false">W</button>
+          <button type="button" class="dir-btn" data-dir="NW" aria-pressed="false">NW</button>
+          <button type="button" class="dir-btn" data-dir="random" aria-pressed="false">Rnd</button>
+        </div>
+        <p class="eyebrow">Sound Event Log</p>
+        <ol class="event-log" id="event-log" aria-live="polite"></ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="visual-alert" id="visual-alert" hidden role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-copy">
+    <div class="alert-card frame">
+      <p class="eyebrow" id="alert-kicker">Visual alert</p>
+      <h2 id="alert-title">Alarm</h2>
+      <p id="alert-copy">A silent visual alarm is firing.</p>
+      <button type="button" class="btn btn-solid" id="alert-dismiss">Dismiss alert</button>
+    </div>
+  </div>
+
+  <div class="sr-live" id="sr-live" aria-live="assertive"></div>
+
+  <script src="../js/levon.js?v=levon1"></script>
+</body>
+</html>

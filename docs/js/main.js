@@ -354,7 +354,7 @@
 
   function pictureMarkup(slug, alt, extraClass) {
     var base = "assets/products/" + slug;
-    var bust = "?v=breeds2";
+    var bust = "?v=levon1";
     return (
       '<picture class="' +
       extraClass +
