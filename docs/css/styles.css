@@ -813,13 +813,34 @@ button.btn {
   font-size: 28px;
 }
 
+.shirt-card {
+  padding: 0 0 24px;
+  overflow: hidden;
+}
+
+.shirt-card > :not(.tee-art) {
+  margin-left: 24px;
+  margin-right: 24px;
+}
+
 .tee-art {
-  height: 160px;
-  display: grid;
-  place-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
   background: #1a2421;
-  border-radius: 14px;
-  margin-bottom: 14px;
+  margin: 0 0 16px;
+}
+
+.tee-art picture,
+.tee-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tee-art img {
+  object-fit: cover;
+  object-position: center top;
+  max-width: none;
 }
 
 .popular {
@@ -984,16 +1005,29 @@ button.btn {
 }
 
 .product-art {
-  height: 150px;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
   border-radius: 14px;
   background: #2a1c18;
-  display: grid;
-  place-items: center;
 }
 
-.product-art svg {
-  width: 110px;
-  height: 110px;
+.product-art picture,
+.product-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-art img {
+  object-fit: cover;
+  max-width: none;
+  transform: scale(1);
+  transition: transform 0.35s ease;
+}
+
+.product:hover .product-art img,
+.product:focus-within .product-art img {
+  transform: scale(1.06);
 }
 
 .sample-tag {
@@ -1308,5 +1342,12 @@ button.btn {
   .pack-walk img,
   .pack-walk svg {
     transition: none;
+  }
+
+  .product-art img,
+  .product:hover .product-art img,
+  .product:focus-within .product-art img {
+    transition: none;
+    transform: none;
   }
 }
