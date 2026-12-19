@@ -691,14 +691,20 @@
     }
   }
 
+  function isExplicitDogLabel(name) {
+    return /\b(bark|dog|dogs|howl|bow-wow|bow wow)\b/.test(name);
+  }
+
+  function isIgnoredAnimalLabel(name) {
+    if (isExplicitDogLabel(name)) return false;
+    return /animal|pig|oink|livestock|farm animal|wild animal|bird|cat|insect|frog|domestic|pets|grunt|snort|meow|purr|hiss|chirp|crow|pigeon|cricket|puppy|growl|cattle|cow|horse|sheep|goat|chicken|rooster|owl|mosquito|bee|wolf|rodent|turkey|duck|goose|whale/.test(name);
+  }
+
   function mapYamnetLabel(name) {
     var n = String(name || "").toLowerCase();
     if (!n || n === "silence" || n.indexOf("inside, small room") !== -1) return null;
-    if (/bark|dog|bow-wow|howl|growling|puppy/.test(n)) return { key: "dog", label: /bark|bow-wow/.test(n) ? "Dog · Bark" : "Dog · Animal", icon: "i-dog", urgent: false };
-    if (/cat|meow|purr|hiss|bird|chirp|crow|pigeon|insect|cricket|animal/.test(n)) {
-      var animal = /cat|meow|purr/.test(n) ? "Cat" : /bird|chirp|crow|pigeon/.test(n) ? "Bird" : "Animal";
-      return { key: "animal", label: "Animal · " + animal, icon: "i-animal", urgent: false };
-    }
+    if (isIgnoredAnimalLabel(n)) return null;
+    if (isExplicitDogLabel(n)) return { key: "dog", label: "Dog · Bark", icon: "i-dog", urgent: false, minScore: 0.55 };
     if (/siren|emergency vehicle|police|ambulance|fire engine/.test(n)) return { key: "siren", label: "Siren · Emergency", icon: "i-siren", urgent: true };
     if (/smoke detector|fire alarm|alarm|buzzer|smoke/.test(n)) return { key: "alarm", label: /smoke/.test(n) ? "Smoke · Alarm" : "Alarm", icon: "i-alert", urgent: true };
     if (/doorbell|ding-dong|ding dong/.test(n)) return { key: "doorbell", label: "Doorbell", icon: "i-bell", urgent: true };
@@ -711,7 +717,7 @@
     if (/rain|water|stream|ocean|thunder|drip|sink|toilet/.test(n)) return { key: "water", label: /rain|thunder/.test(n) ? "Rain / Water" : "Water", icon: "i-rain", urgent: false };
     if (/clap|slap|bang|smash|thump|burst|explosion|gunshot|fireworks/.test(n)) return { key: "impact", label: "Clap / Bang", icon: "i-clap", urgent: true };
     if (/speech|conversation|narration|whisper|shout|yell|talk|child speech|babbling/.test(n)) return { key: "voice", label: "Voice · Speech", icon: "i-voice", urgent: false };
-    return { key: "ambient", label: name, icon: "i-mic", urgent: false };
+    return null;
   }
 
   function loadScript(src) {
@@ -816,11 +822,13 @@
     for (var i = 0; i < categories.length; i++) {
       var mapped = mapYamnetLabel(categories[i].categoryName || categories[i].displayName);
       var score = categories[i].score || 0;
-      if (!mapped || score < 0.22) continue;
+      var minScore = mapped && mapped.minScore ? mapped.minScore : 0.22;
+      if (!mapped || score < minScore) continue;
       soundId.lastYamnetAt = Date.now();
       setSound(mapped.label, mapped.key, mapped.icon, mapped.urgent, Math.round(score * 100));
       return;
     }
+    soundId.lastYamnetAt = 0;
   }
 
   function maybeClassify() {
@@ -878,7 +886,7 @@
     if (urgent || key === "siren" || key === "alarm" || key === "doorbell" || key === "knock" || key === "alert") {
       return [120, 60, 120, 60, 160];
     }
-    if (key === "car" || key === "vehicle" || key === "dog" || key === "animal" || key === "impact") {
+    if (key === "car" || key === "vehicle" || key === "dog" || key === "impact") {
       return [70, 50, 70];
     }
     if (key === "voice") return [40];
