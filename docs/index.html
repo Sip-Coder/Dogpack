@@ -1,12 +1,599 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogpack</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="description" content="The Dog Pack Company. Every dog needs a pack. A Gabriel St. James company in Las Vegas, Nevada.">
+  <title>The Dog Pack Company — Every dog needs a pack.</title>
+  <link rel="icon" href="assets/dpc-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<h1>Dogpack</h1>
-<p>Coming soon.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/dpc-favicon.svg" alt="" width="40" height="40">
+        <span class="brand-name">The Dog Pack Company<span class="brand-sub">Every dog needs a pack.</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#mission">Mission</a>
+        <a href="#story">Our story</a>
+        <a href="#tees">Tees</a>
+        <a href="#gear">Gear</a>
+        <a href="#keepsakes">Keepsakes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn bag-btn" id="bag-toggle" aria-expanded="false" aria-controls="bag-panel">
+          Bag <span class="bag-count" id="bag-count" aria-live="polite">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-mobile wrap" id="nav-mobile" aria-label="Mobile">
+      <a href="#mission">Mission</a>
+      <a href="#story">Our story</a>
+      <a href="#tees">Tees</a>
+      <a href="#gear">Gear</a>
+      <a href="#keepsakes">Keepsakes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A Gabriel St. James company · Las Vegas, Nevada</p>
+          <h1 id="hero-title">Every dog needs a pack.</h1>
+          <p>The working dog, the family dog, the pretty dog, the ugly dog, the homeless dog. Welcome to Our Pack.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#mission">Read the mission</a>
+            <a class="btn" href="#story">Gabriel’s story</a>
+          </div>
+        </div>
+        <div class="card-stage">
+          <button type="button" class="biz-card" id="card" aria-pressed="false" aria-label="The Dog Pack Company business card. Activate to flip it and read our mission.">
+            <span class="face front">
+              <img src="assets/dpc-card-front.svg" alt="The Dog Pack Company: THE DOG, Levon's gold paw print with Gabriel's GSJ signature, PACK COMPANY" width="1050" height="600">
+            </span>
+            <span class="face back">
+              <img src="assets/dpc-card-back-nopaws.svg" alt="Our mission: The working dog, the family dog, the pretty dog, the ugly dog, the homeless dog. Every dog needs a pack. We're here to celebrate the bond between people and dogs that nobody can explain. I'm Gabriel St. James. Welcome to Our Pack." width="1050" height="600">
+              <svg class="paws" viewBox="0 0 1050 600" aria-hidden="true">
+                <defs>
+                  <path id="levon-paw" d="M1015.5,917.9C1005.5,916.5 988.4,912.6 970.3,907.4C932.4,896.7 921.6,886.4 909.5,850.2C901.4,826.1 896.0,824.0 885.9,841.0C872.2,864.1 851.4,870.8 823.0,861.4C778.1,846.4 765.9,812.3 791.3,772.9C801.7,756.7 810.2,748.2 833.0,731.3C854.0,715.7 861.7,707.0 875.5,682.6C890.8,655.6 929.3,601.9 949.4,579.6C993.9,530.3 1049.5,513.4 1112.8,530.0C1153.2,540.6 1174.9,558.7 1199.8,602.8C1219.2,637.2 1221.5,688.5 1205.8,738.0C1194.6,773.2 1181.6,799.3 1156.5,837.0C1134.4,870.2 1122.5,883.5 1104.6,895.5C1078.7,912.7 1043.0,921.7 1015.5,917.9Z M198.8,869.9C179.8,867.8 155.1,853.8 114.0,822.1C87.4,801.7 60.1,764.1 50.2,734.3C37.1,695.3 37.7,629.7 51.5,578.3C58.5,552.6 73.1,529.6 100.4,501.3C124.6,476.2 141.9,467.8 169.5,467.7C216.5,467.7 261.4,493.3 298.0,541.0C303.2,547.8 315.9,563.9 326.1,576.7C336.4,589.6 353.3,612.1 363.6,626.8C390.3,664.6 395.7,670.7 416.0,686.7C431.7,699.0 436.5,706.5 436.5,719.0C436.5,732.2 431.6,741.0 412.0,762.9C395.3,781.6 389.7,788.7 381.3,801.5C376.6,808.6 371.1,817.0 369.2,820.0C363.3,828.9 351.4,840.1 343.4,844.3C331.7,850.3 327.3,851.1 299.5,852.0C271.0,853.0 268.0,853.5 243.0,862.3C221.7,869.8 212.0,871.5 198.8,869.9Z M783.1,523.5C774.3,521.5 765.6,517.2 751.5,508.0C744.9,503.7 733.9,496.9 727.0,493.0C692.4,472.9 676.3,455.9 659.5,421.5C643.8,389.4 641.2,367.8 647.5,320.5C648.8,310.6 650.8,292.4 652.0,280.0C655.3,243.7 657.6,232.8 670.9,191.4C675.2,177.7 680.7,160.6 683.0,153.4C702.2,92.5 750.3,57.7 815.5,57.5C846.2,57.5 873.2,66.0 902.0,84.8C943.5,111.9 959.8,134.6 965.5,172.9C967.8,188.0 969.0,225.9 968.0,250.5C967.5,262.1 967.1,282.1 967.1,295.1C967.0,323.7 966.0,333.9 961.6,353.5C959.7,361.8 955.6,379.6 952.5,393.2C936.7,463.1 930.0,474.3 888.2,500.9C859.0,519.5 845.5,523.4 806.1,524.5C793.7,524.9 787.9,524.6 783.1,523.5Z M387.0,479.9C376.2,477.8 329.1,451.2 312.2,437.6C292.8,422.1 278.5,394.8 275.0,366.7C273.3,352.7 270.0,293.8 270.0,276.7C270.0,219.9 280.3,180.7 307.5,134.5C315.8,120.4 323.3,110.5 339.2,92.8C374.4,53.5 381.3,49.7 426.0,44.1C486.0,36.6 499.0,39.8 535.0,71.5C566.7,99.4 576.3,115.5 581.9,150.5C583.0,157.7 585.8,174.8 588.1,188.5C592.9,217.2 593.7,233.5 592.3,265.5C591.8,276.5 591.8,291.2 592.3,300.5C594.4,338.1 593.7,348.3 587.4,373.3C586.0,378.7 582.9,393.1 580.4,405.2C574.0,436.6 568.9,447.5 556.6,455.7C543.0,464.9 530.7,464.4 494.0,453.2C453.8,441.0 442.2,442.8 419.1,465.4C403.4,480.6 399.6,482.4 387.0,479.9Z M260.8,1421.1C243.4,1415.5 224.5,1400.1 200.8,1372.2C175.6,1342.6 163.5,1317.1 156.0,1277.5C150.4,1247.9 152.1,1183.3 159.1,1160.5C166.1,1137.4 182.4,1118.9 204.3,1109.1C213.7,1104.9 229.4,1100.0 254.1,1093.6C307.0,1080.0 330.0,1066.4 363.3,1029.0C387.6,1001.8 395.4,994.5 418.1,977.9C431.1,968.4 439.3,960.3 452.3,944.1C468.1,924.6 499.9,888.2 507.3,881.3C516.2,873.0 526.9,865.9 541.0,858.9C576.3,841.3 599.4,835.8 628.0,838.1C675.7,841.9 699.8,859.5 739.3,919.5C762.2,954.4 770.2,974.6 775.0,1009.5C782.5,1064.8 790.2,1077.1 839.2,1111.9C859.8,1126.5 863.5,1129.6 889.9,1155.0C923.2,1186.9 936.8,1203.7 947.1,1225.4C953.6,1239.3 955.4,1247.0 955.4,1260.5C955.4,1283.0 946.5,1300.6 923.6,1323.4C890.4,1356.6 867.7,1365.5 845.1,1354.4C838.5,1351.2 835.5,1348.7 822.0,1335.0C800.8,1313.6 790.9,1306.6 772.8,1300.6C756.5,1295.1 725.5,1290.6 708.7,1291.2C689.2,1291.9 683.6,1296.3 671.0,1321.0C660.8,1341.0 654.1,1348.7 641.9,1354.5C627.7,1361.2 617.2,1361.2 586.9,1354.6C562.8,1349.3 551.0,1350.2 517.3,1359.6C474.7,1371.5 463.1,1371.9 445.0,1362.4C435.3,1357.3 425.9,1348.2 407.0,1325.5C384.3,1298.2 379.1,1294.4 366.1,1295.2C346.0,1296.4 334.3,1312.7 323.9,1354.1C316.6,1383.6 311.2,1397.4 302.7,1408.1C292.3,1421.2 276.5,1426.1 260.8,1421.1Z"/>
+                </defs>
+                <g fill="#F3D6A7">
+                  <use href="#levon-paw" class="paw" style="--i:0;--o:0.13" transform="translate(74.0,535.1) rotate(84.2) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:1;--o:0.139" transform="translate(149.0,541.2) rotate(74.6) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:2;--o:0.149" transform="translate(210.8,498.3) rotate(66.9) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:3;--o:0.158" transform="translate(285.0,484.1) rotate(61.2) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:4;--o:0.167" transform="translate(337.3,429.5) rotate(57.3) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:5;--o:0.176" transform="translate(408.5,405.5) rotate(54.8) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:6;--o:0.186" transform="translate(455.5,346.7) rotate(53.5) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:7;--o:0.195" transform="translate(525.9,319.0) rotate(53.1) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:8;--o:0.204" transform="translate(572.5,259.5) rotate(53.8) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:9;--o:0.214" transform="translate(642.9,233.8) rotate(55.3) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:10;--o:0.223" transform="translate(692.5,177.0) rotate(57.9) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:11;--o:0.232" transform="translate(765.4,157.5) rotate(61.6) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:12;--o:0.241" transform="translate(822.1,107.7) rotate(66.6) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:13;--o:0.251" transform="translate(897.3,101.2) rotate(73.0) scale(0.02614) translate(-628.0,-732.6)"/>
+                  <use href="#levon-paw" class="paw" style="--i:14;--o:0.26" transform="translate(963.4,65.1) rotate(80.5) scale(0.02614) translate(-628.0,-732.6)"/>
+                </g>
+              </svg>
+            </span>
+          </button>
+          <p class="card-hint" id="hint">Tap the card to flip</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mission" id="mission" aria-labelledby="mission-title">
+      <div class="wrap">
+        <p class="eyebrow">Our mission</p>
+        <h2 id="mission-title">Welcome to Our Pack.</h2>
+        <p class="mission-quote">The working dog, the family dog, the pretty dog, the ugly dog, the homeless dog. Every dog needs a pack.</p>
+        <p class="lead">We're here to celebrate the bond between people and dogs that nobody can explain. We want to be a part of it — with good gear, good stories, and the people who make them. At the end of the day, that's all that matters to me. I'm Gabriel St. James. Welcome to Our Pack.</p>
+        <div class="brand-pills" aria-label="The pack">
+          <a class="pill gold" href="#mission">The Dog Pack Company</a>
+          <a class="pill sunset" href="#story">I Can't Hear the Rain</a>
+          <a class="pill tees" href="#tees">Dog Pack Tees</a>
+          <a class="pill gear" href="#gear">3 Dogs 1 Pack</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <p class="eyebrow">I Can't Hear the Rain · A Real Life Begins.</p>
+        <h2 id="story-title">I can’t hear the rain.</h2>
+        <div class="story-art">
+          <picture>
+            <source srcset="assets/sunset-road.webp" type="image/webp">
+            <img src="assets/sunset-road.jpg" alt="A man and dog walk toward the sunset on a road beneath glowing pink, orange, and purple clouds, with the words I Can’t Hear the Rain — A Real Life Begins" width="1280" height="546">
+          </picture>
+        </div>
+        <div class="story-grid">
+          <div class="story-copy">
+            <p class="lead">That’s the small sound that goes first. Then the doorbell, the oven timer, the smoke alarm. Someone calling my name from the other room. Then you don’t hear the phone ring. You don’t realize the details you’re missing in your favorite song. Then most of the world goes quiet, you would think—except for the tinnitus. It never stops.</p>
+            <p>On May 25, 2015, on my way to the WSOP (World Series of Poker), I was crossing the New Bridge over the Mississippi in Louisiana when an 18-wheeler pushed my little Mini Cooper into the outside guardrail. My front tire blew, and the car rolled 3 1/2 times before landing upside down.</p>
+            <p>At the hospital, I was diagnosed with a T3 compression fracture, a burst compression fracture at L1, a cracked sternum, a broken thumb, and a severe traumatic brain injury. The blast of all 6 airbags going off took my hearing.</p>
+            <p>So now, here I am, over a decade later. I have just moved to Las Vegas. I’m flat broke; I have no job, and I’m just now realizing how bad it is. I am turning 62. I can’t hear. I live in constant pain. And because of the TBI, sometimes I wake up unsure of where I am. The only thing I am sure of is… <span class="inner-thought">“I’m alone”</span></p>
+            <p>During my first month here, I realized I can’t hear if someone comes into the house or if the smoke alarm goes off. Hell, I don’t even hear the tea kettle whistling.</p>
+            <p>With my pride in my pocket and my tail between my legs, I went to Health and Welfare. They helped me. They gave me EBT and medical assistance. The wonderful woman behind the desk put her hand on mine and told me, “We’ve got you; you’ll be okay.”</p>
+            <p>I came home and cried. I had a full meltdown alone at two in the morning, with no one to talk to. So I started talking to my AI. It told me what I needed was a hearing service dog. I had never heard of such a thing, so I reached out to Dogs for Better Lives and started my journey to get one.</p>
+            <p>As part of this journey, I’ve seen a regular doctor and an audiologist. I’ve also received guidance about my back and brain injury. Since then, I’ve lost 30 pounds and decided to become a hearing aid specialist.</p>
+            <p>I’ve contacted Nevada Vocational Rehabilitation, hoping they’ll pay for my schooling. And with the help of Dustin Dove and his hearing center, I will have a job!</p>
+            <p>Then, out of nowhere, I received the news from Dogs for Better Lives: I made the cut! I’m on the list to receive a hearing service dog… <span class="inner-thought">“I am not sure I deserve this.”</span></p>
+            <p>So, now I’m in a holding pattern. No date. It could be a day, a week, two years — nobody can tell me, and the not-knowing… well, it sucks.</p>
+            <p>So I’m getting ready. Twelve books stacked by the bed, and I’ll read every one. I’ve printed the handbook and read it twice already. Grass in the backyard. A doggy door cut into the back door for a dog that isn’t here yet. A new vacuum cleaner for hair that doesn’t exist. And a job to get by.</p>
+            <p>I’m building a home for a dog I haven’t met.</p>
+            <p>I’m doing it because there’s nobody else in it. No one to say my name from the next room. No one to notice if I don’t get up all day. No one to make sure I eat, or get out.</p>
+            <p>That’s the part nobody tells you about losing your hearing. The walls move in, and it gets harder and harder to get out.</p>
+            <p>It’ll be the first thing in this house that needs me. The first thing that hears me. I talk out loud, and now someone will hear it.</p>
+            <p>This is the last thing I’ve got — the last chance, the last plan, the last door left open.</p>
+            <p>So I’m doing my part while I wait. Sharing this. Helping Dogs for Better Lives raise money so somebody else can start their own countdown.</p>
+
+            <div class="levon-letter">
+              <img class="paw-mark" src="assets/paw-print.svg" alt="" width="180" height="210">
+              <p class="levon">He’s waiting, and he’s no good at it. He never was. He’s bought the books, cut a hole in the back door, put grass where the rocks were — all of it for a dog he hasn’t met. That’s how he loves. He builds.</p>
+              <p class="levon">Jake, Sadie, and me. We had a good run, and we all left too early, especially me. He still says our names every night before he goes to bed, and talks out loud in an empty kitchen like one of us might answer.</p>
+              <p class="levon">He’s broken and being alone is killing him. Nobody says that part out loud. He doesn’t need fixing. He needs a reason to get up at seven.</p>
+              <p class="levon">So whoever you are, coming next — he built you a home before he ever knew your name. Be good to him. He’s got less left than he lets on.</p>
+              <p class="levon">And don’t worry — I’ll be at the front door to greet you and introduce you to my dad and your new best friend.</p>
+              <p class="levon">We miss you too, Dad.<br>Love, Levon, Jake, Sadie and the rest of the pack.</p>
+            </div>
+
+            <p>My life didn’t restart the moment I got the news. It will start the morning the door opens and I know, without looking, who’s at the door.</p>
+            <p><span class="inner-thought">“I’ve done enough looking back. From here, everything is looking forward —</span></p>
+            <p class="story-ending">A Real Life Begins</p>
+            <p>There’s a song under this. Press play. It says the rest better than I can.</p>
+          </div>
+          <aside class="pack-panel">
+            <div class="card">
+              <strong>A real life begins.</strong>
+              <p class="note">This project brings together Gabriel’s personal story, an upcoming podcast, and his journey toward a hearing assistance dog.</p>
+            </div>
+            <div class="pack-walk" id="pack-walk" aria-hidden="true"></div>
+            <p class="pack-note">Jake, Sadie Ann and Levon</p>
+            <div class="pack-legend">
+              <span>Levon · 60 lb</span>
+              <span>Sadie Ann · 80 lb</span>
+              <span>Jake · 105 lb</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="music" aria-labelledby="music-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">A song for the journey</p>
+          <h2 id="music-title">Waiting for My Real Life to Begin.</h2>
+          <p class="lead">A song Gabriel chose for this next chapter. Press play to listen through Apple Music.</p>
+          <p class="note">Apple Music subscribers can hear the full track; other visitors may hear a preview.</p>
+        </div>
+        <div class="music-box" id="music-box">
+          <div class="music-facade" id="music-facade">
+            <p>Waiting for My Real Life to Begin — Colin Hay</p>
+            <button type="button" class="btn btn-solid" id="load-music">Load the Apple Music player</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="podcast" aria-labelledby="podcast-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">The podcast</p>
+          <h2 id="podcast-title">Stories worth sitting with.</h2>
+          <p class="lead">Gabriel is creating a podcast under the name <em>I Can’t Hear the Rain</em>—a space to share his perspective, talk about what changes with hearing loss, and explore what a new beginning can look like.</p>
+        </div>
+        <div class="show-card">
+          <span class="status-chip">In the works</span>
+          <h3>The first episode is on its way.</h3>
+          <p>Listening links and new episode announcements will be added here when the show is ready to launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hearing-dog" aria-labelledby="hearing-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">A companion for the road ahead</p>
+          <h2 id="hearing-title">More awareness. More confidence. More life together.</h2>
+          <p class="lead">A trained hearing assistance dog can alert a person to important sounds in daily life. Gabriel is working toward this next chapter and sharing the Dogs for Better Lives program with his community.</p>
+          <p><a href="https://dogsforbetterlives.org/hearing-dogs/" target="_blank" rel="noopener noreferrer">Learn about Dogs for Better Lives hearing dogs</a></p>
+        </div>
+        <figure>
+          <picture>
+            <source srcset="assets/embroidered-sunset.webp" type="image/webp">
+            <img src="assets/embroidered-sunset.jpg" alt="Embroidered sunset-road artwork showing a person and dog heading toward the horizon" width="1100" height="469">
+          </picture>
+          <figcaption class="note">The sunset road artwork is part of Gabriel’s “A Real Life Begins” story.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <p class="eyebrow">Be part of the next chapter</p>
+        <h2 id="support-title">Support hearing-dog work and Gabriel’s journey.</h2>
+        <p class="lead">Gabriel is fundraising in connection with Dogs for Better Lives and the path toward a hearing assistance dog. We’ll make the destination of each contribution clear, so supporters know whether they’re giving to the organization or to Gabriel’s personal campaign.</p>
+        <div class="fund-grid">
+          <article class="fund-card">
+            <p class="eyebrow">Support the organization</p>
+            <h3>Dogs for Better Lives</h3>
+            <p>Explore the hearing-dog program, or make a gift through the organization’s official giving page.</p>
+            <a class="btn btn-solid" href="https://support.dogsforbetterlives.org/site/SPageNavigator/give.html" target="_blank" rel="noopener noreferrer">Visit official giving page</a>
+          </article>
+          <article class="fund-card">
+            <p class="eyebrow">Gabriel’s personal fundraiser</p>
+            <h3>Help Gabriel hear the world around him again.</h3>
+            <p>The direct link to Gabriel’s fundraiser will be added here as soon as it’s available.</p>
+            <span class="btn" aria-disabled="true">Fundraiser link coming soon</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tees" id="tees" aria-labelledby="tees-title">
+      <div class="wrap">
+        <p class="eyebrow">Dog Pack Tees · Custom T-shirts · Orders of 24+</p>
+        <h2 id="tees-title">Your design, on 24+ shirts.</h2>
+        <p class="lead">Send us your logo or artwork and we’ll print it on quality tees for your rescue, business, team, event, reunion or club. Tell us what you need and get a free quote.</p>
+        <p class="note">Your artwork · Free proof before we print · Mix sizes S–4XL · Shipped to your door</p>
+        <p>
+          <img src="assets/tees/dpt-logo-full.svg" alt="Dog Pack Tees logo" width="280" height="213">
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#quote">Get a free quote</a>
+          <a class="btn" href="#how">See how it works</a>
+        </div>
+
+        <div class="section-head" id="how" style="margin-top:48px">
+          <p class="eyebrow">How it works</p>
+          <h3>Three simple steps</h3>
+        </div>
+        <div class="step-grid">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3>Send your design</h3>
+            <p>Fill out the quote form and upload your logo or artwork. Tell us how many shirts and which style.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3>Approve your proof</h3>
+            <p>Within 1 business day we email your price and a picture of your shirt. Nothing prints until you say yes.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3>We print &amp; ship</h3>
+            <p>Your shirts are printed in about 14–15 business days after you approve your proof, then shipped to you.</p>
+          </article>
+        </div>
+
+        <div class="section-head" id="shirts" style="margin-top:48px">
+          <p class="eyebrow">Shirt options</p>
+          <h3>Pick your shirt</h3>
+          <p class="lead">Quality name-brand blanks in dozens of colors.</p>
+        </div>
+        <div class="shirt-grid">
+          <article class="card">
+            <div class="tee-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" width="120" height="120"><path d="M70 30L50 38L20 60L36 88L52 78L52 175L148 175L148 78L164 88L180 60L150 38L130 30C124 42 112 48 100 48C88 48 76 42 70 30Z" fill="#9BB09C"/><image href="assets/tees/dpt-mark.svg" x="84" y="70" width="32" height="32"/></svg>
+            </div>
+            <p class="popular">Most popular</p>
+            <h3>Heavyweight Garment-Dyed</h3>
+            <p>Thick ringspun cotton with a soft, broken-in vintage feel.</p>
+            <p class="note">68 colors · Photo coming soon</p>
+          </article>
+          <article class="card">
+            <div class="tee-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" width="120" height="120"><path d="M70 30L50 38L20 60L36 88L52 78L52 175L148 175L148 78L164 88L180 60L150 38L130 30C124 42 112 48 100 48C88 48 76 42 70 30Z" fill="#D9A23A"/><image href="assets/tees/dpt-mark.svg" x="84" y="70" width="32" height="32"/></svg>
+            </div>
+            <h3>Soft Blend Tee</h3>
+            <p>Lightweight cotton/poly blend. Soft, holds its shape.</p>
+            <p class="note">46 colors · Photo coming soon</p>
+          </article>
+          <article class="card">
+            <div class="tee-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" width="120" height="120"><path d="M70 30L50 38L20 60L36 88L52 78L52 175L148 175L148 78L164 88L180 60L150 38L130 30C124 42 112 48 100 48C88 48 76 42 70 30Z" fill="#1F2B44"/><image href="assets/tees/dpt-mark.svg" x="84" y="70" width="32" height="32"/></svg>
+            </div>
+            <h3>Classic Cotton Tee</h3>
+            <p>An everyday unisex tee at our lowest price.</p>
+            <p class="note">Lots of colors · Photo coming soon</p>
+          </article>
+        </div>
+
+        <div class="section-head" id="pricing" style="margin-top:48px">
+          <p class="eyebrow">Pricing</p>
+          <h3>The more you order, the less you pay</h3>
+          <p class="lead">You get an exact price within 1 business day, with a free proof. Bigger orders always cost less per shirt.</p>
+        </div>
+        <div class="price-grid">
+          <article class="card price-card">
+            <p>24–99 shirts</p>
+            <h3>Good</h3>
+            <p>Great for teams and small groups</p>
+          </article>
+          <article class="card price-card featured">
+            <p>100–249 shirts</p>
+            <h3>Better</h3>
+            <p>Our most popular order size</p>
+          </article>
+          <article class="card price-card">
+            <p>250+ shirts</p>
+            <h3>Best</h3>
+            <p>Our lowest price per shirt</p>
+          </article>
+        </div>
+        <p class="note">Extra colors, back prints and larger sizes may add to the price. No separate setup fees: setup is included in your price.</p>
+
+        <div class="section-head" id="pack" style="margin-top:48px">
+          <p class="eyebrow">Our story</p>
+          <h3>Named for the pack</h3>
+        </div>
+        <blockquote class="card">
+          <p>Dog Pack Tees is named for my pack: Jake, Sadie Ann and Levon.</p>
+          <p>Every shirt we print is made in memory of the pack.</p>
+          <p>— Gabriel St. James</p>
+        </blockquote>
+
+        <div class="section-head" id="quote" style="margin-top:48px">
+          <p class="eyebrow">Free quote</p>
+          <h3>Tell us about your shirts</h3>
+          <p class="lead">We'll reply within 1 business day with your price and a free proof. No commitment.</p>
+          <p>Questions? Email us at <a href="mailto:dogpacktees@gmail.com">dogpacktees@gmail.com</a></p>
+        </div>
+        <div class="quote-layout">
+          <div class="card">
+            <img src="assets/tees/dpt-mark.svg" alt="" width="72" height="72">
+            <p>Orders of 24 or more, one design. Mix sizes and colors within that order.</p>
+          </div>
+          <form class="quote-form" action="https://formsubmit.co/dogpacktees@gmail.com" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_subject" value="New quote request from dogpacktees.com">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>Your name<input type="text" name="Name" required autocomplete="name"></label>
+            <label>Email<input type="email" name="email" required autocomplete="email"></label>
+            <label>Phone<input type="tel" name="Phone" autocomplete="tel"></label>
+            <label>How many shirts? (24 minimum)<input type="number" name="How many shirts" min="24" placeholder="24"></label>
+            <label>Shirt style
+              <select name="Shirt style">
+                <option>Heavyweight Garment-Dyed</option>
+                <option>Soft Blend Tee</option>
+                <option>Classic Cotton Tee</option>
+                <option>Not sure, help me choose</option>
+              </select>
+            </label>
+            <label>Where to print
+              <select name="Where to print">
+                <option>Front only</option>
+                <option>Front and back</option>
+                <option>Left chest pocket area</option>
+                <option>Not sure</option>
+              </select>
+            </label>
+            <label>Date you need them by<input type="date" name="Needed by"></label>
+            <label>Upload your artwork<input type="file" name="attachment" accept="image/*,.pdf,.svg,.ai,.eps"></label>
+            <label class="full">Anything else? (shirt colors, size mix, ideas)<textarea name="Notes" rows="4"></textarea></label>
+            <button type="submit">Send my quote request</button>
+          </form>
+        </div>
+
+        <div class="section-head" id="pay" style="margin-top:48px">
+          <p class="eyebrow">Already have your quote?</p>
+          <h3>Pay for your order</h3>
+          <p class="lead">Approved your proof? Enter the amount from your quote and pay securely by card. Payments are handled by Stripe.</p>
+          <a class="btn btn-solid" href="https://buy.stripe.com/9B69AV2Tcgwo75Z3E5cMM00" target="_blank" rel="noopener">Pay for your order</a>
+        </div>
+
+        <div class="faq" id="faq" style="margin-top:48px">
+          <p class="eyebrow">FAQ</p>
+          <h3>Common questions</h3>
+          <details open>
+            <summary>What's the minimum order?</summary>
+            <p>24 shirts with the same design. You can mix sizes and colors within that order.</p>
+          </details>
+          <details>
+            <summary>What kind of artwork do I need?</summary>
+            <p>The best files are PNG, PDF, AI or SVG at high quality. Only have a photo or a sketch? Send it anyway and we'll let you know if it will work.</p>
+          </details>
+          <details>
+            <summary>How long does it take?</summary>
+            <p>About 14–15 business days after you approve your proof, plus shipping. Need them sooner? Rush printing may be available, so tell us your date on the quote form.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>Once you approve your proof, tap <a href="#pay">Pay for your order</a> and enter the amount from your quote. You can pay securely by card through Stripe, and we start printing once your payment comes through.</p>
+          </details>
+          <details>
+            <summary>What if something is wrong with my shirts?</summary>
+            <p>If a printing error means your finished shirts don't match the proof you approved, we'll reprint them free when we determine a reprint is warranted. Just email us at <a href="mailto:dogpacktees@gmail.com">dogpacktees@gmail.com</a> with photos of the problem.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gear" id="gear" aria-labelledby="gear-title">
+      <div class="wrap">
+        <div class="gear-hero">
+          <p class="eyebrow" style="color:#ffe7c2">3 Dogs 1 Pack · Part of The Dog Pack Company</p>
+          <h2 id="gear-title">Clothing off the rack</h2>
+          <p>Featuring Budderick, Dalton Lee &amp; Gareputo</p>
+          <p>Dog apparel and accessories for daily walks and rainy days: collars, leashes, harnesses, bandanas and coats. Part of The Dog Pack Company.</p>
+        </div>
+        <div class="feature-strip">
+          <article class="card"><h3>Sized for every pack</h3><p>XS–XL with a fit guide.</p></article>
+          <article class="card"><h3>Built for walks</h3><p>Reflective stitching on leashes and coats.</p></article>
+          <article class="card"><h3>Easy returns</h3><p>Placeholder policy, to be set by Gabriel.</p></article>
+          <article class="card"><h3>Pack made</h3><p>From the people behind Dog Pack Tees.</p></article>
+        </div>
+
+        <p class="eyebrow">Shop the gear</p>
+        <h3>Sample preview</h3>
+        <p class="lead">These 11 items and prices are a sample preview, not a live catalog. There is no checkout on this page.</p>
+        <div class="filter-row" role="toolbar" aria-label="Filter gear by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="collars" aria-pressed="false">Collars</button>
+          <button type="button" class="filter-btn" data-filter="leashes" aria-pressed="false">Leashes</button>
+          <button type="button" class="filter-btn" data-filter="harnesses" aria-pressed="false">Harnesses</button>
+          <button type="button" class="filter-btn" data-filter="bandanas" aria-pressed="false">Bandanas</button>
+          <button type="button" class="filter-btn" data-filter="apparel" aria-pressed="false">Apparel</button>
+          <button type="button" class="filter-btn" data-filter="accessories" aria-pressed="false">Accessories</button>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="size-table-wrap" id="size-guide">
+          <p class="eyebrow">Find your dog's size</p>
+          <h3>Size chart in inches</h3>
+          <p class="note">Leave room for two fingers. Industry ranges will be swapped for supplier charts.</p>
+          <table class="size-table">
+            <caption class="note" style="text-align:left;margin-bottom:8px">Neck, chest, and back measurements in inches, with typical breeds.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col">Neck</th>
+                <th scope="col">Chest</th>
+                <th scope="col">Back</th>
+                <th scope="col">Typical breeds</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>XS</td><td>8–12</td><td>12–16</td><td>8–11</td><td>Chihuahua, Yorkie</td></tr>
+              <tr><td>S</td><td>10–14</td><td>16–22</td><td>11–14</td><td>Dachshund, Pug</td></tr>
+              <tr><td>M</td><td>14–18</td><td>22–28</td><td>14–18</td><td>Beagle, Cocker Spaniel</td></tr>
+              <tr><td>L</td><td>18–22</td><td>28–34</td><td>18–22</td><td>Lab, Boxer</td></tr>
+              <tr><td>XL</td><td>22–26</td><td>34–40</td><td>22–26</td><td>Shepherd, Great Dane</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section keepsakes" id="keepsakes" aria-labelledby="keep-title">
+      <div class="wrap">
+        <p class="eyebrow">I Can't Hear the Rain · Carry the story with you</p>
+        <h2 id="keep-title">Artwork, magnets, and more.</h2>
+        <p class="lead">The sunset-road design is becoming a keepsake, with magnets and other merchandise in the works. Shop details will appear here when they’re ready.</p>
+        <div class="keep-feature">
+          <div class="keep-art">
+            <div class="magnet">
+              <picture>
+                <source srcset="assets/sunset-magnet.webp" type="image/webp">
+                <img src="assets/sunset-magnet.jpg" alt="Concept preview of a rectangular sunset road magnet with rounded corners" width="623" height="268">
+              </picture>
+            </div>
+          </div>
+          <div class="keep-copy">
+            <p class="eyebrow">Featured design · In development</p>
+            <h3>The Sunset Road Magnet</h3>
+            <p>Gabriel's signature sunset-road artwork, envisioned as a keepsake magnet with softly rounded corners.</p>
+            <span class="status-chip">Coming Soon</span>
+            <p class="note">Concept preview only · Final design, price, and availability to be announced</p>
+          </div>
+        </div>
+        <div class="section-head" style="margin-top:40px">
+          <p class="eyebrow">The collection will grow</p>
+          <h3>More ways to carry the message.</h3>
+          <p class="lead">The magnet is just the beginning. Other merchandise ideas are being explored and will be shared when they're ready.</p>
+        </div>
+        <div class="keep-grid">
+          <article class="card">
+            <p class="note">01 / Ideas in development</p>
+            <h3>Apparel</h3>
+            <p>Wear a reminder that a real life begins.</p>
+            <span class="status-chip">Coming Soon</span>
+          </article>
+          <article class="card">
+            <p class="note">02 / Ideas in development</p>
+            <h3>Coffee Mugs</h3>
+            <p>Start the day with a little hope.</p>
+            <span class="status-chip">Coming Soon</span>
+          </article>
+          <article class="card">
+            <p class="note">03 / Ideas in development</p>
+            <h3>Stickers</h3>
+            <p>Take the journey with you.</p>
+            <span class="status-chip">Coming Soon</span>
+          </article>
+        </div>
+        <div class="split" style="margin-top:36px;align-items:center">
+          <div>
+            <p class="eyebrow">I can't hear the rain</p>
+            <h3>More than merchandise. A story still unfolding.</h3>
+            <p>These keepsakes are inspired by Gabriel's journey through hearing loss, resilience, companionship, and the possibilities ahead. Information about any charitable giving connected to merchandise will be shared once arrangements are confirmed.</p>
+          </div>
+          <picture>
+            <source srcset="assets/ivory-embroidered-logo.webp" type="image/webp">
+            <img src="assets/ivory-embroidered-logo.jpg" alt="Ivory embroidered logo of a man and dog walking away, with the words I Can't Hear the Rain and A Real Life Begins" width="320" height="320" style="width:min(320px,100%);margin-inline:auto;border-radius:16px">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Reach the pack.</h2>
+        <div class="contact-grid">
+          <div>
+            <div class="reach">
+              <span class="reach-card" aria-disabled="true"><small>Call us</small><b>Number coming soon</b></span>
+              <a href="mailto:hello@thedogpackcompany.com"><small>Email us</small><b>hello@thedogpackcompany.com</b></a>
+            </div>
+            <p class="note" style="margin-top:16px">Las Vegas, Nevada</p>
+            <p>Dog Pack Tees questions: <a href="mailto:dogpacktees@gmail.com">dogpacktees@gmail.com</a></p>
+          </div>
+          <div>
+            <h3>Follow along</h3>
+            <p class="lead">Stay connected as Gabriel shares his story, podcast updates, and his journey toward a hearing assistance dog.</p>
+            <div class="social-row" aria-label="I Can't Hear the Rain social platforms">
+              <a href="https://www.instagram.com/areallifebegins/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://www.facebook.com/profile.php?id=61593213784039" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href="https://www.tiktok.com/@areallifebegins" target="_blank" rel="noopener noreferrer">TikTok</a>
+              <a href="https://www.youtube.com/@icantheartherain" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://x.com/ARealLifeBegins" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+            <p class="note" style="margin-top:18px">Dog Pack Tees</p>
+            <div class="social-row" aria-label="Dog Pack Tees social platforms">
+              <a href="https://www.instagram.com/dogpacktees" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://www.tiktok.com/@dogpacktees" target="_blank" rel="noopener noreferrer">TikTok</a>
+              <a href="https://www.facebook.com/dogpacktees" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href="https://x.com/dogpacktees" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="bag-panel" id="bag-panel" hidden>
+    <h3>Sample bag</h3>
+    <p class="note">Preview only. No checkout.</p>
+    <ul id="bag-list"></ul>
+    <button type="button" class="btn" id="bag-close">Close bag</button>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>The Dog Pack Company · A Gabriel St. James company · Las Vegas, Nevada</p>
+      <p>Every dog needs a pack.</p>
+      <p>© <span id="year">2026</span> The Dog Pack Company</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
