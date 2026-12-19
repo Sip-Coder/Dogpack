@@ -199,43 +199,41 @@
 
   /* 3 Dogs 1 Pack sample shop */
   var products = [
-    { id: 1, name: "Everyday nylon collar", price: 18, sizes: ["XS", "S", "M", "L", "XL"], cat: "collars", desc: "Soft webbing, quick-release buckle, D-ring for tags.", art: "collar" },
-    { id: 2, name: "Reflective collar", price: 22, sizes: ["S", "M", "L", "XL"], cat: "collars", desc: "Reflective thread for early and late walks.", art: "collar" },
-    { id: 3, name: "Pack walk leash, 6 ft", price: 26, sizes: ["One size"], cat: "leashes", desc: "Padded handle and sturdy swivel clip.", art: "leash" },
-    { id: 4, name: "Hands-free leash", price: 34, sizes: ["One size"], cat: "leashes", desc: "Wear it around your waist for runs.", art: "leash" },
-    { id: 5, name: "No-pull harness", price: 42, sizes: ["XS", "S", "M", "L", "XL"], cat: "harnesses", desc: "Front and back clips, four adjustment points.", art: "harness" },
-    { id: 6, name: "Pack bandana", price: 14, sizes: ["S", "M", "L"], cat: "bandanas", desc: "Cotton, slides over the collar.", art: "bandana" },
-    { id: 7, name: "Night sky bandana", price: 14, sizes: ["S", "M", "L"], cat: "bandanas", desc: "Matches the Dog Pack Tees night print.", art: "bandana" },
-    { id: 8, name: "Rainy day coat", price: 48, sizes: ["XS", "S", "M", "L", "XL"], cat: "apparel", desc: "Waterproof shell with fleece lining.", art: "coat" },
-    { id: 9, name: "Pack hoodie for dogs", price: 36, sizes: ["XS", "S", "M", "L"], cat: "apparel", desc: "Soft fleece, easy to pull on.", art: "hoodie" },
-    { id: 10, name: "Engraved ID tag", price: 16, sizes: ["One size"], cat: "accessories", desc: "Name and phone engraved on the back (\"PACK\").", art: "tag" },
-    { id: 11, name: "Travel bowl", price: 20, sizes: ["One size"], cat: "accessories", desc: "Collapsible silicone, clips to a bag.", art: "bowl" }
+    { id: 1, name: "Everyday nylon collar", price: 18, sizes: ["XS", "S", "M", "L", "XL"], cat: "collars", desc: "Soft webbing, quick-release buckle, D-ring for tags.", slug: "everyday-nylon-collar", alt: "Warm gold nylon dog collar with a black quick-release buckle and brass D-ring, coiled on a dark studio surface" },
+    { id: 2, name: "Reflective collar", price: 22, sizes: ["S", "M", "L", "XL"], cat: "collars", desc: "Reflective thread for early and late walks.", slug: "reflective-collar", alt: "Deep forest green dog collar with silver reflective stripes and brass buckle and D-ring on a dark studio surface" },
+    { id: 3, name: "Pack walk leash, 6 ft", price: 26, sizes: ["One size"], cat: "leashes", desc: "Padded handle and sturdy swivel clip.", slug: "pack-walk-leash-6ft", alt: "Sunset rust nylon dog leash with a padded handle and brass swivel clip on a dark studio surface" },
+    { id: 4, name: "Hands-free leash", price: 34, sizes: ["One size"], cat: "leashes", desc: "Wear it around your waist for runs.", slug: "hands-free-leash", alt: "Plum padded waist belt with bungee leash and brass swivel clip on a dark studio surface" },
+    { id: 5, name: "No-pull harness", price: 42, sizes: ["XS", "S", "M", "L", "XL"], cat: "harnesses", desc: "Front and back clips, four adjustment points.", slug: "no-pull-harness", alt: "Plum and rust padded no-pull dog harness with brass D-rings and black buckles on a dark studio surface" },
+    { id: 6, name: "Pack bandana", price: 14, sizes: ["S", "M", "L"], cat: "bandanas", desc: "Cotton, slides over the collar.", slug: "pack-bandana", alt: "Sunset rust cotton dog bandana with collar tunnel and small gold paw accent on a dark studio surface" },
+    { id: 7, name: "Night sky bandana", price: 14, sizes: ["S", "M", "L"], cat: "bandanas", desc: "Matches the Dog Pack Tees night print.", slug: "night-sky-bandana", alt: "Midnight navy cotton dog bandana with small gold stars and collar tunnel on a dark studio surface" },
+    { id: 8, name: "Rainy day coat", price: 48, sizes: ["XS", "S", "M", "L", "XL"], cat: "apparel", desc: "Waterproof shell with fleece lining.", slug: "rainy-day-coat", alt: "Deep teal waterproof dog raincoat with a gold stripe and cream fleece lining on a dark studio surface" },
+    { id: 9, name: "Pack hoodie for dogs", price: 36, sizes: ["XS", "S", "M", "L"], cat: "apparel", desc: "Soft fleece, easy to pull on.", slug: "pack-hoodie-for-dogs", alt: "Sunset rust fleece dog hoodie with a warm gold hood on a dark studio surface" },
+    { id: 10, name: "Engraved ID tag", price: 16, sizes: ["One size"], cat: "accessories", desc: "Name and phone engraved on the back (\"PACK\").", slug: "engraved-id-tag", alt: "Round brushed brass dog ID tag on a brass split ring on a dark studio surface" },
+    { id: 11, name: "Travel bowl", price: 20, sizes: ["One size"], cat: "accessories", desc: "Collapsible silicone, clips to a bag.", slug: "travel-bowl", alt: "Collapsible terracotta silicone travel dog bowl with a brass carabiner clip on a dark studio surface" }
   ];
 
-  function artSvg(kind) {
-    var common = 'viewBox="0 0 120 120" aria-hidden="true"';
-    if (kind === "collar") {
-      return '<svg ' + common + '><ellipse cx="60" cy="62" rx="38" ry="22" fill="none" stroke="#eab96a" stroke-width="10"/><rect x="52" y="78" width="16" height="18" rx="3" fill="#c9a764"/></svg>';
-    }
-    if (kind === "leash") {
-      return '<svg ' + common + '><path d="M28 88c18-40 46-52 64-28" fill="none" stroke="#e07a4a" stroke-width="8" stroke-linecap="round"/><circle cx="28" cy="90" r="10" fill="#f3d6a7"/><rect x="84" y="52" width="14" height="10" rx="2" fill="#c9a764"/></svg>';
-    }
-    if (kind === "harness") {
-      return '<svg ' + common + '><path d="M30 40h60v18H30z" fill="#c43d7a"/><path d="M38 58v28h16V58zm28 0v28h16V58z" fill="#e07a4a"/><circle cx="60" cy="48" r="6" fill="#f3d6a7"/></svg>';
-    }
-    if (kind === "bandana") {
-      return '<svg ' + common + '><path d="M20 38h80L60 96z" fill="#5b2d8a"/><circle cx="60" cy="52" r="6" fill="#eab96a"/></svg>';
-    }
-    if (kind === "coat") {
-      return '<svg ' + common + '><path d="M34 34h52l10 18v40H24V52z" fill="#3d6d8a"/><rect x="52" y="34" width="16" height="58" fill="#eab96a"/></svg>';
-    }
-    if (kind === "hoodie") {
-      return '<svg ' + common + '><path d="M40 30c0-10 40-10 40 0v10H40z" fill="#c9a764"/><path d="M28 44h64v46H28z" fill="#a94e35"/><rect x="52" y="58" width="16" height="20" rx="4" fill="#f1e6d9"/></svg>';
-    }
-    if (kind === "tag") {
-      return '<svg ' + common + '><circle cx="60" cy="64" r="28" fill="#c9a764"/><circle cx="60" cy="40" r="6" fill="none" stroke="#f3d6a7" stroke-width="4"/><text x="60" y="70" text-anchor="middle" font-size="12" fill="#1a1210" font-family="sans-serif">PACK</text></svg>';
-    }
-    return '<svg ' + common + '><ellipse cx="60" cy="70" rx="34" ry="16" fill="#e07a4a"/><ellipse cx="60" cy="62" rx="28" ry="12" fill="#f3d6a7"/><rect x="86" y="48" width="10" height="18" rx="3" fill="#c9a764"/></svg>';
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function productPicture(product) {
+    var base = "assets/products/" + product.slug;
+    return (
+      "<picture>" +
+      '<source srcset="' +
+      base +
+      '.webp" type="image/webp">' +
+      '<img src="' +
+      base +
+      '.jpg" alt="' +
+      escapeHtml(product.alt) +
+      '" width="720" height="480" loading="lazy" decoding="async">' +
+      "</picture>"
+    );
   }
 
   var grid = document.getElementById("product-grid");
@@ -260,7 +258,7 @@
         var sizeId = "size-" + p.id;
         cardEl.innerHTML =
           '<div class="product-art">' +
-          artSvg(p.art) +
+          productPicture(p) +
           "</div>" +
           '<p class="sample-tag">Sample preview</p>' +
           "<h3>" +
