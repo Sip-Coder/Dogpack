@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=video2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,22 +103,19 @@
         <h2 id="video-title">Six Airbags Took My Hearing. Then Came Levon.</h2>
         <p class="note video-caption">From the I Can’t Hear the Rain channel.</p>
         <div class="video-frame" id="video-frame">
-          <button type="button" class="video-facade" id="video-play" aria-label="Play video: Six Airbags Took My Hearing. Then Came Levon.">
-            <picture>
-              <source srcset="assets/levon-video-poster.webp" type="image/webp">
-              <img src="assets/levon-video-poster.jpg" alt="" width="1280" height="720">
-            </picture>
-            <span class="video-play-btn" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72L19.12 12 8 5.14z"/></svg>
-            </span>
-          </button>
+          <iframe
+            class="video-embed"
+            src="https://www.youtube.com/embed/BEP5ZYDe-u4?rel=0&amp;playsinline=1"
+            title="Six Airbags Took My Hearing. Then Came Levon."
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
         </div>
         <p class="video-fallback">
           <a href="https://youtu.be/BEP5ZYDe-u4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         </p>
-        <noscript>
-          <p class="note">JavaScript is needed to play the video here. <a href="https://youtu.be/BEP5ZYDe-u4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</p>
-        </noscript>
       </div>
     </section>
 
@@ -619,6 +616,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=video2"></script>
 </body>
 </html>
