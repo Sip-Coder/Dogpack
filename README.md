@@ -25,5 +25,6 @@ The site is plain HTML, CSS, and vanilla JavaScript. No build step is required.
 - 3 Dogs 1 Pack sample gear preview and size chart
 - Keepsakes teaser marked Coming Soon
 - Contact details for Las Vegas, Nevada
+- Levon AI: a hearing-impairment visual and tactile companion at `docs/levon-ai/`
 
 Research notes and original source files live in `reference/` and are not published with the site.
