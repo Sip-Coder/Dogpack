@@ -1252,8 +1252,16 @@ button.btn {
 }
 
 @media (max-width: 640px) {
+  .hero {
+    padding: 28px 0 16px;
+  }
+
   .hero-video {
     padding: 4px 0 56px;
+  }
+
+  .card-hint {
+    margin-top: 10px;
   }
 
   .video-play-btn {
