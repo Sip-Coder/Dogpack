@@ -25,17 +25,108 @@
 
   var DIRS = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
   var DIR_NAMES = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+  var EQ_STORE = "levon-ai-eq-v1";
+  var EQ_BANDS = [
+    { freq: 100, type: "lowshelf", q: 0.7, lo: 20, hi: 180 },
+    { freq: 300, type: "peaking", q: 1.0, lo: 180, hi: 520 },
+    { freq: 1000, type: "peaking", q: 1.0, lo: 520, hi: 1800 },
+    { freq: 3500, type: "peaking", q: 1.1, lo: 1800, hi: 5600 },
+    { freq: 8000, type: "highshelf", q: 0.7, lo: 5600, hi: 12000 }
+  ];
+  var PRESETS = {
+    speech: {
+      label: "Speech Focus",
+      gain: 3,
+      noiseFloor: 0.09,
+      smoothing: 0.55,
+      eq: [-4, -1, 3, 4, 1]
+    },
+    high: {
+      label: "High Sensitivity",
+      gain: 5.5,
+      noiseFloor: 0.06,
+      smoothing: 0.45,
+      eq: [-2, 1, 4, 5, 2]
+    },
+    alarms: {
+      label: "Alarms & Doorbells",
+      gain: 3.5,
+      noiseFloor: 0.08,
+      smoothing: 0.4,
+      eq: [-3, 0, 1, 5, 6]
+    },
+    flat: {
+      label: "Flat",
+      gain: 3,
+      noiseFloor: 0.09,
+      smoothing: 0.55,
+      eq: [0, 0, 0, 0, 0]
+    }
+  };
   var SOUNDS = {
-    doorbell: { label: "Doorbell", intensity: 0.72, urgent: false, bands: [0.18, 0.62, 0.44, 0.7], decay: 1600 },
-    smoke: { label: "Smoke Alarm", intensity: 0.96, urgent: true, bands: [0.12, 0.28, 0.94, 0.55], decay: 2800 },
-    siren: { label: "Emergency Siren", intensity: 0.98, urgent: true, bands: [0.22, 0.5, 0.9, 0.48], decay: 3200 },
-    knock: { label: "Knock at Door", intensity: 0.68, urgent: false, bands: [0.34, 0.4, 0.22, 0.92], decay: 1200 },
-    bark: { label: "Dog Bark", intensity: 0.8, urgent: false, bands: [0.2, 0.7, 0.48, 0.88], decay: 1400 },
-    name: { label: "Name Called", intensity: 0.58, urgent: false, bands: [0.16, 0.86, 0.3, 0.24], decay: 1500 },
-    horn: { label: "Car Horn", intensity: 0.9, urgent: true, bands: [0.28, 0.46, 0.72, 0.8], decay: 1800 },
-    rain: { label: "Rain & Thunder", intensity: 0.64, urgent: false, bands: [0.82, 0.36, 0.2, 0.4], decay: 2600 }
+    doorbell: { label: "Doorbell", intensity: 0.72, urgent: false, bands: [0.16, 0.38, 0.62, 0.74, 0.4], decay: 1600 },
+    smoke: { label: "Smoke Alarm", intensity: 0.96, urgent: true, bands: [0.1, 0.18, 0.3, 0.94, 0.58], decay: 2800 },
+    siren: { label: "Emergency Siren", intensity: 0.98, urgent: true, bands: [0.18, 0.34, 0.52, 0.92, 0.5], decay: 3200 },
+    knock: { label: "Knock at Door", intensity: 0.68, urgent: false, bands: [0.42, 0.36, 0.28, 0.22, 0.86], decay: 1200 },
+    bark: { label: "Dog Bark", intensity: 0.8, urgent: false, bands: [0.22, 0.48, 0.7, 0.46, 0.82], decay: 1400 },
+    name: { label: "Name Called", intensity: 0.58, urgent: false, bands: [0.12, 0.3, 0.88, 0.46, 0.18], decay: 1500 },
+    horn: { label: "Car Horn", intensity: 0.9, urgent: true, bands: [0.24, 0.4, 0.5, 0.74, 0.78], decay: 1800 },
+    rain: { label: "Rain & Thunder", intensity: 0.64, urgent: false, bands: [0.86, 0.48, 0.28, 0.18, 0.34], decay: 2600 }
   };
 
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function dbFromGain(gain) {
+    return 20 * Math.log10(Math.max(gain, 0.0001));
+  }
+
+  function formatDb(db) {
+    var rounded = Math.round(db * 10) / 10;
+    var text = (Math.round(rounded) === rounded ? String(Math.round(rounded)) : rounded.toFixed(1));
+    if (rounded > 0) return "+" + text + " dB";
+    return text + " dB";
+  }
+
+  function formatBandDb(db) {
+    var n = Math.round(db);
+    return (n > 0 ? "+" : "") + n + " dB";
+  }
+
+  function defaultTune() {
+    return {
+      gain: PRESETS.speech.gain,
+      noiseFloor: PRESETS.speech.noiseFloor,
+      smoothing: PRESETS.speech.smoothing,
+      eq: PRESETS.speech.eq.slice(),
+      preset: "speech",
+      noiseCleanup: false
+    };
+  }
+
+  function loadTune() {
+    var tune = defaultTune();
+    try {
+      var raw = JSON.parse(localStorage.getItem(EQ_STORE) || "null");
+      if (!raw || typeof raw !== "object") return tune;
+      if (typeof raw.gain === "number") tune.gain = clamp(raw.gain, 0.5, 8);
+      if (typeof raw.noiseFloor === "number") tune.noiseFloor = clamp(raw.noiseFloor, 0, 0.4);
+      if (typeof raw.smoothing === "number") tune.smoothing = clamp(raw.smoothing, 0.35, 0.9);
+      if (Array.isArray(raw.eq) && raw.eq.length === 5) {
+        tune.eq = raw.eq.map(function (value) {
+          return clamp(Number(value) || 0, -12, 12);
+        });
+      }
+      if (raw.preset === "custom" || PRESETS[raw.preset]) tune.preset = raw.preset;
+      tune.noiseCleanup = Boolean(raw.noiseCleanup);
+    } catch (err) {
+      return defaultTune();
+    }
+    return tune;
+  }
+
+  var tune = loadTune();
   var state = {
     mode: "sim",
     dirKey: "N",
@@ -43,13 +134,22 @@
     intensity: 0,
     label: "Quiet",
     urgent: false,
-    bands: [0.08, 0.08, 0.08, 0.08],
+    bands: [0.08, 0.08, 0.08, 0.08, 0.08],
+    rawBands: [0.08, 0.08, 0.08, 0.08, 0.08],
+    rawIntensity: 0,
     stereo: false,
     omni: true,
-    sensitivity: 0.62,
     flash: true,
     eventUntil: 0,
-    decay: 1200
+    decay: 1200,
+    peak: 0,
+    clip: false,
+    gain: tune.gain,
+    noiseFloor: tune.noiseFloor,
+    smoothing: tune.smoothing,
+    eq: tune.eq.slice(),
+    preset: tune.preset,
+    noiseCleanup: tune.noiseCleanup
   };
 
   var log = [];
@@ -62,10 +162,165 @@
   var backdrop = document.getElementById("hud-backdrop");
   var liveRegion = document.getElementById("sr-live");
   var lastFocus = null;
-  var audio = { ctx: null, stream: null, analyser: null, splitter: null, left: null, right: null, raf: 0 };
+  var audio = {
+    ctx: null,
+    stream: null,
+    source: null,
+    gain: null,
+    filters: [],
+    analyser: null,
+    splitter: null,
+    left: null,
+    right: null,
+    raf: 0
+  };
+  var syncingEq = false;
 
   function announce(text) {
     if (liveRegion) liveRegion.textContent = text;
+  }
+
+  function saveTune() {
+    localStorage.setItem(
+      EQ_STORE,
+      JSON.stringify({
+        gain: state.gain,
+        noiseFloor: state.noiseFloor,
+        smoothing: state.smoothing,
+        eq: state.eq,
+        preset: state.preset,
+        noiseCleanup: state.noiseCleanup
+      })
+    );
+  }
+
+  function presetLabel() {
+    if (state.preset === "custom") return "Custom";
+    return (PRESETS[state.preset] && PRESETS[state.preset].label) || "Speech Focus";
+  }
+
+  function smoothLabel(value) {
+    if (value <= 0.45) return "Snappy";
+    if (value >= 0.75) return "Smooth";
+    return "Balanced";
+  }
+
+  function applyLiveGraph() {
+    if (audio.gain) audio.gain.gain.setTargetAtTime(state.gain, audio.ctx.currentTime, 0.015);
+    if (audio.filters && audio.filters.length) {
+      audio.filters.forEach(function (filter, i) {
+        filter.gain.setTargetAtTime(state.eq[i], audio.ctx.currentTime, 0.02);
+      });
+    }
+    if (audio.analyser) audio.analyser.smoothingTimeConstant = state.smoothing;
+    if (audio.left) audio.left.smoothingTimeConstant = state.smoothing;
+    if (audio.right) audio.right.smoothingTimeConstant = state.smoothing;
+  }
+
+  function eqLinear(db) {
+    return Math.pow(10, db / 20);
+  }
+
+  function processSimBands(rawBands, rawIntensity) {
+    var bands = rawBands.map(function (value, i) {
+      return clamp(value * eqLinear(state.eq[i]) * (state.gain / 3), 0, 1);
+    });
+    var intensity = clamp(rawIntensity * (state.gain / 3), 0, 1);
+    var floor = state.noiseFloor;
+    if (intensity <= floor) intensity = 0;
+    else intensity = (intensity - floor) / (1 - floor);
+    return { bands: bands, intensity: clamp(intensity, 0, 1) };
+  }
+
+  function refreshSimFromTune() {
+    if (state.mode !== "sim" || !state.eventUntil) {
+      if (state.mode === "sim" && !state.eventUntil) {
+        state.bands = [0.08, 0.08, 0.08, 0.08, 0.08];
+      }
+      return;
+    }
+    var processed = processSimBands(state.rawBands, state.rawIntensity);
+    state.bands = processed.bands;
+    state.intensity = processed.intensity;
+    state.peak = processed.intensity;
+    state.clip = processed.intensity >= 0.98;
+  }
+
+  function syncEqBoard() {
+    syncingEq = true;
+    document.querySelectorAll("[data-eq-gain]").forEach(function (input) {
+      input.value = String(state.gain);
+      input.setAttribute("aria-valuenow", String(state.gain));
+    });
+    document.querySelectorAll("[data-eq-gate]").forEach(function (input) {
+      input.value = String(Math.round(state.noiseFloor * 100));
+    });
+    document.querySelectorAll("[data-eq-smooth]").forEach(function (input) {
+      input.value = String(state.smoothing);
+    });
+    document.querySelectorAll("[data-eq-cleanup]").forEach(function (input) {
+      input.checked = state.noiseCleanup;
+    });
+    document.querySelectorAll("[data-eq-band]").forEach(function (input) {
+      var idx = Number(input.getAttribute("data-eq-band"));
+      input.value = String(Math.round(state.eq[idx]));
+    });
+    document.querySelectorAll("[data-eq-db]").forEach(function (node) {
+      var idx = Number(node.getAttribute("data-eq-db"));
+      node.textContent = formatBandDb(state.eq[idx]);
+    });
+    document.querySelectorAll("[data-eq-gain-readout]").forEach(function (node) {
+      node.textContent = state.gain.toFixed(1) + "× · " + formatDb(dbFromGain(state.gain));
+    });
+    document.querySelectorAll("[data-eq-gate-readout]").forEach(function (node) {
+      node.textContent = Math.round(state.noiseFloor * 100) + "%";
+    });
+    document.querySelectorAll("[data-eq-smooth-readout]").forEach(function (node) {
+      node.textContent = state.smoothing.toFixed(2) + " · " + smoothLabel(state.smoothing);
+    });
+    document.querySelectorAll("[data-eq-preset-label]").forEach(function (node) {
+      node.textContent = presetLabel();
+    });
+    document.querySelectorAll(".eq-preset").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.preset === state.preset));
+    });
+    syncingEq = false;
+    updatePeakMeters();
+  }
+
+  function updatePeakMeters() {
+    var pct = Math.round(clamp(state.peak, 0, 1) * 100);
+    document.querySelectorAll("[data-eq-peak-fill]").forEach(function (node) {
+      node.style.width = pct + "%";
+    });
+    document.querySelectorAll("[data-eq-peak-readout]").forEach(function (node) {
+      node.textContent = pct + "%";
+    });
+    document.querySelectorAll("[data-eq-clip]").forEach(function (node) {
+      node.hidden = !state.clip;
+    });
+    document.querySelectorAll("[data-eq-level]").forEach(function (node) {
+      var idx = Number(node.getAttribute("data-eq-level"));
+      var level = clamp(state.bands[idx] || 0, 0, 1);
+      node.style.height = Math.round(level * 144) + "px";
+    });
+  }
+
+  function markCustom() {
+    state.preset = "custom";
+  }
+
+  function applyPreset(name) {
+    var preset = PRESETS[name] || PRESETS.speech;
+    state.gain = preset.gain;
+    state.noiseFloor = preset.noiseFloor;
+    state.smoothing = preset.smoothing;
+    state.eq = preset.eq.slice();
+    state.preset = PRESETS[name] ? name : "speech";
+    applyLiveGraph();
+    refreshSimFromTune();
+    saveTune();
+    syncEqBoard();
   }
 
   function dirFromAngle(angle) {
@@ -160,6 +415,7 @@
       edge.hidden = !on;
       edge.className = "edge-alert" + (on ? " is-on " + edgeClass(state.angle) : "");
     }
+    updatePeakMeters();
   }
 
   function sizeCanvas(canvas) {
@@ -283,15 +539,15 @@
     var w = sized.w;
     var h = sized.h;
     ctx.clearRect(0, 0, w, h);
-    var labels = ["Low", "Voice", "Alert", "Transient"];
-    var gap = 10;
-    var barW = (w - gap * 5) / 4;
+    var labels = ["100", "300", "1k", "3.5k", "8k"];
+    var gap = 8;
+    var barW = (w - gap * 6) / 5;
     state.bands.forEach(function (value, i) {
       var x = gap + i * (barW + gap);
       var bh = Math.max(6, value * (h - 28));
       ctx.fillStyle = "#2a221c";
       ctx.fillRect(x, 8, barW, h - 28);
-      ctx.fillStyle = i === 2 ? "#b85d3b" : "#d4a44c";
+      ctx.fillStyle = i === 3 || i === 4 ? "#b85d3b" : "#d4a44c";
       ctx.fillRect(x, h - 20 - bh, barW, bh);
       ctx.fillStyle = "#f3d6a7";
       ctx.font = "10px JetBrains Mono, monospace";
@@ -316,10 +572,15 @@
     if (!sound) return;
     var dir = resolveDirection();
     state.angle = dir.angle;
-    state.intensity = sound.intensity;
+    state.rawIntensity = sound.intensity;
+    state.rawBands = sound.bands.slice();
+    var processed = processSimBands(state.rawBands, state.rawIntensity);
+    state.intensity = processed.intensity;
+    state.bands = processed.bands;
+    state.peak = processed.intensity;
+    state.clip = processed.intensity >= 0.98;
     state.label = sound.label;
     state.urgent = sound.urgent;
-    state.bands = sound.bands.slice();
     state.omni = false;
     state.eventUntil = Date.now() + sound.decay;
     state.decay = sound.decay;
@@ -327,7 +588,7 @@
     pushLog({
       label: sound.label,
       direction: dir.key,
-      intensity: Math.round(sound.intensity * 100),
+      intensity: Math.round(state.intensity * 100),
       time: now.toLocaleTimeString()
     });
     announce(sound.label + " from " + dir.key);
@@ -346,13 +607,21 @@
     if (state.mode === "sim" && state.eventUntil) {
       var left = state.eventUntil - Date.now();
       if (left <= 0) {
-    state.intensity = 0;
-    state.label = "Quiet";
+        state.intensity = 0;
+        state.rawIntensity = 0;
+        state.peak = 0;
+        state.clip = false;
+        state.label = "Quiet";
         state.urgent = false;
-        state.bands = [0.08, 0.08, 0.08, 0.08];
+        state.bands = [0.08, 0.08, 0.08, 0.08, 0.08];
+        state.rawBands = [0.08, 0.08, 0.08, 0.08, 0.08];
         state.eventUntil = 0;
       } else {
-        state.intensity = Math.max(0, state.intensity * 0.985);
+        state.rawIntensity = Math.max(0, state.rawIntensity * 0.985);
+        var processed = processSimBands(state.rawBands, state.rawIntensity);
+        state.intensity = processed.intensity;
+        state.bands = processed.bands;
+        state.peak = processed.intensity;
       }
     }
     if (still) {
@@ -368,6 +637,7 @@
     backdrop.hidden = false;
     dock.setAttribute("aria-expanded", "true");
     document.getElementById("hud-close").focus();
+    syncEqBoard();
     drawRadar(hudCanvas, true);
     drawSpectrum();
   }
@@ -422,52 +692,102 @@
     setMode("live");
   });
 
-  function classifyBands(freq, sampleRate) {
+  function configureAnalyser(analyser) {
+    analyser.fftSize = 2048;
+    analyser.minDecibels = -95;
+    analyser.maxDecibels = -20;
+    analyser.smoothingTimeConstant = state.smoothing;
+  }
+
+  function classifyBands(freq, sampleRate, analyser) {
     var nyquist = sampleRate / 2;
     var bins = freq.length;
+    var minDb = analyser.minDecibels;
+    var maxDb = analyser.maxDecibels;
     function energy(lo, hi) {
       var start = Math.floor((lo / nyquist) * bins);
       var end = Math.min(bins - 1, Math.ceil((hi / nyquist) * bins));
-      var sum = 0;
-      var count = 0;
+      var peakDb = -Infinity;
       for (var i = start; i <= end; i++) {
-        sum += freq[i];
-        count++;
+        if (freq[i] > peakDb) peakDb = freq[i];
       }
-      return count ? sum / count / 255 : 0;
+      if (!isFinite(peakDb)) return 0;
+      return clamp((peakDb - minDb) / (maxDb - minDb), 0, 1);
     }
-    return [energy(20, 250), energy(250, 2000), energy(2000, 8000), energy(4000, 12000)];
+    return EQ_BANDS.map(function (band) {
+      return energy(band.lo, band.hi);
+    });
   }
 
-  function rmsFromAnalyser(analyser) {
-    var data = new Uint8Array(analyser.fftSize);
-    analyser.getByteTimeDomainData(data);
-    var sum = 0;
-    for (var i = 0; i < data.length; i++) {
-      var v = (data[i] - 128) / 128;
-      sum += v * v;
+  function measureAnalyser(analyser) {
+    var rms = 0;
+    var peak = 0;
+    if (analyser.getFloatTimeDomainData) {
+      var data = new Float32Array(analyser.fftSize);
+      analyser.getFloatTimeDomainData(data);
+      var sum = 0;
+      for (var i = 0; i < data.length; i++) {
+        var v = data[i];
+        sum += v * v;
+        var a = Math.abs(v);
+        if (a > peak) peak = a;
+      }
+      rms = Math.sqrt(sum / data.length);
+    } else {
+      var bytes = new Uint8Array(analyser.fftSize);
+      analyser.getByteTimeDomainData(bytes);
+      var byteSum = 0;
+      for (var j = 0; j < bytes.length; j++) {
+        var n = (bytes[j] - 128) / 128;
+        byteSum += n * n;
+        var mag = Math.abs(n);
+        if (mag > peak) peak = mag;
+      }
+      rms = Math.sqrt(byteSum / bytes.length);
     }
-    return Math.sqrt(sum / data.length);
+    return { rms: rms, peak: peak };
+  }
+
+  function perceptualLevel(rms) {
+    var db = 20 * Math.log10(Math.max(rms, 1e-7));
+    var minDb = -50;
+    var maxDb = -10;
+    var norm = clamp((db - minDb) / (maxDb - minDb), 0, 1);
+    var floor = state.noiseFloor;
+    if (norm <= floor) return 0;
+    var gated = (norm - floor) / (1 - floor);
+    return clamp(Math.pow(gated, 0.82), 0, 1);
   }
 
   function liveLoop() {
     if (!audio.analyser) return;
-    var freq = new Uint8Array(audio.analyser.frequencyBinCount);
-    audio.analyser.getByteFrequencyData(freq);
-    var bands = classifyBands(freq, audio.ctx.sampleRate);
-    var level = rmsFromAnalyser(audio.analyser);
-    var gated = Math.min(1, Math.max(0, (level - 0.02) * (1.4 + state.sensitivity * 2.2)));
+    var freq = new Float32Array(audio.analyser.frequencyBinCount);
+    if (audio.analyser.getFloatFrequencyData) audio.analyser.getFloatFrequencyData(freq);
+    else {
+      var bytes = new Uint8Array(audio.analyser.frequencyBinCount);
+      audio.analyser.getByteFrequencyData(bytes);
+      for (var i = 0; i < bytes.length; i++) {
+        freq[i] = audio.analyser.minDecibels + (bytes[i] / 255) * (audio.analyser.maxDecibels - audio.analyser.minDecibels);
+      }
+    }
+    var bands = classifyBands(freq, audio.ctx.sampleRate, audio.analyser);
+    var measured = measureAnalyser(audio.analyser);
+    var gated = perceptualLevel(measured.rms);
     state.bands = bands;
     state.intensity = gated;
-    var peak = bands.indexOf(Math.max.apply(null, bands));
-    if (gated < 0.12) state.label = "Quiet";
-    else if (peak === 2 && bands[2] > 0.45) {
+    state.peak = clamp(Math.max(measured.peak, gated), 0, 1);
+    state.clip = measured.peak >= 0.98;
+    var peakBand = bands.indexOf(Math.max.apply(null, bands));
+    if (gated < 0.12) {
+      state.label = "Quiet";
+      state.urgent = false;
+    } else if ((peakBand === 3 || peakBand === 4) && (bands[3] > 0.45 || bands[4] > 0.5) && gated > 0.4) {
       state.label = "High alert / alarm";
       state.urgent = true;
-    } else if (bands[3] > 0.5 && gated > 0.35) {
+    } else if (bands[4] > 0.5 && gated > 0.35) {
       state.label = "Sharp transient";
       state.urgent = false;
-    } else if (peak === 1) {
+    } else if (peakBand === 2 || peakBand === 3 || bands[2] + bands[3] >= bands[0] + bands[1]) {
       state.label = "Voice / call";
       state.urgent = false;
     } else {
@@ -476,8 +796,8 @@
     }
 
     if (audio.left && audio.right) {
-      var l = rmsFromAnalyser(audio.left);
-      var r = rmsFromAnalyser(audio.right);
+      var l = measureAnalyser(audio.left).rms;
+      var r = measureAnalyser(audio.right).rms;
       var pan = (r - l) / (r + l + 0.0001);
       state.angle = 90 + pan * 80;
       state.omni = false;
@@ -499,40 +819,82 @@
     audio.raf = requestAnimationFrame(liveLoop);
   }
 
+  function micConstraints() {
+    var cleanup = Boolean(state.noiseCleanup);
+    return {
+      audio: {
+        echoCancellation: cleanup,
+        noiseSuppression: cleanup,
+        autoGainControl: cleanup,
+        channelCount: { ideal: 2 }
+      },
+      video: false
+    };
+  }
+
+  function connectGraph(stream) {
+    audio.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.ctx.state === "suspended") audio.ctx.resume();
+    audio.source = audio.ctx.createMediaStreamSource(stream);
+    audio.gain = audio.ctx.createGain();
+    audio.gain.gain.value = state.gain;
+    audio.filters = EQ_BANDS.map(function (band, i) {
+      var filter = audio.ctx.createBiquadFilter();
+      filter.type = band.type;
+      filter.frequency.value = band.freq;
+      filter.Q.value = band.q;
+      filter.gain.value = state.eq[i];
+      return filter;
+    });
+    audio.analyser = audio.ctx.createAnalyser();
+    configureAnalyser(audio.analyser);
+
+    audio.source.connect(audio.gain);
+    var node = audio.gain;
+    audio.filters.forEach(function (filter) {
+      node.connect(filter);
+      node = filter;
+    });
+    node.connect(audio.analyser);
+
+    var tracks = stream.getAudioTracks();
+    var settings = tracks[0] && tracks[0].getSettings ? tracks[0].getSettings() : {};
+    var channels = settings.channelCount || audio.source.channelCount || 1;
+    var fallback = document.getElementById("mic-fallback");
+    var status = document.getElementById("mic-status");
+    if (channels >= 2) {
+      audio.splitter = audio.ctx.createChannelSplitter(2);
+      audio.left = audio.ctx.createAnalyser();
+      audio.right = audio.ctx.createAnalyser();
+      configureAnalyser(audio.left);
+      configureAnalyser(audio.right);
+      audio.source.connect(audio.splitter);
+      audio.splitter.connect(audio.left, 0);
+      audio.splitter.connect(audio.right, 1);
+      fallback.hidden = true;
+      status.textContent = "Live stereo listening is on. Direction follows channel balance.";
+    } else {
+      audio.left = null;
+      audio.right = null;
+      fallback.hidden = false;
+      status.textContent = "Live mono listening is on. Intensity is live; direction is omnidirectional.";
+    }
+  }
+
   function startMic() {
     var status = document.getElementById("mic-status");
-    var fallback = document.getElementById("mic-fallback");
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       status.textContent = "This browser cannot open a microphone. Use the simulator instead.";
       return;
     }
     navigator.mediaDevices
-      .getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false }, video: false })
+      .getUserMedia(micConstraints())
+      .catch(function () {
+        return navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      })
       .then(function (stream) {
         audio.stream = stream;
-        audio.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        var source = audio.ctx.createMediaStreamSource(stream);
-        audio.analyser = audio.ctx.createAnalyser();
-        audio.analyser.fftSize = 2048;
-        source.connect(audio.analyser);
-        var tracks = stream.getAudioTracks();
-        var settings = tracks[0] && tracks[0].getSettings ? tracks[0].getSettings() : {};
-        var channels = settings.channelCount || source.channelCount || 1;
-        if (channels >= 2) {
-          audio.splitter = audio.ctx.createChannelSplitter(2);
-          audio.left = audio.ctx.createAnalyser();
-          audio.right = audio.ctx.createAnalyser();
-          source.connect(audio.splitter);
-          audio.splitter.connect(audio.left, 0);
-          audio.splitter.connect(audio.right, 1);
-          fallback.hidden = true;
-          status.textContent = "Live stereo listening is on. Direction follows channel balance.";
-        } else {
-          audio.left = null;
-          audio.right = null;
-          fallback.hidden = false;
-          status.textContent = "Live mono listening is on. Intensity is live; direction is omnidirectional.";
-        }
+        connectGraph(stream);
         document.getElementById("mic-start").disabled = true;
         document.getElementById("mic-stop").disabled = false;
         liveLoop();
@@ -551,7 +913,20 @@
       });
     }
     if (audio.ctx) audio.ctx.close();
-    audio = { ctx: null, stream: null, analyser: null, splitter: null, left: null, right: null, raf: 0 };
+    audio = {
+      ctx: null,
+      stream: null,
+      source: null,
+      gain: null,
+      filters: [],
+      analyser: null,
+      splitter: null,
+      left: null,
+      right: null,
+      raf: 0
+    };
+    state.peak = 0;
+    state.clip = false;
     var start = document.getElementById("mic-start");
     var stop = document.getElementById("mic-stop");
     if (start) start.disabled = false;
@@ -562,11 +937,75 @@
 
   document.getElementById("mic-start").addEventListener("click", startMic);
   document.getElementById("mic-stop").addEventListener("click", stopMic);
-  document.getElementById("sensitivity").addEventListener("input", function (event) {
-    state.sensitivity = Number(event.target.value) / 100;
-  });
   document.getElementById("flash-toggle").addEventListener("change", function (event) {
     state.flash = event.target.checked;
+  });
+
+  document.querySelectorAll("[data-eq-gain]").forEach(function (input) {
+    input.addEventListener("input", function (event) {
+      if (syncingEq) return;
+      state.gain = clamp(Number(event.target.value), 0.5, 8);
+      markCustom();
+      applyLiveGraph();
+      refreshSimFromTune();
+      saveTune();
+      syncEqBoard();
+    });
+  });
+  document.querySelectorAll("[data-eq-gate]").forEach(function (input) {
+    input.addEventListener("input", function (event) {
+      if (syncingEq) return;
+      state.noiseFloor = clamp(Number(event.target.value) / 100, 0, 0.4);
+      markCustom();
+      refreshSimFromTune();
+      saveTune();
+      syncEqBoard();
+    });
+  });
+  document.querySelectorAll("[data-eq-smooth]").forEach(function (input) {
+    input.addEventListener("input", function (event) {
+      if (syncingEq) return;
+      state.smoothing = clamp(Number(event.target.value), 0.35, 0.9);
+      markCustom();
+      applyLiveGraph();
+      saveTune();
+      syncEqBoard();
+    });
+  });
+  document.querySelectorAll("[data-eq-band]").forEach(function (input) {
+    input.addEventListener("input", function (event) {
+      if (syncingEq) return;
+      var idx = Number(event.target.getAttribute("data-eq-band"));
+      state.eq[idx] = clamp(Number(event.target.value), -12, 12);
+      markCustom();
+      applyLiveGraph();
+      refreshSimFromTune();
+      saveTune();
+      syncEqBoard();
+    });
+  });
+  document.querySelectorAll("[data-eq-cleanup]").forEach(function (input) {
+    input.addEventListener("change", function (event) {
+      if (syncingEq) return;
+      state.noiseCleanup = event.target.checked;
+      saveTune();
+      syncEqBoard();
+      if (audio.stream) {
+        stopMic();
+        startMic();
+      }
+    });
+  });
+  document.querySelectorAll(".eq-preset").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyPreset(btn.dataset.preset);
+    });
+  });
+  document.querySelectorAll("[data-eq-reset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.noiseCleanup = false;
+      applyPreset("speech");
+    });
   });
 
   /* Alarms, timers, visual alerts */
@@ -806,6 +1245,7 @@
   renderTimers();
   renderLog();
   setDirection("N");
+  syncEqBoard();
   paint();
   if (still) {
     drawRadar(mini, false);
