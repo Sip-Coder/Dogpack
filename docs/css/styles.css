@@ -328,7 +328,7 @@ button.btn {
 
 /* Hero + flipping card */
 .hero {
-  padding: 48px 0 72px;
+  padding: 48px 0 28px;
 }
 
 .hero-grid {
@@ -452,6 +452,116 @@ button.btn {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+
+/* Header video: click-to-play facade, 16:9 */
+.hero-video {
+  padding: 8px 0 72px;
+}
+
+.hero-video h2 {
+  max-width: 22ch;
+}
+
+.video-caption {
+  margin-bottom: 18px;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--gold2);
+  background: #0b0b0a;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.video-facade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #0b0b0a;
+  color: var(--black);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.video-facade picture,
+.video-facade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-facade img {
+  object-fit: cover;
+}
+
+.video-facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 10, 0.08), rgba(11, 11, 10, 0.38));
+  pointer-events: none;
+}
+
+.video-play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--black);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.video-play-btn svg {
+  margin-left: 3px;
+}
+
+.video-facade:hover .video-play-btn,
+.video-facade:focus-visible .video-play-btn {
+  background: #ffe7bf;
+}
+
+.video-facade:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -6px;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.video-fallback {
+  margin: 14px 0 0;
+}
+
+.video-fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold);
 }
 
 /* Mission */
@@ -1142,6 +1252,15 @@ button.btn {
 }
 
 @media (max-width: 640px) {
+  .hero-video {
+    padding: 4px 0 56px;
+  }
+
+  .video-play-btn {
+    width: 64px;
+    height: 64px;
+  }
+
   .section {
     padding: 64px 0;
   }
@@ -1175,6 +1294,10 @@ button.btn {
   .biz-card.opening {
     transition: none;
     transform: none;
+  }
+
+  .video-play-btn {
+    transition: none;
   }
 
   .biz-card.walking .paw,
