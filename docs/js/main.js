@@ -202,12 +202,12 @@
     { id: 1, name: "Everyday nylon collar", price: 18, sizes: ["XS", "S", "M", "L", "XL"], cat: "collars", desc: "Soft webbing, quick-release buckle, D-ring for tags.", slug: "everyday-nylon-collar", alt: "Warm gold nylon dog collar with a black quick-release buckle and brass D-ring, coiled on a dark studio surface" },
     { id: 2, name: "Reflective collar", price: 22, sizes: ["S", "M", "L", "XL"], cat: "collars", desc: "Reflective thread for early and late walks.", slug: "reflective-collar", alt: "Deep forest green dog collar with silver reflective stripes and brass buckle and D-ring on a dark studio surface" },
     { id: 3, name: "Pack walk leash, 6 ft", price: 26, sizes: ["One size"], cat: "leashes", desc: "Padded handle and sturdy swivel clip.", slug: "pack-walk-leash-6ft", alt: "Sunset rust nylon dog leash with a padded handle and brass swivel clip on a dark studio surface" },
-    { id: 4, name: "Hands-free leash", price: 34, sizes: ["One size"], cat: "leashes", desc: "Wear it around your waist for runs.", slug: "hands-free-leash", alt: "Plum padded waist belt with bungee leash and brass swivel clip on a dark studio surface" },
-    { id: 5, name: "No-pull harness", price: 42, sizes: ["XS", "S", "M", "L", "XL"], cat: "harnesses", desc: "Front and back clips, four adjustment points.", slug: "no-pull-harness", alt: "Plum and rust padded no-pull dog harness with brass D-rings and black buckles on a dark studio surface" },
-    { id: 6, name: "Pack bandana", price: 14, sizes: ["S", "M", "L"], cat: "bandanas", desc: "Cotton, slides over the collar.", slug: "pack-bandana", alt: "Sunset rust cotton dog bandana with collar tunnel and small gold paw accent on a dark studio surface" },
-    { id: 7, name: "Night sky bandana", price: 14, sizes: ["S", "M", "L"], cat: "bandanas", desc: "Matches the Dog Pack Tees night print.", slug: "night-sky-bandana", alt: "Midnight navy cotton dog bandana with small gold stars and collar tunnel on a dark studio surface" },
-    { id: 8, name: "Rainy day coat", price: 48, sizes: ["XS", "S", "M", "L", "XL"], cat: "apparel", desc: "Waterproof shell with fleece lining.", slug: "rainy-day-coat", alt: "Deep teal waterproof dog raincoat with a gold stripe and cream fleece lining on a dark studio surface" },
-    { id: 9, name: "Pack hoodie for dogs", price: 36, sizes: ["XS", "S", "M", "L"], cat: "apparel", desc: "Soft fleece, easy to pull on.", slug: "pack-hoodie-for-dogs", alt: "Sunset rust fleece dog hoodie with a warm gold hood on a dark studio surface" },
+    { id: 4, name: "Hands-free leash", price: 34, sizes: ["One size"], cat: "leashes", desc: "Wear it around your waist for runs.", slug: "hands-free-leash", alt: "Hands-free dog leash with a matte charcoal-black padded waist belt, dark charcoal bungee section, saddle-tan nylon strap and brushed brass buckle and swivel clip, on a dark studio surface" },
+    { id: 5, name: "No-pull harness", price: 42, sizes: ["XS", "S", "M", "L", "XL"], cat: "harnesses", desc: "Front and back clips, four adjustment points.", slug: "no-pull-harness", alt: "Matte black and deep forest green padded no-pull dog harness with warm gold reflective piping and brushed brass D-rings, laid flat on a dark studio surface" },
+    { id: 6, name: "Pack bandana", price: 14, sizes: ["S", "M", "L"], cat: "bandanas", desc: "Cotton, slides over the collar.", slug: "pack-bandana", alt: "Soft warm terracotta cotton dog bandana with cream and gold paisley border, gently draped with an over-collar channel, on a dark studio surface" },
+    { id: 7, name: "Night sky bandana", price: 14, sizes: ["S", "M", "L"], cat: "bandanas", desc: "Matches the Dog Pack Tees night print.", slug: "night-sky-bandana", alt: "Soft midnight charcoal-navy cotton dog bandana with warm gold stars and constellations, gently draped with an over-collar channel, on a dark studio surface" },
+    { id: 8, name: "Rainy day coat", price: 48, sizes: ["XS", "S", "M", "L", "XL"], cat: "apparel", desc: "Waterproof shell with fleece lining.", slug: "rainy-day-coat", alt: "Charcoal-black and deep forest green waterproof dog raincoat with warm gold trim and cream sherpa fleece lining, laid open on a dark studio surface" },
+    { id: 9, name: "Pack hoodie for dogs", price: 36, sizes: ["XS", "S", "M", "L"], cat: "apparel", desc: "Soft fleece, easy to pull on.", slug: "pack-hoodie-for-dogs", alt: "Deep forest green heavy fleece dog hoodie with a warm cream-lined hood and gold drawstrings, on a dark studio surface" },
     { id: 10, name: "Engraved ID tag", price: 16, sizes: ["One size"], cat: "accessories", desc: "Name and phone engraved on the back (\"PACK\").", slug: "engraved-id-tag", alt: "Round brushed brass dog ID tag on a brass split ring on a dark studio surface" },
     { id: 11, name: "Travel bowl", price: 20, sizes: ["One size"], cat: "accessories", desc: "Collapsible silicone, clips to a bag.", slug: "travel-bowl", alt: "Collapsible terracotta silicone travel dog bowl with a brass carabiner clip on a dark studio surface" }
   ];
@@ -222,14 +222,19 @@
 
   function productPicture(product) {
     var base = "assets/products/" + product.slug;
+    var bust = "?v=recolor4";
     return (
       "<picture>" +
       '<source srcset="' +
       base +
-      '.webp" type="image/webp">' +
+      ".webp" +
+      bust +
+      '" type="image/webp">' +
       '<img src="' +
       base +
-      '.jpg" alt="' +
+      ".jpg" +
+      bust +
+      '" alt="' +
       escapeHtml(product.alt) +
       '" width="720" height="480" loading="lazy" decoding="async">' +
       "</picture>"
