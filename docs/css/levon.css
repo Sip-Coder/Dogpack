@@ -175,13 +175,28 @@ html:has(.levon-app),
   box-shadow: 0 0 0 2px rgba(31, 74, 67, 0.9), 0 0 16px rgba(212, 164, 76, 0.45);
 }
 
-.status-haptic {
-  cursor: default;
-  color: var(--gold-soft);
+.haptic-toggle[aria-pressed="false"] {
+  color: var(--muted);
+  opacity: 0.72;
 }
 
-.status-haptic.is-off {
-  opacity: 0.4;
+.haptic-toast {
+  position: fixed;
+  top: calc(var(--bar-h) + 4px);
+  right: 8px;
+  z-index: 9;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: #16110e;
+  color: var(--gold-soft);
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.haptic-toast[hidden] {
+  display: none;
 }
 
 .app-info {
@@ -265,10 +280,40 @@ html:has(.levon-app),
 }
 
 .monitor-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
-  font-size: 16px;
+  min-width: 0;
+  font-size: 15px;
   font-weight: 700;
   color: var(--bone);
+}
+
+.monitor-label span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sound-ico {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--gold);
+}
+
+.ai-badge {
+  margin: 0;
+  font: 600 10px/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ai-badge[hidden] {
+  display: none;
 }
 
 .monitor-meta {
@@ -676,7 +721,9 @@ html:has(.levon-app),
 .compass-full[hidden],
 .visual-alert[hidden],
 .edge-alert[hidden],
-.app-info[hidden] {
+.app-info[hidden],
+.haptic-toast[hidden],
+.ai-badge[hidden] {
   display: none;
 }
 
