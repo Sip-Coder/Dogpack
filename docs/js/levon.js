@@ -7,7 +7,10 @@
 
   var DIRS = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
   var DIR_NAMES = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
-  var EQ_STORE = "levon-ai-eq-v1";
+  var EQ_STORE = "levon-ai-eq-v2";
+  var EQ_STORE_LEGACY = "levon-ai-eq-v1";
+  var GAIN_MIN = 0.1;
+  var GAIN_MAX = 5;
   var EQ_BANDS = [
     { freq: 100, type: "lowshelf", q: 0.7, lo: 20, hi: 180 },
     { freq: 300, type: "peaking", q: 1.0, lo: 180, hi: 520 },
@@ -18,28 +21,28 @@
   var PRESETS = {
     speech: {
       label: "Speech",
-      gain: 3,
+      gain: 1,
       noiseFloor: 0.09,
       smoothing: 0.55,
-      eq: [-4, -1, 3, 4, 1]
+      eq: [-3, -1, 2, 2, 0]
     },
     high: {
       label: "High",
-      gain: 5.5,
+      gain: 2.2,
       noiseFloor: 0.06,
       smoothing: 0.45,
-      eq: [-2, 1, 4, 5, 2]
+      eq: [-2, 0, 3, 3, 1]
     },
     alarms: {
       label: "Alerts",
-      gain: 3.5,
+      gain: 1.5,
       noiseFloor: 0.08,
       smoothing: 0.4,
-      eq: [-3, 0, 1, 5, 6]
+      eq: [-3, 0, 1, 4, 4]
     },
     flat: {
       label: "Flat",
-      gain: 3,
+      gain: 1,
       noiseFloor: 0.09,
       smoothing: 0.55,
       eq: [0, 0, 0, 0, 0]
@@ -81,8 +84,11 @@
     var tune = defaultTune();
     try {
       var raw = JSON.parse(localStorage.getItem(EQ_STORE) || "null");
-      if (!raw || typeof raw !== "object") return tune;
-      if (typeof raw.gain === "number") tune.gain = clamp(raw.gain, 0.5, 8);
+      if (!raw || typeof raw !== "object") {
+        localStorage.removeItem(EQ_STORE_LEGACY);
+        return tune;
+      }
+      if (typeof raw.gain === "number") tune.gain = clamp(raw.gain, GAIN_MIN, GAIN_MAX);
       if (typeof raw.noiseFloor === "number") tune.noiseFloor = clamp(raw.noiseFloor, 0, 0.4);
       if (typeof raw.smoothing === "number") tune.smoothing = clamp(raw.smoothing, 0.35, 0.9);
       if (Array.isArray(raw.eq) && raw.eq.length === 5) {
@@ -195,9 +201,8 @@
       node.textContent = formatBandDb(state.eq[idx]);
     });
     document.querySelectorAll("[data-eq-gain-readout]").forEach(function (node) {
-      var compact = window.innerWidth < 960;
-      node.textContent = compact
-        ? state.gain.toFixed(1) + "× · " + formatDb(dbFromGain(state.gain)).replace(" dB", "")
+      node.textContent = window.innerWidth < 960
+        ? state.gain.toFixed(1) + "×"
         : state.gain.toFixed(1) + "× · " + formatDb(dbFromGain(state.gain));
     });
     document.querySelectorAll("[data-eq-gate-readout]").forEach(function (node) {
@@ -494,8 +499,8 @@
 
   function configureAnalyser(analyser) {
     analyser.fftSize = 2048;
-    analyser.minDecibels = -95;
-    analyser.maxDecibels = -20;
+    analyser.minDecibels = -85;
+    analyser.maxDecibels = -2;
     analyser.smoothingTimeConstant = state.smoothing;
   }
 
@@ -548,15 +553,45 @@
     return { rms: rms, peak: peak };
   }
 
+  function dbFromAmp(amp) {
+    return 20 * Math.log10(Math.max(amp, 1e-7));
+  }
+
+  function meterFromDb(db) {
+    var points = [
+      [-56, 0.00],
+      [-48, 0.07],
+      [-38, 0.22],
+      [-28, 0.38],
+      [-20, 0.50],
+      [-14, 0.58],
+      [-9, 0.66],
+      [-5, 0.74],
+      [-2.5, 0.84],
+      [-1, 0.93],
+      [0, 1.00]
+    ];
+    if (db <= points[0][0]) return points[0][1];
+    for (var i = 1; i < points.length; i++) {
+      if (db <= points[i][0]) {
+        var prev = points[i - 1];
+        var next = points[i];
+        var t = (db - prev[0]) / (next[0] - prev[0]);
+        return prev[1] + t * (next[1] - prev[1]);
+      }
+    }
+    return 1;
+  }
+
   function perceptualLevel(rms) {
-    var db = 20 * Math.log10(Math.max(rms, 1e-7));
-    var minDb = -50;
-    var maxDb = -10;
-    var norm = clamp((db - minDb) / (maxDb - minDb), 0, 1);
+    var level = meterFromDb(dbFromAmp(rms));
     var floor = state.noiseFloor;
-    if (norm <= floor) return 0;
-    var gated = (norm - floor) / (1 - floor);
-    return clamp(Math.pow(gated, 0.82), 0, 1);
+    if (level <= floor) return 0;
+    return clamp((level - floor) / (1 - floor), 0, 1);
+  }
+
+  function isClipping(peak) {
+    return peak >= 0.96 || dbFromAmp(peak) >= -1.5;
   }
 
   function liveLoop() {
@@ -575,9 +610,9 @@
     var gated = perceptualLevel(measured.rms);
     state.bands = bands;
     state.intensity = gated;
-    state.peak = clamp(Math.max(measured.peak, gated), 0, 1);
-    state.clip = measured.peak >= 0.98;
-    state.db = 20 * Math.log10(Math.max(measured.rms, 1e-7));
+    state.peak = gated;
+    state.clip = isClipping(measured.peak);
+    state.db = dbFromAmp(measured.rms);
     var peakBand = bands.indexOf(Math.max.apply(null, bands));
     if (gated < 0.12) {
       state.label = "Quiet";
@@ -796,7 +831,7 @@
   document.querySelectorAll("[data-eq-gain]").forEach(function (input) {
     input.addEventListener("input", function (event) {
       if (syncingEq) return;
-      state.gain = clamp(Number(event.target.value), 0.5, 8);
+      state.gain = clamp(Number(event.target.value), GAIN_MIN, GAIN_MAX);
       markCustom();
       applyLiveGraph();
       saveTune();

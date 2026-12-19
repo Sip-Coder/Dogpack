@@ -360,15 +360,22 @@ html:has(.levon-app),
 .eq-slider-top {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 4px;
   white-space: nowrap;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .eq-slider-top span,
 .eq-slider-top strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
+  flex: 0 0 auto;
+}
+
+.eq-slider-top strong {
+  margin-left: auto;
+  font-size: 10px;
 }
 
 .eq-slider input[type="range"],
