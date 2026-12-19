@@ -3,25 +3,7 @@
 
   document.documentElement.classList.add("js");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  var menuToggle = document.getElementById("menu-toggle");
-  var navMobile = document.getElementById("nav-mobile");
-  if (menuToggle && navMobile) {
-    menuToggle.addEventListener("click", function () {
-      var open = navMobile.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    });
-    navMobile.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navMobile.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open menu");
-      });
-    });
-  }
+  var desktopQuery = window.matchMedia("(min-width: 960px)");
 
   var DIRS = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
   var DIR_NAMES = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
@@ -35,21 +17,21 @@
   ];
   var PRESETS = {
     speech: {
-      label: "Speech Focus",
+      label: "Speech",
       gain: 3,
       noiseFloor: 0.09,
       smoothing: 0.55,
       eq: [-4, -1, 3, 4, 1]
     },
     high: {
-      label: "High Sensitivity",
+      label: "High",
       gain: 5.5,
       noiseFloor: 0.06,
       smoothing: 0.45,
       eq: [-2, 1, 4, 5, 2]
     },
     alarms: {
-      label: "Alarms & Doorbells",
+      label: "Alerts",
       gain: 3.5,
       noiseFloor: 0.08,
       smoothing: 0.4,
@@ -63,16 +45,6 @@
       eq: [0, 0, 0, 0, 0]
     }
   };
-  var SOUNDS = {
-    doorbell: { label: "Doorbell", intensity: 0.72, urgent: false, bands: [0.16, 0.38, 0.62, 0.74, 0.4], decay: 1600 },
-    smoke: { label: "Smoke Alarm", intensity: 0.96, urgent: true, bands: [0.1, 0.18, 0.3, 0.94, 0.58], decay: 2800 },
-    siren: { label: "Emergency Siren", intensity: 0.98, urgent: true, bands: [0.18, 0.34, 0.52, 0.92, 0.5], decay: 3200 },
-    knock: { label: "Knock at Door", intensity: 0.68, urgent: false, bands: [0.42, 0.36, 0.28, 0.22, 0.86], decay: 1200 },
-    bark: { label: "Dog Bark", intensity: 0.8, urgent: false, bands: [0.22, 0.48, 0.7, 0.46, 0.82], decay: 1400 },
-    name: { label: "Name Called", intensity: 0.58, urgent: false, bands: [0.12, 0.3, 0.88, 0.46, 0.18], decay: 1500 },
-    horn: { label: "Car Horn", intensity: 0.9, urgent: true, bands: [0.24, 0.4, 0.5, 0.74, 0.78], decay: 1800 },
-    rain: { label: "Rain & Thunder", intensity: 0.64, urgent: false, bands: [0.86, 0.48, 0.28, 0.18, 0.34], decay: 2600 }
-  };
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -84,7 +56,7 @@
 
   function formatDb(db) {
     var rounded = Math.round(db * 10) / 10;
-    var text = (Math.round(rounded) === rounded ? String(Math.round(rounded)) : rounded.toFixed(1));
+    var text = Math.round(rounded) === rounded ? String(Math.round(rounded)) : rounded.toFixed(1);
     if (rounded > 0) return "+" + text + " dB";
     return text + " dB";
   }
@@ -128,22 +100,18 @@
 
   var tune = loadTune();
   var state = {
-    mode: "sim",
-    dirKey: "N",
+    listening: false,
     angle: 0,
     intensity: 0,
     label: "Quiet",
     urgent: false,
     bands: [0.08, 0.08, 0.08, 0.08, 0.08],
-    rawBands: [0.08, 0.08, 0.08, 0.08, 0.08],
-    rawIntensity: 0,
     stereo: false,
     omni: true,
     flash: true,
-    eventUntil: 0,
-    decay: 1200,
     peak: 0,
     clip: false,
+    db: -Infinity,
     gain: tune.gain,
     noiseFloor: tune.noiseFloor,
     smoothing: tune.smoothing,
@@ -153,15 +121,10 @@
   };
 
   var log = [];
-  var mini = document.getElementById("compass-mini");
   var stage = document.getElementById("compass-stage");
-  var hudCanvas = document.getElementById("compass-hud-canvas");
+  var fullCanvas = document.getElementById("compass-full-canvas");
   var spectrum = document.getElementById("spectrum-canvas");
-  var dock = document.getElementById("compass-dock");
-  var hud = document.getElementById("compass-hud");
-  var backdrop = document.getElementById("hud-backdrop");
   var liveRegion = document.getElementById("sr-live");
-  var lastFocus = null;
   var audio = {
     ctx: null,
     stream: null,
@@ -175,6 +138,7 @@
     raf: 0
   };
   var syncingEq = false;
+  var expanded = false;
 
   function announce(text) {
     if (liveRegion) liveRegion.textContent = text;
@@ -194,17 +158,6 @@
     );
   }
 
-  function presetLabel() {
-    if (state.preset === "custom") return "Custom";
-    return (PRESETS[state.preset] && PRESETS[state.preset].label) || "Speech Focus";
-  }
-
-  function smoothLabel(value) {
-    if (value <= 0.45) return "Snappy";
-    if (value >= 0.75) return "Smooth";
-    return "Balanced";
-  }
-
   function applyLiveGraph() {
     if (audio.gain) audio.gain.gain.setTargetAtTime(state.gain, audio.ctx.currentTime, 0.015);
     if (audio.filters && audio.filters.length) {
@@ -215,35 +168,6 @@
     if (audio.analyser) audio.analyser.smoothingTimeConstant = state.smoothing;
     if (audio.left) audio.left.smoothingTimeConstant = state.smoothing;
     if (audio.right) audio.right.smoothingTimeConstant = state.smoothing;
-  }
-
-  function eqLinear(db) {
-    return Math.pow(10, db / 20);
-  }
-
-  function processSimBands(rawBands, rawIntensity) {
-    var bands = rawBands.map(function (value, i) {
-      return clamp(value * eqLinear(state.eq[i]) * (state.gain / 3), 0, 1);
-    });
-    var intensity = clamp(rawIntensity * (state.gain / 3), 0, 1);
-    var floor = state.noiseFloor;
-    if (intensity <= floor) intensity = 0;
-    else intensity = (intensity - floor) / (1 - floor);
-    return { bands: bands, intensity: clamp(intensity, 0, 1) };
-  }
-
-  function refreshSimFromTune() {
-    if (state.mode !== "sim" || !state.eventUntil) {
-      if (state.mode === "sim" && !state.eventUntil) {
-        state.bands = [0.08, 0.08, 0.08, 0.08, 0.08];
-      }
-      return;
-    }
-    var processed = processSimBands(state.rawBands, state.rawIntensity);
-    state.bands = processed.bands;
-    state.intensity = processed.intensity;
-    state.peak = processed.intensity;
-    state.clip = processed.intensity >= 0.98;
   }
 
   function syncEqBoard() {
@@ -258,8 +182,9 @@
     document.querySelectorAll("[data-eq-smooth]").forEach(function (input) {
       input.value = String(state.smoothing);
     });
-    document.querySelectorAll("[data-eq-cleanup]").forEach(function (input) {
-      input.checked = state.noiseCleanup;
+    document.querySelectorAll("[data-eq-cleanup]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(state.noiseCleanup));
+      btn.setAttribute("aria-label", state.noiseCleanup ? "Browser cleanup on" : "Browser cleanup off");
     });
     document.querySelectorAll("[data-eq-band]").forEach(function (input) {
       var idx = Number(input.getAttribute("data-eq-band"));
@@ -270,16 +195,16 @@
       node.textContent = formatBandDb(state.eq[idx]);
     });
     document.querySelectorAll("[data-eq-gain-readout]").forEach(function (node) {
-      node.textContent = state.gain.toFixed(1) + "× · " + formatDb(dbFromGain(state.gain));
+      var compact = window.innerWidth < 960;
+      node.textContent = compact
+        ? state.gain.toFixed(1) + "× · " + formatDb(dbFromGain(state.gain)).replace(" dB", "")
+        : state.gain.toFixed(1) + "× · " + formatDb(dbFromGain(state.gain));
     });
     document.querySelectorAll("[data-eq-gate-readout]").forEach(function (node) {
       node.textContent = Math.round(state.noiseFloor * 100) + "%";
     });
     document.querySelectorAll("[data-eq-smooth-readout]").forEach(function (node) {
-      node.textContent = state.smoothing.toFixed(2) + " · " + smoothLabel(state.smoothing);
-    });
-    document.querySelectorAll("[data-eq-preset-label]").forEach(function (node) {
-      node.textContent = presetLabel();
+      node.textContent = state.smoothing.toFixed(2);
     });
     document.querySelectorAll(".eq-preset").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.dataset.preset === state.preset));
@@ -302,7 +227,7 @@
     document.querySelectorAll("[data-eq-level]").forEach(function (node) {
       var idx = Number(node.getAttribute("data-eq-level"));
       var level = clamp(state.bands[idx] || 0, 0, 1);
-      node.style.height = Math.round(level * 144) + "px";
+      node.style.height = Math.round(level * 100) + "%";
     });
   }
 
@@ -318,7 +243,6 @@
     state.eq = preset.eq.slice();
     state.preset = PRESETS[name] ? name : "speech";
     applyLiveGraph();
-    refreshSimFromTune();
     saveTune();
     syncEqBoard();
   }
@@ -336,19 +260,9 @@
     return "west";
   }
 
-  function setDirection(key) {
-    state.dirKey = key;
-    document.querySelectorAll(".dir-btn").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.dir === key));
-    });
-  }
-
-  function resolveDirection() {
-    if (state.dirKey === "random") {
-      var pick = DIR_NAMES[Math.floor(Math.random() * DIR_NAMES.length)];
-      return { key: pick, angle: DIRS[pick] };
-    }
-    return { key: state.dirKey, angle: DIRS[state.dirKey] || 0 };
+  function liveDbText() {
+    if (!isFinite(state.db)) return "−∞ dB";
+    return Math.round(state.db) + " dB";
   }
 
   function pushLog(entry) {
@@ -363,52 +277,66 @@
     list.replaceChildren();
     if (!log.length) {
       var empty = document.createElement("li");
-      empty.textContent = "No sound events yet. Trigger a simulator sound or start the microphone.";
+      empty.className = "empty-note";
+      empty.textContent = state.listening
+        ? "Listening. Detected sounds will appear here."
+        : "Turn the mic on to log live sounds.";
       list.appendChild(empty);
       return;
     }
     log.forEach(function (item) {
       var li = document.createElement("li");
-      li.innerHTML =
-        "<strong>" +
-        item.label +
-        "</strong><span class=\"log-meta\">" +
-        item.direction +
-        " · " +
-        item.intensity +
-        "% · " +
-        item.time +
-        "</span>";
+      var row = document.createElement("div");
+      row.className = "log-row";
+      row.innerHTML =
+        '<svg class="icon log-ico" aria-hidden="true"><use href="#i-mic"/></svg>' +
+        '<span class="log-copy"><strong></strong><span class="log-meta"></span></span>';
+      row.querySelector("strong").textContent = item.label;
+      row.querySelector(".log-meta").textContent =
+        item.time + " · " + item.direction + " · " + item.intensity + "%";
+      li.appendChild(row);
       list.appendChild(li);
     });
   }
 
+  function setMicUi(listening, message) {
+    state.listening = listening;
+    var toggle = document.getElementById("mic-toggle");
+    var pill = document.getElementById("mic-pill");
+    var status = document.getElementById("mic-status");
+    var hit = document.getElementById("compass-hit");
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", String(listening));
+      toggle.setAttribute("aria-label", listening ? "Turn microphone off" : "Turn microphone on");
+    }
+    if (pill) {
+      pill.dataset.state = listening ? "live" : "off";
+      pill.textContent = listening ? "Live" : "Off";
+    }
+    if (status) status.textContent = message || (listening ? "Microphone is on." : "Microphone is off.");
+    if (hit) hit.setAttribute("aria-label", listening ? "Live listening" : "Start live listening");
+    renderLog();
+  }
+
   function updateReadouts() {
     var pct = Math.round(state.intensity * 100);
-    var dir = state.omni && state.mode === "live" ? "Omni" : dirFromAngle(state.angle);
-    var dockLabel = document.getElementById("compass-dock-label");
-    var dockDir = document.getElementById("compass-dock-dir");
-    var dockFill = document.getElementById("compass-dock-fill");
+    var dir = state.omni && state.listening ? "Omni" : dirFromAngle(state.angle);
+    var stagePct = document.getElementById("stage-pct");
+    var stageDb = document.getElementById("stage-db");
     var stageLabel = document.getElementById("stage-label");
     var stageMeta = document.getElementById("stage-meta");
-    var hudLabel = document.getElementById("hud-label");
-    var hudMeta = document.getElementById("hud-meta");
-    if (dockLabel) dockLabel.textContent = state.label;
-    if (dockDir) dockDir.textContent = dir + " · " + pct + "%";
-    if (dockFill) dockFill.style.width = pct + "%";
+    var fullLabel = document.getElementById("full-label");
+    var fullMeta = document.getElementById("full-meta");
+    if (stagePct) stagePct.textContent = pct + "%";
+    if (stageDb) stageDb.textContent = liveDbText();
     if (stageLabel) stageLabel.textContent = state.label;
-    if (stageMeta) stageMeta.textContent = "Direction " + dir + " · Intensity " + pct + "%";
-    if (hudLabel) hudLabel.textContent = state.label;
-    if (hudMeta) {
-      hudMeta.textContent =
-        "Direction " +
-        dir +
-        " · " +
-        Math.round(state.intensity * 90) +
-        " dB · " +
-        (state.mode === "live" ? "Live mic" : "Simulator");
+    if (stageMeta) {
+      stageMeta.textContent = state.listening
+        ? dir + " · live mic"
+        : "Tap mic to listen";
     }
-    if (dock) dock.classList.toggle("is-urgent", Boolean(state.urgent && state.flash));
+    if (fullLabel) fullLabel.textContent = state.label;
+    if (fullMeta) fullMeta.textContent = pct + "% · " + liveDbText() + " · " + dir;
     var edge = document.getElementById("edge-alert");
     if (edge) {
       var on = Boolean(state.urgent && state.flash && state.intensity > 0.45);
@@ -439,7 +367,7 @@
     var h = sized.h;
     var cx = w / 2;
     var cy = h / 2;
-    var radius = Math.min(w, h) * 0.42;
+    var radius = Math.min(w, h) * 0.4;
     ctx.clearRect(0, 0, w, h);
 
     var brass = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.15);
@@ -480,7 +408,7 @@
     ctx.fillText("W", cx - radius - (large ? 14 : 10), cy);
 
     var pulse = still ? 0.55 : 0.45 + Math.sin(Date.now() / 280) * 0.12;
-    if (state.omni && state.mode === "live") {
+    if (state.omni && state.listening) {
       ctx.beginPath();
       ctx.arc(cx, cy, radius * (0.2 + state.intensity * 0.7), 0, Math.PI * 2);
       ctx.strokeStyle = "rgba(232, 197, 122," + (0.25 + state.intensity * 0.6) + ")";
@@ -540,157 +468,29 @@
     var h = sized.h;
     ctx.clearRect(0, 0, w, h);
     var labels = ["100", "300", "1k", "3.5k", "8k"];
-    var gap = 8;
+    var gap = 6;
     var barW = (w - gap * 6) / 5;
     state.bands.forEach(function (value, i) {
       var x = gap + i * (barW + gap);
-      var bh = Math.max(6, value * (h - 28));
+      var bh = Math.max(4, value * (h - 16));
       ctx.fillStyle = "#2a221c";
-      ctx.fillRect(x, 8, barW, h - 28);
+      ctx.fillRect(x, 2, barW, h - 16);
       ctx.fillStyle = i === 3 || i === 4 ? "#b85d3b" : "#d4a44c";
-      ctx.fillRect(x, h - 20 - bh, barW, bh);
+      ctx.fillRect(x, h - 14 - bh, barW, bh);
       ctx.fillStyle = "#f3d6a7";
-      ctx.font = "10px JetBrains Mono, monospace";
+      ctx.font = "9px JetBrains Mono, monospace";
       ctx.textAlign = "center";
-      ctx.fillText(labels[i], x + barW / 2, h - 6);
+      ctx.fillText(labels[i], x + barW / 2, h - 3);
     });
   }
 
   function paint() {
-    drawRadar(mini, false);
-    drawRadar(stage, true);
-    if (hud && !hud.hidden) {
-      drawRadar(hudCanvas, true);
-      drawSpectrum();
-    }
+    drawRadar(stage, false);
+    drawSpectrum();
+    if (expanded) drawRadar(fullCanvas, true);
     updateReadouts();
     if (!still) requestAnimationFrame(paint);
   }
-
-  function fireSound(id) {
-    var sound = SOUNDS[id];
-    if (!sound) return;
-    var dir = resolveDirection();
-    state.angle = dir.angle;
-    state.rawIntensity = sound.intensity;
-    state.rawBands = sound.bands.slice();
-    var processed = processSimBands(state.rawBands, state.rawIntensity);
-    state.intensity = processed.intensity;
-    state.bands = processed.bands;
-    state.peak = processed.intensity;
-    state.clip = processed.intensity >= 0.98;
-    state.label = sound.label;
-    state.urgent = sound.urgent;
-    state.omni = false;
-    state.eventUntil = Date.now() + sound.decay;
-    state.decay = sound.decay;
-    var now = new Date();
-    pushLog({
-      label: sound.label,
-      direction: dir.key,
-      intensity: Math.round(state.intensity * 100),
-      time: now.toLocaleTimeString()
-    });
-    announce(sound.label + " from " + dir.key);
-    updateReadouts();
-    if (still) {
-      drawRadar(mini, false);
-      drawRadar(stage, true);
-      if (hud && !hud.hidden) {
-        drawRadar(hudCanvas, true);
-        drawSpectrum();
-      }
-    }
-  }
-
-  function decayTick() {
-    if (state.mode === "sim" && state.eventUntil) {
-      var left = state.eventUntil - Date.now();
-      if (left <= 0) {
-        state.intensity = 0;
-        state.rawIntensity = 0;
-        state.peak = 0;
-        state.clip = false;
-        state.label = "Quiet";
-        state.urgent = false;
-        state.bands = [0.08, 0.08, 0.08, 0.08, 0.08];
-        state.rawBands = [0.08, 0.08, 0.08, 0.08, 0.08];
-        state.eventUntil = 0;
-      } else {
-        state.rawIntensity = Math.max(0, state.rawIntensity * 0.985);
-        var processed = processSimBands(state.rawBands, state.rawIntensity);
-        state.intensity = processed.intensity;
-        state.bands = processed.bands;
-        state.peak = processed.intensity;
-      }
-    }
-    if (still) {
-      updateReadouts();
-      drawRadar(mini, false);
-      drawRadar(stage, true);
-    }
-  }
-
-  function openHud() {
-    lastFocus = document.activeElement;
-    hud.hidden = false;
-    backdrop.hidden = false;
-    dock.setAttribute("aria-expanded", "true");
-    document.getElementById("hud-close").focus();
-    syncEqBoard();
-    drawRadar(hudCanvas, true);
-    drawSpectrum();
-  }
-
-  function closeHud() {
-    hud.hidden = true;
-    backdrop.hidden = true;
-    dock.setAttribute("aria-expanded", "false");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-    else dock.focus();
-  }
-
-  dock.addEventListener("click", openHud);
-  document.getElementById("hud-close").addEventListener("click", closeHud);
-  backdrop.addEventListener("click", closeHud);
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      if (!document.getElementById("visual-alert").hidden) dismissAlert();
-      else if (!hud.hidden) closeHud();
-    }
-  });
-
-  document.querySelectorAll(".sound-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      fireSound(btn.dataset.sound);
-    });
-  });
-  document.querySelectorAll(".dir-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setDirection(btn.dataset.dir);
-    });
-  });
-
-  var modeSim = document.getElementById("mode-sim");
-  var modeLive = document.getElementById("mode-live");
-  var simPanel = document.getElementById("sim-panel");
-  var livePanel = document.getElementById("live-panel");
-
-  function setMode(mode) {
-    state.mode = mode;
-    var live = mode === "live";
-    modeSim.setAttribute("aria-selected", String(!live));
-    modeLive.setAttribute("aria-selected", String(live));
-    simPanel.hidden = live;
-    livePanel.hidden = !live;
-    if (!live) stopMic();
-  }
-  modeSim.addEventListener("click", function () {
-    setMode("sim");
-  });
-  modeLive.addEventListener("click", function () {
-    setMode("live");
-  });
 
   function configureAnalyser(analyser) {
     analyser.fftSize = 2048;
@@ -777,21 +577,22 @@
     state.intensity = gated;
     state.peak = clamp(Math.max(measured.peak, gated), 0, 1);
     state.clip = measured.peak >= 0.98;
+    state.db = 20 * Math.log10(Math.max(measured.rms, 1e-7));
     var peakBand = bands.indexOf(Math.max.apply(null, bands));
     if (gated < 0.12) {
       state.label = "Quiet";
       state.urgent = false;
     } else if ((peakBand === 3 || peakBand === 4) && (bands[3] > 0.45 || bands[4] > 0.5) && gated > 0.4) {
-      state.label = "High alert / alarm";
+      state.label = "Sharp Alert";
       state.urgent = true;
     } else if (bands[4] > 0.5 && gated > 0.35) {
-      state.label = "Sharp transient";
+      state.label = "Sharp Alert";
       state.urgent = false;
     } else if (peakBand === 2 || peakBand === 3 || bands[2] + bands[3] >= bands[0] + bands[1]) {
-      state.label = "Voice / call";
+      state.label = "Voice";
       state.urgent = false;
     } else {
-      state.label = "Low rumble";
+      state.label = "Rumble";
       state.urgent = false;
     }
 
@@ -856,12 +657,13 @@
       node = filter;
     });
     node.connect(audio.analyser);
+    document.body.dataset.levonGraph = "MediaStream>GainNode>5xBiquadFilterNode>AnalyserNode";
+    document.body.dataset.levonFilters = String(audio.filters.length);
 
     var tracks = stream.getAudioTracks();
     var settings = tracks[0] && tracks[0].getSettings ? tracks[0].getSettings() : {};
     var channels = settings.channelCount || audio.source.channelCount || 1;
     var fallback = document.getElementById("mic-fallback");
-    var status = document.getElementById("mic-status");
     if (channels >= 2) {
       audio.splitter = audio.ctx.createChannelSplitter(2);
       audio.left = audio.ctx.createAnalyser();
@@ -871,20 +673,21 @@
       audio.source.connect(audio.splitter);
       audio.splitter.connect(audio.left, 0);
       audio.splitter.connect(audio.right, 1);
-      fallback.hidden = true;
-      status.textContent = "Live stereo listening is on. Direction follows channel balance.";
+      if (fallback) fallback.hidden = true;
+      setMicUi(true, "Live stereo listening is on.");
     } else {
       audio.left = null;
       audio.right = null;
-      fallback.hidden = false;
-      status.textContent = "Live mono listening is on. Intensity is live; direction is omnidirectional.";
+      if (fallback) fallback.hidden = false;
+      setMicUi(true, "Live mono listening is on.");
     }
   }
 
   function startMic() {
-    var status = document.getElementById("mic-status");
+    if (state.listening) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      status.textContent = "This browser cannot open a microphone. Use the simulator instead.";
+      setMicUi(false, "This browser cannot open a microphone.");
+      announce("Microphone unavailable");
       return;
     }
     navigator.mediaDevices
@@ -895,12 +698,12 @@
       .then(function (stream) {
         audio.stream = stream;
         connectGraph(stream);
-        document.getElementById("mic-start").disabled = true;
-        document.getElementById("mic-stop").disabled = false;
         liveLoop();
+        announce("Microphone on");
       })
       .catch(function () {
-        status.textContent = "Microphone permission was declined. Simulator mode still works.";
+        setMicUi(false, "Microphone permission was declined.");
+        announce("Microphone permission declined");
       });
   }
 
@@ -927,18 +730,67 @@
     };
     state.peak = 0;
     state.clip = false;
-    var start = document.getElementById("mic-start");
-    var stop = document.getElementById("mic-stop");
-    if (start) start.disabled = false;
-    if (stop) stop.disabled = true;
-    var status = document.getElementById("mic-status");
-    if (status && state.mode === "live") status.textContent = "Microphone is off. Simulator mode is ready with zero permissions.";
+    state.intensity = 0;
+    state.db = -Infinity;
+    state.label = "Quiet";
+    state.urgent = false;
+    state.bands = [0.08, 0.08, 0.08, 0.08, 0.08];
+    setMicUi(false, "Microphone is off.");
+    delete document.body.dataset.levonGraph;
+    delete document.body.dataset.levonFilters;
+    announce("Microphone off");
   }
 
-  document.getElementById("mic-start").addEventListener("click", startMic);
-  document.getElementById("mic-stop").addEventListener("click", stopMic);
-  document.getElementById("flash-toggle").addEventListener("change", function (event) {
-    state.flash = event.target.checked;
+  function toggleMic() {
+    if (state.listening) stopMic();
+    else startMic();
+  }
+
+  document.getElementById("mic-toggle").addEventListener("click", toggleMic);
+  document.getElementById("compass-hit").addEventListener("click", function () {
+    if (!state.listening) startMic();
+  });
+
+  document.getElementById("flash-toggle").addEventListener("click", function () {
+    state.flash = !state.flash;
+    this.setAttribute("aria-pressed", String(state.flash));
+    this.setAttribute("aria-label", state.flash ? "Visual alerts on" : "Visual alerts off");
+  });
+
+  var infoToggle = document.getElementById("info-toggle");
+  var appInfo = document.getElementById("app-info");
+  infoToggle.addEventListener("click", function () {
+    var open = appInfo.hidden;
+    appInfo.hidden = !open;
+    infoToggle.setAttribute("aria-expanded", String(open));
+  });
+
+  function setExpanded(on) {
+    expanded = on;
+    var overlay = document.getElementById("compass-full");
+    overlay.hidden = !on;
+    if (on) {
+      drawRadar(fullCanvas, true);
+      document.getElementById("expand-close").focus();
+    }
+  }
+
+  document.getElementById("expand-btn").addEventListener("click", function () {
+    setExpanded(true);
+  });
+  document.getElementById("expand-close").addEventListener("click", function () {
+    setExpanded(false);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      if (!document.getElementById("visual-alert").hidden) dismissAlert();
+      else if (expanded) setExpanded(false);
+      else if (!appInfo.hidden) {
+        appInfo.hidden = true;
+        infoToggle.setAttribute("aria-expanded", "false");
+      }
+    }
   });
 
   document.querySelectorAll("[data-eq-gain]").forEach(function (input) {
@@ -947,7 +799,6 @@
       state.gain = clamp(Number(event.target.value), 0.5, 8);
       markCustom();
       applyLiveGraph();
-      refreshSimFromTune();
       saveTune();
       syncEqBoard();
     });
@@ -957,7 +808,6 @@
       if (syncingEq) return;
       state.noiseFloor = clamp(Number(event.target.value) / 100, 0, 0.4);
       markCustom();
-      refreshSimFromTune();
       saveTune();
       syncEqBoard();
     });
@@ -979,15 +829,14 @@
       state.eq[idx] = clamp(Number(event.target.value), -12, 12);
       markCustom();
       applyLiveGraph();
-      refreshSimFromTune();
       saveTune();
       syncEqBoard();
     });
   });
-  document.querySelectorAll("[data-eq-cleanup]").forEach(function (input) {
-    input.addEventListener("change", function (event) {
+  document.querySelectorAll("[data-eq-cleanup]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
       if (syncingEq) return;
-      state.noiseCleanup = event.target.checked;
+      state.noiseCleanup = !state.noiseCleanup;
       saveTune();
       syncEqBoard();
       if (audio.stream) {
@@ -1008,55 +857,64 @@
     });
   });
 
-  /* Alarms, timers, visual alerts */
+  function showTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      var on = btn.dataset.tab === name;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", String(on));
+    });
+    document.querySelectorAll(".panel").forEach(function (panel) {
+      var on = panel.dataset.panel === name;
+      panel.classList.toggle("is-active", on);
+      panel.hidden = !on && !desktopQuery.matches;
+    });
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showTab(btn.dataset.tab);
+    });
+  });
+
+  desktopQuery.addEventListener("change", function () {
+    if (desktopQuery.matches) {
+      document.querySelectorAll(".panel").forEach(function (panel) {
+        panel.hidden = false;
+        panel.classList.add("is-active");
+      });
+    } else {
+      var active = document.querySelector(".tab-btn.is-active");
+      showTab(active ? active.dataset.tab : "eq");
+    }
+  });
+
+  document.getElementById("log-clear").addEventListener("click", function () {
+    log = [];
+    renderLog();
+  });
+
   var STORE = "levon-ai-alarms-v1";
   var TIMER_STORE = "levon-ai-timers-v1";
   var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var alertTimer = 0;
 
-  function starterAlarms() {
-    return [
-      {
-        id: "starter-wake",
-        label: "Morning light",
-        time: "07:00",
-        category: "Wake Up",
-        days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
-        style: "gold",
-        haptic: true
-      },
-      {
-        id: "starter-meds",
-        label: "Evening medication",
-        time: "20:30",
-        category: "Medication",
-        days: DAYS.slice(),
-        style: "beacon",
-        haptic: true
-      },
-      {
-        id: "starter-walk",
-        label: "Pack walk",
-        time: "17:30",
-        category: "Pack Walk",
-        days: DAYS.slice(),
-        style: "rain",
-        haptic: false
-      }
-    ];
-  }
-
   function loadAlarms() {
     try {
-      var raw = localStorage.getItem(STORE);
-      if (!raw) {
-        var seeded = starterAlarms();
-        localStorage.setItem(STORE, JSON.stringify(seeded));
-        return seeded;
-      }
-      return JSON.parse(raw);
+      var raw = JSON.parse(localStorage.getItem(STORE) || "[]");
+      if (!Array.isArray(raw)) return [];
+      return raw
+        .filter(function (alarm) {
+          return alarm && alarm.id && String(alarm.id).indexOf("starter-") !== 0;
+        })
+        .map(function (alarm) {
+          if (typeof alarm.enabled !== "boolean") alarm.enabled = true;
+          if (!alarm.days) alarm.days = DAYS.slice();
+          if (!alarm.style) alarm.style = "gold";
+          if (typeof alarm.haptic !== "boolean") alarm.haptic = true;
+          return alarm;
+        });
     } catch (err) {
-      return starterAlarms();
+      return [];
     }
   }
 
@@ -1066,7 +924,8 @@
 
   function loadTimers() {
     try {
-      return JSON.parse(localStorage.getItem(TIMER_STORE) || "[]");
+      var raw = JSON.parse(localStorage.getItem(TIMER_STORE) || "[]");
+      return Array.isArray(raw) ? raw : [];
     } catch (err) {
       return [];
     }
@@ -1077,45 +936,49 @@
   }
 
   var alarms = loadAlarms();
+  saveAlarms(alarms);
   var timers = loadTimers();
   var fired = {};
-
-  function styleName(style) {
-    if (style === "beacon") return "High-Contrast Beacon";
-    if (style === "rain") return "Gentle Rain Ripple";
-    return "Warm Gold Pulse";
-  }
 
   function renderAlarms() {
     var list = document.getElementById("alarm-list");
     list.replaceChildren();
+    if (!alarms.length && !timers.length) {
+      var empty = document.createElement("p");
+      empty.className = "empty-note";
+      empty.textContent = "No alarms or timers yet.";
+      list.appendChild(empty);
+      return;
+    }
     alarms.forEach(function (alarm) {
-      var card = document.createElement("article");
-      card.className = "card alarm-item";
-      card.innerHTML =
-        "<div><p class=\"eyebrow\">" +
-        alarm.category +
-        "</p><h3>" +
-        alarm.label +
-        "</h3><p class=\"note\">" +
-        alarm.time +
-        " · " +
-        alarm.days.join(" ") +
-        " · " +
-        styleName(alarm.style) +
-        (alarm.haptic ? " · Haptic" : "") +
-        "</p></div><div class=\"alarm-actions\"><button type=\"button\" class=\"btn btn-solid test-alert\">Test Alert</button><button type=\"button\" class=\"btn delete-alarm\">Delete</button></div>";
-      card.querySelector(".test-alert").addEventListener("click", function () {
-        fireAlert(alarm, true);
+      var row = document.createElement("article");
+      row.className = "alarm-row" + (alarm.enabled ? "" : " is-off");
+      row.innerHTML =
+        "<div><strong></strong><div class=\"log-meta\"></div></div>" +
+        "<div class=\"row-actions\">" +
+        "<button type=\"button\" class=\"icon-btn toggle-alarm\" aria-label=\"Toggle alarm\"></button>" +
+        "<button type=\"button\" class=\"icon-btn delete-alarm\" aria-label=\"Delete alarm\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-trash\"/></svg></button>" +
+        "</div>";
+      row.querySelector("strong").textContent = alarm.time;
+      row.querySelector(".log-meta").textContent = alarm.label || "Alarm";
+      var toggle = row.querySelector(".toggle-alarm");
+      toggle.setAttribute("aria-pressed", String(alarm.enabled));
+      toggle.innerHTML = alarm.enabled
+        ? '<svg class="icon" aria-hidden="true"><use href="#i-alarm"/></svg>'
+        : '<svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>';
+      toggle.addEventListener("click", function () {
+        alarm.enabled = !alarm.enabled;
+        saveAlarms(alarms);
+        renderAlarms();
       });
-      card.querySelector(".delete-alarm").addEventListener("click", function () {
+      row.querySelector(".delete-alarm").addEventListener("click", function () {
         alarms = alarms.filter(function (item) {
           return item.id !== alarm.id;
         });
         saveAlarms(alarms);
         renderAlarms();
       });
-      list.appendChild(card);
+      list.appendChild(row);
     });
   }
 
@@ -1129,13 +992,19 @@
       var row = document.createElement("div");
       row.className = "timer-live";
       row.innerHTML =
-        "<span>" +
-        timer.label +
-        "</span><strong>" +
-        String(mins).padStart(2, "0") +
-        ":" +
-        String(secs).padStart(2, "0") +
-        "</strong>";
+        "<span></span><div class=\"row-actions\"><strong></strong>" +
+        "<button type=\"button\" class=\"icon-btn delete-timer\" aria-label=\"Cancel timer\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-trash\"/></svg></button></div>";
+      row.querySelector("span").textContent = timer.label;
+      row.querySelector("strong").textContent =
+        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+      row.querySelector(".delete-timer").addEventListener("click", function () {
+        timers = timers.filter(function (item) {
+          return item.id !== timer.id;
+        });
+        saveTimers(timers);
+        renderTimers();
+        renderAlarms();
+      });
       box.appendChild(row);
     });
   }
@@ -1144,22 +1013,23 @@
     if (navigator.vibrate) navigator.vibrate(pattern);
   }
 
-  function fireAlert(alarm, isTest) {
+  function fireAlert(alarm) {
     var overlay = document.getElementById("visual-alert");
     overlay.hidden = false;
     overlay.className = "visual-alert style-" + (alarm.style || "gold");
-    document.getElementById("alert-kicker").textContent = isTest ? "Test visual alert" : "Visual alert";
-    document.getElementById("alert-title").textContent = alarm.label;
-    document.getElementById("alert-copy").textContent =
-      (alarm.time || "Timer") + " · " + (alarm.category || "Reminder") + " · " + styleName(alarm.style);
+    document.getElementById("alert-kicker").textContent = "Visual alert";
+    document.getElementById("alert-title").textContent = alarm.label || "Alarm";
+    document.getElementById("alert-copy").textContent = (alarm.time || "Timer") + " · silent visual alarm";
     document.body.classList.remove("alert-edge-pulse", "alert-beacon");
-    if (still || alarm.style === "beacon") document.body.classList.add("alert-beacon");
-    else document.body.classList.add("alert-edge-pulse");
-    if (alarm.haptic) haptic(alarm.style === "beacon" ? [80, 40, 80, 40, 160] : [40, 30, 40]);
-    announce((isTest ? "Test alert: " : "Alarm: ") + alarm.label);
+    if (state.flash) {
+      if (still || alarm.style === "beacon") document.body.classList.add("alert-beacon");
+      else document.body.classList.add("alert-edge-pulse");
+    }
+    if (alarm.haptic !== false) haptic(alarm.style === "beacon" ? [80, 40, 80, 40, 160] : [40, 30, 40, 30, 80]);
+    announce("Alarm: " + (alarm.label || "Alarm"));
     document.getElementById("alert-dismiss").focus();
     clearTimeout(alertTimer);
-    alertTimer = setTimeout(dismissAlert, 8000);
+    alertTimer = setTimeout(dismissAlert, 12000);
   }
 
   function dismissAlert() {
@@ -1173,48 +1043,42 @@
 
   document.getElementById("alarm-form").addEventListener("submit", function (event) {
     event.preventDefault();
-    var days = Array.prototype.map
-      .call(document.querySelectorAll("#alarm-days input:checked"), function (input) {
-        return input.value;
-      });
-    if (!days.length) days = DAYS.slice();
+    var time = document.getElementById("alarm-time").value;
+    if (!time) return;
     var alarm = {
       id: "alarm-" + Date.now(),
       label: document.getElementById("alarm-label").value.trim() || "Alarm",
-      time: document.getElementById("alarm-time").value,
-      category: document.getElementById("alarm-category").value,
-      days: days,
-      style: document.getElementById("alarm-style").value,
-      haptic: document.getElementById("alarm-haptic").checked
+      time: time,
+      category: "Alarm",
+      days: DAYS.slice(),
+      style: "beacon",
+      haptic: true,
+      enabled: true
     };
     alarms.push(alarm);
     saveAlarms(alarms);
     renderAlarms();
     event.target.reset();
-    document.getElementById("alarm-haptic").checked = true;
   });
 
   function startTimer(mins, label) {
     timers.push({
       id: "timer-" + Date.now(),
-      label: label || mins + " minute reminder",
+      label: label || mins + "m timer",
       endsAt: Date.now() + mins * 60000,
-      style: "gold",
+      style: "beacon",
       haptic: true,
-      category: "Kitchen / Oven"
+      category: "Timer"
     });
     saveTimers(timers);
     renderTimers();
+    renderAlarms();
   }
 
   document.querySelectorAll("#timer-quick [data-mins]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      startTimer(Number(btn.dataset.mins), btn.dataset.mins + " minute timer");
+      startTimer(Number(btn.dataset.mins), btn.dataset.mins + "m timer");
     });
-  });
-  document.getElementById("timer-form").addEventListener("submit", function (event) {
-    event.preventDefault();
-    startTimer(Number(document.getElementById("timer-mins").value), document.getElementById("timer-label").value.trim());
   });
 
   function clockTick() {
@@ -1222,42 +1086,51 @@
     var stamp = now.toTimeString().slice(0, 5);
     var day = DAYS[now.getDay()];
     alarms.forEach(function (alarm) {
+      if (!alarm.enabled) return;
       var key = alarm.id + "-" + now.toDateString() + "-" + stamp;
       if (alarm.time === stamp && alarm.days.indexOf(day) !== -1 && !fired[key]) {
         fired[key] = true;
-        fireAlert(alarm, false);
+        fireAlert(alarm);
       }
     });
     var remaining = [];
     timers.forEach(function (timer) {
-      if (timer.endsAt <= Date.now()) fireAlert(timer, false);
+      if (timer.endsAt <= Date.now()) fireAlert(timer);
       else remaining.push(timer);
     });
     if (remaining.length !== timers.length) {
       timers = remaining;
       saveTimers(timers);
+      renderAlarms();
     }
     renderTimers();
-    decayTick();
+  }
+
+  var hapticStatus = document.getElementById("haptic-status");
+  if (!navigator.vibrate) hapticStatus.classList.add("is-off");
+
+  if (desktopQuery.matches) {
+    document.querySelectorAll(".panel").forEach(function (panel) {
+      panel.hidden = false;
+      panel.classList.add("is-active");
+    });
   }
 
   renderAlarms();
   renderTimers();
   renderLog();
-  setDirection("N");
   syncEqBoard();
+  setMicUi(false);
   paint();
   if (still) {
-    drawRadar(mini, false);
-    drawRadar(stage, true);
+    drawRadar(stage, false);
+    drawSpectrum();
   }
   setInterval(clockTick, 250);
   window.addEventListener("resize", function () {
-    drawRadar(mini, false);
-    drawRadar(stage, true);
-    if (!hud.hidden) {
-      drawRadar(hudCanvas, true);
-      drawSpectrum();
-    }
+    syncEqBoard();
+    drawRadar(stage, false);
+    drawSpectrum();
+    if (expanded) drawRadar(fullCanvas, true);
   });
 })();

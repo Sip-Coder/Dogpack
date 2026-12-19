@@ -2,558 +2,287 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#110E0C">
-  <meta name="description" content="Levon AI — a visual and tactile companion for people who are deaf or hard of hearing. Named for Gabriel St. James’s hearing dog Levon.">
-  <title>Levon AI — Sound made visible</title>
+  <meta name="description" content="Levon AI — a live visual and tactile sound companion for people who are deaf or hard of hearing. Named for Gabriel St. James’s hearing dog Levon.">
+  <title>Levon AI</title>
   <link rel="icon" href="../assets/dpc-favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-64.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=levon2">
-  <link rel="stylesheet" href="../css/levon.css?v=levon2">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=levon3">
+  <link rel="stylesheet" href="../css/levon.css?v=levon3">
 </head>
-<body class="levon-page">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="levon-app">
+  <a class="skip-link" href="#main">Skip to app</a>
 
-  <header class="site-header">
-    <div class="house-tabbar">
-      <div class="wrap house-tabbar-inner">
-        <img class="house-tab-emblem" src="../assets/tees/dpt-mark.svg" alt="" width="28" height="28">
-        <nav class="house-tabs" aria-label="Home">
-          <a class="house-tab" href="../">Home</a>
-          <a class="house-tab is-active" href="./" aria-current="page">Levon AI</a>
-        </nav>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <ellipse cx="7.2" cy="8.2" rx="2.1" ry="2.6"/>
+      <ellipse cx="12" cy="6.4" rx="2.2" ry="2.7"/>
+      <ellipse cx="16.8" cy="8.2" rx="2.1" ry="2.6"/>
+      <ellipse cx="5.4" cy="12.6" rx="1.9" ry="2.3"/>
+      <ellipse cx="18.6" cy="12.6" rx="1.9" ry="2.3"/>
+      <path d="M8.2 16.2c.4-2.2 2-3.4 3.8-3.4s3.4 1.2 3.8 3.4c.3 1.7-.8 3.4-3.8 3.4s-4.1-1.7-3.8-3.4z"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="9" y="3.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5M9 20.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24">
+      <rect x="9" y="3.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5M9 20.5h6M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-flash" viewBox="0 0 24 24">
+      <path d="M13 2 5 13h6l-1 9 9-12h-6l0-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-eq" viewBox="0 0 24 24">
+      <path d="M6 4v16M12 4v16M18 4v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="6" cy="9" r="2.1" fill="currentColor"/>
+      <circle cx="12" cy="15" r="2.1" fill="currentColor"/>
+      <circle cx="18" cy="8" r="2.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-alarm" viewBox="0 0 24 24">
+      <circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 10v3.2l2.2 1.4M8 4.5 5.5 7M16 4.5 18.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-log" viewBox="0 0 24 24">
+      <path d="M7 5h12v15H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M9 9h8M9 13h8M9 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M5 12a7 7 0 1 0 2-4.9M5 5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-clean" viewBox="0 0 24 24">
+      <path d="M4 13c2.4-4 5.2-6 8-6s5.6 2 8 6c-2.4 4-5.2 6-8 6s-5.6-2-8-6z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="13" r="2.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M5 7h14M9 7V5h6v2M8 7l.8 12h6.4L16 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 11v5M12 8h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-haptic" viewBox="0 0 24 24">
+      <rect x="8" y="5" width="8" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M4 9v6M20 9v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell" id="main">
+    <header class="app-bar">
+      <div class="app-brand">
+        <svg class="icon paw-icon" aria-hidden="true"><use href="#i-paw"/></svg>
+        <div class="app-brand-copy">
+          <strong>Levon AI</strong>
+          <nav class="house-switch" aria-label="Home">
+            <a href="../">Home</a>
+            <span aria-hidden="true">·</span>
+            <a href="./" aria-current="page">Levon AI</a>
+          </nav>
+        </div>
       </div>
-    </div>
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <img src="../assets/tees/dpt-mark.svg" alt="" width="40" height="40">
-        <span class="brand-name">Levon AI<span class="brand-sub">Sound made visible.</span></span>
-      </a>
-      <nav class="nav-desktop" aria-label="Primary">
-        <a href="#compass">Compass</a>
-        <a href="#alarms">Alarms</a>
-        <a href="#story">Story</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <div class="app-bar-actions">
+        <span class="mic-pill" id="mic-pill" data-state="off">Off</span>
+        <button type="button" class="icon-btn mic-toggle" id="mic-toggle" aria-pressed="false" aria-label="Turn microphone on">
+          <svg class="icon icon-mic-on" aria-hidden="true"><use href="#i-mic"/></svg>
+          <svg class="icon icon-mic-off" aria-hidden="true"><use href="#i-mic-off"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="flash-toggle" aria-pressed="true" aria-label="Visual alerts on" title="Visual alerts">
+          <svg class="icon" aria-hidden="true"><use href="#i-flash"/></svg>
+        </button>
+        <span class="icon-btn status-haptic" id="haptic-status" title="Haptic alerts" aria-label="Haptic alerts available">
+          <svg class="icon" aria-hidden="true"><use href="#i-haptic"/></svg>
+        </span>
+        <button type="button" class="icon-btn" id="info-toggle" aria-expanded="false" aria-controls="app-info" aria-label="About Levon AI">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
         </button>
       </div>
-    </div>
-    <nav class="nav-mobile wrap" id="nav-mobile" aria-label="Mobile">
-      <a href="#compass">Compass</a>
-      <a href="#alarms">Alarms</a>
-      <a href="#story">Story</a>
-    </nav>
-  </header>
+    </header>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>LEVON AI · SOUND MADE VISIBLE · HEARING DOG · I CAN'T HEAR THE RAIN · LAS VEGAS, NV · VISUAL ALERTS · TACTILE COMPANION</span>
-      <span>LEVON AI · SOUND MADE VISIBLE · HEARING DOG · I CAN'T HEAR THE RAIN · LAS VEGAS, NV · VISUAL ALERTS · TACTILE COMPANION</span>
+    <p class="app-info" id="app-info" hidden>Named for Gabriel St. James’s hearing dog Levon. Live listening stays on this device.</p>
+
+    <section class="monitor-stage" id="monitor-stage" aria-label="Live audio monitor">
+      <button type="button" class="compass-hit" id="compass-hit" aria-label="Start live listening">
+        <canvas id="compass-stage" width="280" height="280" aria-label="Audio Awareness Compass"></canvas>
+      </button>
+      <div class="monitor-readout">
+        <p class="monitor-level"><strong id="stage-pct">0%</strong><span id="stage-db">−∞ dB</span></p>
+        <p class="monitor-label" id="stage-label">Quiet</p>
+        <p class="monitor-meta" id="stage-meta">Tap mic to listen</p>
+        <canvas id="spectrum-canvas" width="160" height="56" aria-label="Live spectrum"></canvas>
+      </div>
+      <button type="button" class="icon-btn expand-btn" id="expand-btn" aria-label="Expand compass">
+        <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </button>
+    </section>
+
+    <div class="workspace" id="workspace">
+      <section class="panel panel-eq is-active" id="panel-eq" data-panel="eq" aria-labelledby="tab-eq">
+        <div class="eq-presets" role="group" aria-label="EQ presets">
+          <button type="button" class="chip eq-preset" data-preset="speech" aria-pressed="true">Speech</button>
+          <button type="button" class="chip eq-preset" data-preset="high" aria-pressed="false">High</button>
+          <button type="button" class="chip eq-preset" data-preset="alarms" aria-pressed="false">Alerts</button>
+          <button type="button" class="chip eq-preset" data-preset="flat" aria-pressed="false">Flat</button>
+          <button type="button" class="icon-btn eq-reset" data-eq-reset aria-label="Reset EQ">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>
+          </button>
+        </div>
+
+        <div class="eq-sliders">
+          <label class="eq-slider">
+            <span class="eq-slider-top"><span>Gain</span><strong data-eq-gain-readout>3.0× · +9.5 dB</strong></span>
+            <input type="range" data-eq-gain min="0.5" max="8" step="0.1" value="3" aria-valuemin="0.5" aria-valuemax="8" aria-valuenow="3">
+          </label>
+          <label class="eq-slider">
+            <span class="eq-slider-top"><span>Gate</span><strong data-eq-gate-readout>9%</strong></span>
+            <input type="range" data-eq-gate min="0" max="40" step="1" value="9">
+          </label>
+          <label class="eq-slider">
+            <span class="eq-slider-top"><span>Smooth</span><strong data-eq-smooth-readout>0.55</strong></span>
+            <input type="range" data-eq-smooth min="0.35" max="0.90" step="0.01" value="0.55">
+          </label>
+          <button type="button" class="icon-btn cleanup-toggle" data-eq-cleanup aria-pressed="false" aria-label="Browser cleanup off" title="Browser Noise Cleanup">
+            <svg class="icon" aria-hidden="true"><use href="#i-clean"/></svg>
+          </button>
+        </div>
+
+        <div class="eq-peak-row">
+          <span>Input</span>
+          <div class="eq-peak-track" aria-hidden="true"><span data-eq-peak-fill></span></div>
+          <strong data-eq-peak-readout>0%</strong>
+          <span class="eq-peak-clip" data-eq-clip hidden>Clip</span>
+        </div>
+
+        <div class="eq-faders" role="group" aria-label="5-band graphic EQ">
+          <div class="eq-fader">
+            <span class="eq-fader-db" data-eq-db="0">-4 dB</span>
+            <div class="eq-fader-well">
+              <span class="eq-fader-level" data-eq-level="0"></span>
+              <input type="range" min="-12" max="12" step="1" value="-4" data-eq-band="0" aria-label="100 Hz">
+            </div>
+            <span class="eq-fader-freq">100</span>
+          </div>
+          <div class="eq-fader">
+            <span class="eq-fader-db" data-eq-db="1">-1 dB</span>
+            <div class="eq-fader-well">
+              <span class="eq-fader-level" data-eq-level="1"></span>
+              <input type="range" min="-12" max="12" step="1" value="-1" data-eq-band="1" aria-label="300 Hz">
+            </div>
+            <span class="eq-fader-freq">300</span>
+          </div>
+          <div class="eq-fader">
+            <span class="eq-fader-db" data-eq-db="2">+3 dB</span>
+            <div class="eq-fader-well">
+              <span class="eq-fader-level" data-eq-level="2"></span>
+              <input type="range" min="-12" max="12" step="1" value="3" data-eq-band="2" aria-label="1 kHz">
+            </div>
+            <span class="eq-fader-freq">1k</span>
+          </div>
+          <div class="eq-fader">
+            <span class="eq-fader-db" data-eq-db="3">+4 dB</span>
+            <div class="eq-fader-well">
+              <span class="eq-fader-level" data-eq-level="3"></span>
+              <input type="range" min="-12" max="12" step="1" value="4" data-eq-band="3" aria-label="3.5 kHz">
+            </div>
+            <span class="eq-fader-freq">3.5k</span>
+          </div>
+          <div class="eq-fader">
+            <span class="eq-fader-db" data-eq-db="4">+1 dB</span>
+            <div class="eq-fader-well">
+              <span class="eq-fader-level" data-eq-level="4"></span>
+              <input type="range" min="-12" max="12" step="1" value="1" data-eq-band="4" aria-label="8 kHz">
+            </div>
+            <span class="eq-fader-freq">8k</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-alarms" id="panel-alarms" data-panel="alarms" hidden aria-labelledby="tab-alarms">
+        <div class="timer-quick" id="timer-quick" role="group" aria-label="Quick timers">
+          <button type="button" class="chip" data-mins="1">1m</button>
+          <button type="button" class="chip" data-mins="5">5m</button>
+          <button type="button" class="chip" data-mins="10">10m</button>
+          <button type="button" class="chip" data-mins="15">15m</button>
+        </div>
+        <form class="alarm-create" id="alarm-form">
+          <input type="time" id="alarm-time" name="time" required aria-label="Alarm time">
+          <input type="text" id="alarm-label" name="label" maxlength="32" placeholder="Label" aria-label="Alarm label">
+          <button type="submit" class="icon-btn gold" aria-label="Add alarm">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          </button>
+        </form>
+        <div class="alarm-scroll" id="alarm-scroll">
+          <div class="live-timers" id="live-timers" aria-live="polite"></div>
+          <div class="alarm-list" id="alarm-list"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-log" id="panel-log" data-panel="log" hidden aria-labelledby="tab-log">
+        <div class="log-head">
+          <span>Sound Activity</span>
+          <button type="button" class="icon-btn" id="log-clear" aria-label="Clear log">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+          </button>
+        </div>
+        <ol class="event-log" id="event-log" aria-live="polite"></ol>
+      </section>
     </div>
+
+    <nav class="tab-bar" role="tablist" aria-label="Workspace">
+      <button type="button" class="tab-btn is-active" id="tab-eq" role="tab" aria-selected="true" aria-controls="panel-eq" data-tab="eq">
+        <svg class="icon" aria-hidden="true"><use href="#i-eq"/></svg>
+        <span>EQ</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-alarms" role="tab" aria-selected="false" aria-controls="panel-alarms" data-tab="alarms">
+        <svg class="icon" aria-hidden="true"><use href="#i-alarm"/></svg>
+        <span>Alarms</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-log" role="tab" aria-selected="false" aria-controls="panel-log" data-tab="log">
+        <svg class="icon" aria-hidden="true"><use href="#i-log"/></svg>
+        <span>Log</span>
+      </button>
+    </nav>
   </div>
 
-  <button type="button" class="compass-dock frame" id="compass-dock" aria-haspopup="dialog" aria-controls="compass-hud" aria-expanded="false" aria-label="Open Audio Awareness Compass">
-    <canvas id="compass-mini" width="168" height="168" aria-hidden="true"></canvas>
-    <span class="compass-dock-meta">
-      <span class="compass-dock-kicker">Audio Compass</span>
-      <span class="compass-dock-label" id="compass-dock-label">Quiet</span>
-      <span class="compass-dock-dir" id="compass-dock-dir">—</span>
-    </span>
-    <span class="compass-dock-bar" aria-hidden="true"><span id="compass-dock-fill"></span></span>
-  </button>
+  <div class="compass-full" id="compass-full" hidden>
+    <div class="compass-full-bar">
+      <strong>Compass</strong>
+      <button type="button" class="icon-btn" id="expand-close" aria-label="Close expanded compass">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <canvas id="compass-full-canvas" width="520" height="520" aria-label="Expanded Audio Awareness Compass"></canvas>
+    <p class="monitor-label" id="full-label">Quiet</p>
+    <p class="monitor-meta" id="full-meta">0% · −∞ dB</p>
+  </div>
 
   <div class="edge-alert" id="edge-alert" hidden aria-hidden="true"></div>
 
-  <main id="main">
-    <section class="hero levon-hero" id="top" aria-labelledby="hero-title">
-      <div class="ripple-motif" aria-hidden="true">
-        <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="#D4A44C" stroke-width="1.1">
-            <circle cx="200" cy="200" r="28"/>
-            <circle cx="200" cy="200" r="56"/>
-            <circle cx="200" cy="200" r="88"/>
-            <circle cx="200" cy="200" r="124"/>
-            <circle cx="200" cy="200" r="164"/>
-            <circle cx="200" cy="200" r="198"/>
-          </g>
-          <g fill="none" stroke="#8eb8c9" stroke-width="0.7" opacity="0.7">
-            <circle cx="200" cy="200" r="42"/>
-            <circle cx="200" cy="200" r="106"/>
-            <circle cx="200" cy="200" r="180"/>
-          </g>
-        </svg>
-      </div>
-      <div class="wrap levon-hero-grid">
-        <div class="hero-copy">
-          <p class="chapter">06 · Levon AI</p>
-          <p class="eyebrow">Named for Levon · I Can’t Hear the Rain</p>
-          <h1 id="hero-title">When you can’t hear the rain.</h1>
-          <p class="lead">When you can’t hear the doorbell, the siren, or the rain—Levon turns sound into sight and touch.</p>
-          <p>Levon is Gabriel’s hearing dog. This companion is built in his name: a practical visual and tactile workspace for people who are deaf or hard of hearing. Watch the compass. Set a silent alarm. Feel the alert.</p>
-          <div class="hero-actions">
-            <a class="btn btn-solid" href="#compass">Open the compass</a>
-            <a class="btn" href="#alarms">Set a visual alarm</a>
-          </div>
-        </div>
-        <aside class="levon-hero-card frame">
-          <img class="paw-mark" src="../assets/paw-print.svg" alt="" width="92" height="108">
-          <p class="eyebrow">Hearing-dog companion</p>
-          <h2>Sight and touch, on watch.</h2>
-          <p>A trained hearing dog alerts to the sounds that keep a house safe. Levon AI does the same work on a screen: direction, intensity, and a silent visual alarm you cannot miss.</p>
-          <p class="note">Simulator mode works immediately. Live microphone listening is opt-in.</p>
-        </aside>
-      </div>
-    </section>
-
-    <hr class="stitch">
-
-    <section class="section levon-compass-section" id="compass" aria-labelledby="compass-title">
-      <div class="wrap">
-        <p class="chapter">Audio Awareness Compass</p>
-        <p class="eyebrow">Direction · intensity · frequency</p>
-        <h2 id="compass-title">See where the sound is coming from.</h2>
-        <p class="lead">The compact compass stays in the top-right corner. Tap it to enlarge the HUD. Use the simulator with no permissions, or opt in to live listening. Tune mic sensitivity and the 5-band EQ on the studio board below.</p>
-
-        <div class="mode-row" role="tablist" aria-label="Compass mode">
-          <button type="button" class="mode-btn" id="mode-sim" role="tab" aria-selected="true" aria-controls="sim-panel">Sound Simulator</button>
-          <button type="button" class="mode-btn" id="mode-live" role="tab" aria-selected="false" aria-controls="live-panel">Live Phone / Mic</button>
-        </div>
-
-        <div class="compass-workspace">
-          <div class="compass-stage frame">
-            <canvas id="compass-stage" width="420" height="420" aria-label="Directional audio radar"></canvas>
-            <p class="compass-stage-readout">
-              <span id="stage-label">Listening for a simulated event</span>
-              <span id="stage-meta">Direction — · Intensity 0%</span>
-            </p>
-          </div>
-
-          <div class="compass-controls">
-            <div id="sim-panel" role="tabpanel" aria-labelledby="mode-sim">
-              <p class="eyebrow">Quick-trigger sounds</p>
-              <div class="sound-grid" id="sound-grid">
-                <button type="button" class="sound-btn" data-sound="doorbell">Doorbell</button>
-                <button type="button" class="sound-btn" data-sound="smoke">Smoke Alarm</button>
-                <button type="button" class="sound-btn" data-sound="siren">Emergency Siren</button>
-                <button type="button" class="sound-btn" data-sound="knock">Knock at Door</button>
-                <button type="button" class="sound-btn" data-sound="bark">Dog Bark</button>
-                <button type="button" class="sound-btn" data-sound="name">Name Called</button>
-                <button type="button" class="sound-btn" data-sound="horn">Car Horn</button>
-                <button type="button" class="sound-btn" data-sound="rain">Rain &amp; Thunder</button>
-              </div>
-              <fieldset class="dir-fieldset">
-                <legend>Compass direction</legend>
-                <div class="dir-grid" id="dir-grid">
-                  <button type="button" class="dir-btn" data-dir="N" aria-pressed="true">N</button>
-                  <button type="button" class="dir-btn" data-dir="NE" aria-pressed="false">NE</button>
-                  <button type="button" class="dir-btn" data-dir="E" aria-pressed="false">E</button>
-                  <button type="button" class="dir-btn" data-dir="SE" aria-pressed="false">SE</button>
-                  <button type="button" class="dir-btn" data-dir="S" aria-pressed="false">S</button>
-                  <button type="button" class="dir-btn" data-dir="SW" aria-pressed="false">SW</button>
-                  <button type="button" class="dir-btn" data-dir="W" aria-pressed="false">W</button>
-                  <button type="button" class="dir-btn" data-dir="NW" aria-pressed="false">NW</button>
-                  <button type="button" class="dir-btn" data-dir="random" aria-pressed="false">Random</button>
-                </div>
-              </fieldset>
-            </div>
-
-            <div id="live-panel" role="tabpanel" aria-labelledby="mode-live" hidden>
-              <p class="eyebrow">Opt-in live listening</p>
-              <p>Live mode uses the Web Audio API. Nothing is recorded or uploaded. Speech is pre-amped, then shaped by the 5-band EQ before the compass reads level, frequency bands, and stereo balance when two channels are available.</p>
-              <div class="hero-actions">
-                <button type="button" class="btn btn-solid" id="mic-start">Start microphone</button>
-                <button type="button" class="btn" id="mic-stop" disabled>Stop microphone</button>
-              </div>
-              <p class="note" id="mic-status">Microphone is off. Simulator mode is ready with zero permissions.</p>
-              <p class="note" id="mic-fallback" hidden>This microphone is mono. Direction is shown as an omnidirectional intensity pulse until a stereo input is available.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="eq-board frame" id="eq-board">
-          <div class="eq-board-head">
-            <div>
-              <p class="eyebrow">Studio board</p>
-              <h3 id="eq-heading">EQ &amp; Mic Sensitivity</h3>
-              <p class="note">Raise a normal speaking voice, quiet room hum, and shape rumble, warmth, voice, clarity, and alerts. Settings stay on this device.</p>
-            </div>
-            <p class="eq-active-preset" data-eq-preset-label>Speech Focus</p>
-          </div>
-
-          <div class="eq-presets" role="group" aria-label="EQ presets">
-            <button type="button" class="eq-preset" data-preset="speech" aria-pressed="true">Speech Focus</button>
-            <button type="button" class="eq-preset" data-preset="high" aria-pressed="false">High Sensitivity</button>
-            <button type="button" class="eq-preset" data-preset="alarms" aria-pressed="false">Alarms &amp; Doorbells</button>
-            <button type="button" class="eq-preset" data-preset="flat" aria-pressed="false">Flat</button>
-            <button type="button" class="eq-reset" data-eq-reset>Reset</button>
-          </div>
-
-          <div class="eq-controls">
-            <label class="eq-slider">
-              <span class="eq-slider-top">
-                <span>Mic Sensitivity</span>
-                <strong data-eq-gain-readout>3.0× · +9.5 dB</strong>
-              </span>
-              <input type="range" data-eq-gain min="0.5" max="8" step="0.1" value="3" aria-valuemin="0.5" aria-valuemax="8" aria-valuenow="3">
-            </label>
-            <div class="eq-peak">
-              <div class="eq-slider-top">
-                <span>Input level</span>
-                <strong data-eq-peak-readout>0%</strong>
-              </div>
-              <div class="eq-peak-track" aria-hidden="true"><span data-eq-peak-fill></span></div>
-              <span class="eq-peak-clip" data-eq-clip hidden>Clip</span>
-            </div>
-            <label class="eq-slider">
-              <span class="eq-slider-top">
-                <span>Noise Gate / Floor</span>
-                <strong data-eq-gate-readout>9%</strong>
-              </span>
-              <input type="range" data-eq-gate min="0" max="40" step="1" value="9">
-            </label>
-            <label class="eq-slider">
-              <span class="eq-slider-top">
-                <span>Meter Smoothing</span>
-                <strong data-eq-smooth-readout>0.55 · Balanced</strong>
-              </span>
-              <input type="range" data-eq-smooth min="0.35" max="0.90" step="0.01" value="0.55">
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-eq-cleanup>
-              Browser Noise Cleanup
-            </label>
-          </div>
-
-          <div class="eq-faders" role="group" aria-label="5-band graphic EQ">
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="0">-4 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="0"></span>
-                <input type="range" min="-12" max="12" step="1" value="-4" data-eq-band="0" aria-label="100 Hz Low and Rumble">
-              </div>
-              <span class="eq-fader-freq">100 Hz</span>
-              <span class="eq-fader-name">Low / Rumble</span>
-            </div>
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="1">-1 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="1"></span>
-                <input type="range" min="-12" max="12" step="1" value="-1" data-eq-band="1" aria-label="300 Hz Warmth">
-              </div>
-              <span class="eq-fader-freq">300 Hz</span>
-              <span class="eq-fader-name">Warmth</span>
-            </div>
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="2">+3 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="2"></span>
-                <input type="range" min="-12" max="12" step="1" value="3" data-eq-band="2" aria-label="1 kHz Voice">
-              </div>
-              <span class="eq-fader-freq">1 kHz</span>
-              <span class="eq-fader-name">Voice</span>
-            </div>
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="3">+4 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="3"></span>
-                <input type="range" min="-12" max="12" step="1" value="4" data-eq-band="3" aria-label="3.5 kHz Clarity and Speech">
-              </div>
-              <span class="eq-fader-freq">3.5 kHz</span>
-              <span class="eq-fader-name">Clarity</span>
-            </div>
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="4">+1 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="4"></span>
-                <input type="range" min="-12" max="12" step="1" value="1" data-eq-band="4" aria-label="8 kHz Alerts and Chimes">
-              </div>
-              <span class="eq-fader-freq">8 kHz</span>
-              <span class="eq-fader-name">Alerts</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section levon-alarms-section" id="alarms" aria-labelledby="alarms-title">
-      <div class="wrap">
-        <p class="chapter">Alarms &amp; Reminders</p>
-        <p class="eyebrow">Visual · haptic · silent</p>
-        <h2 id="alarms-title">A house that flashes instead of ringing.</h2>
-        <p class="lead">Set a time, choose a visual style, and test the alert. When a timer or alarm reaches zero, the screen itself becomes the bell.</p>
-
-        <div class="alarm-layout">
-          <form class="alarm-form card" id="alarm-form">
-            <p class="eyebrow">New alarm</p>
-            <label>Label
-              <input type="text" id="alarm-label" name="label" maxlength="48" required placeholder="Evening medication">
-            </label>
-            <label>Time
-              <input type="time" id="alarm-time" name="time" required>
-            </label>
-            <label>Category
-              <select id="alarm-category" name="category">
-                <option>Wake Up</option>
-                <option>Medication</option>
-                <option>Doorbell Watch</option>
-                <option>Pack Walk</option>
-                <option>Kitchen / Oven</option>
-                <option>Appointment</option>
-              </select>
-            </label>
-            <fieldset class="day-fieldset">
-              <legend>Repeat days</legend>
-              <div class="day-grid" id="alarm-days">
-                <label><input type="checkbox" name="day" value="Sun"> Sun</label>
-                <label><input type="checkbox" name="day" value="Mon" checked> Mon</label>
-                <label><input type="checkbox" name="day" value="Tue" checked> Tue</label>
-                <label><input type="checkbox" name="day" value="Wed" checked> Wed</label>
-                <label><input type="checkbox" name="day" value="Thu" checked> Thu</label>
-                <label><input type="checkbox" name="day" value="Fri" checked> Fri</label>
-                <label><input type="checkbox" name="day" value="Sat"> Sat</label>
-              </div>
-            </fieldset>
-            <label>Visual Alert Style
-              <select id="alarm-style" name="style">
-                <option value="gold">Warm Gold Pulse</option>
-                <option value="beacon">High-Contrast Beacon</option>
-                <option value="rain">Gentle Rain Ripple</option>
-              </select>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" id="alarm-haptic" name="haptic" checked>
-              Haptic vibration when supported
-            </label>
-            <button type="submit" class="btn btn-solid">Save alarm</button>
-          </form>
-
-          <div class="timer-card card">
-            <p class="eyebrow">Quick visual timers</p>
-            <h3>One-tap countdowns</h3>
-            <div class="timer-quick" id="timer-quick">
-              <button type="button" class="btn" data-mins="5">5m</button>
-              <button type="button" class="btn" data-mins="10">10m</button>
-              <button type="button" class="btn" data-mins="15">15m</button>
-              <button type="button" class="btn" data-mins="30">30m</button>
-            </div>
-            <form class="timer-custom" id="timer-form">
-              <label>Custom minutes
-                <input type="number" id="timer-mins" min="1" max="180" value="2" required>
-              </label>
-              <label>Reminder label
-                <input type="text" id="timer-label" maxlength="48" placeholder="Oven check">
-              </label>
-              <button type="submit" class="btn btn-solid">Start reminder</button>
-            </form>
-            <div class="live-timers" id="live-timers" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <div class="alarm-list-head">
-          <h3>Saved alarms</h3>
-          <p class="note">Stored on this device. Starter examples are ready to test.</p>
-        </div>
-        <div class="alarm-list" id="alarm-list"></div>
-      </div>
-    </section>
-
-    <section class="section levon-story" id="story" aria-labelledby="story-title">
-      <div class="wrap split">
-        <div>
-          <p class="chapter">The rain</p>
-          <p class="eyebrow">I Can’t Hear the Rain</p>
-          <h2 id="story-title">Levon hears what the house cannot say out loud.</h2>
-          <p class="lead">Gabriel lost his hearing when six airbags went off. The first sounds to go were the small ones: rain, a kettle, a knock. Levon is the dog who will bring those sounds back as a nudge, a look, a presence at the door.</p>
-          <p>Levon AI is the same promise in software. It does not replace a hearing dog. It keeps watch in light and vibration until the real Levon is home.</p>
-          <p><a href="../#story">Read Gabriel’s story</a></p>
-        </div>
-        <figure class="frame">
-          <picture>
-            <source srcset="../assets/embroidered-sunset.webp" type="image/webp">
-            <img src="../assets/embroidered-sunset.jpg" alt="Embroidered sunset-road artwork showing a person and dog heading toward the horizon" width="1100" height="469">
-          </picture>
-          <figcaption class="note">A Real Life Begins · Gabriel and the road ahead.</figcaption>
-        </figure>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <img src="../assets/tees/dpt-mark.svg" alt="" width="44" height="44">
-        <p>Levon AI · The Dog Pack Company · Las Vegas, Nevada</p>
-      </div>
-      <p>Sound made visible. Every dog needs a pack.</p>
-      <p>© <span id="year">2026</span> The Dog Pack Company</p>
-    </div>
-  </footer>
-
-  <div class="hud-backdrop" id="hud-backdrop" hidden></div>
-  <div class="compass-hud frame" id="compass-hud" role="dialog" aria-modal="true" aria-labelledby="hud-title" hidden>
-    <div class="hud-head">
-      <div>
-        <p class="eyebrow">Audio Awareness Compass</p>
-        <h2 id="hud-title">Full-focus radar</h2>
-      </div>
-      <button type="button" class="btn" id="hud-close">Close</button>
-    </div>
-    <div class="hud-grid">
-      <div class="hud-radar">
-        <canvas id="compass-hud-canvas" width="520" height="520" aria-label="Enlarged directional audio radar"></canvas>
-        <canvas id="spectrum-canvas" width="520" height="92" aria-label="Live frequency spectrum"></canvas>
-        <p class="hud-readout">
-          <strong id="hud-label">Quiet</strong>
-          <span id="hud-meta">Direction — · 0 dB · Simulator</span>
-        </p>
-      </div>
-      <div class="hud-side">
-        <div class="eq-board compact" id="eq-board-hud">
-          <div class="eq-board-head">
-            <div>
-              <p class="eyebrow">Studio board</p>
-              <h3 id="eq-heading-hud">EQ &amp; Mic Sensitivity</h3>
-            </div>
-            <p class="eq-active-preset" data-eq-preset-label>Speech Focus</p>
-          </div>
-          <div class="eq-presets" role="group" aria-label="HUD EQ presets">
-            <button type="button" class="eq-preset" data-preset="speech" aria-pressed="true">Speech Focus</button>
-            <button type="button" class="eq-preset" data-preset="high" aria-pressed="false">High Sensitivity</button>
-            <button type="button" class="eq-preset" data-preset="alarms" aria-pressed="false">Alarms &amp; Doorbells</button>
-            <button type="button" class="eq-preset" data-preset="flat" aria-pressed="false">Flat</button>
-            <button type="button" class="eq-reset" data-eq-reset>Reset</button>
-          </div>
-          <div class="eq-controls">
-            <label class="eq-slider">
-              <span class="eq-slider-top">
-                <span>Mic Sensitivity</span>
-                <strong data-eq-gain-readout>3.0× · +9.5 dB</strong>
-              </span>
-              <input type="range" data-eq-gain min="0.5" max="8" step="0.1" value="3">
-            </label>
-            <div class="eq-peak">
-              <div class="eq-slider-top">
-                <span>Input level</span>
-                <strong data-eq-peak-readout>0%</strong>
-              </div>
-              <div class="eq-peak-track" aria-hidden="true"><span data-eq-peak-fill></span></div>
-              <span class="eq-peak-clip" data-eq-clip hidden>Clip</span>
-            </div>
-            <label class="eq-slider">
-              <span class="eq-slider-top">
-                <span>Noise Gate / Floor</span>
-                <strong data-eq-gate-readout>9%</strong>
-              </span>
-              <input type="range" data-eq-gate min="0" max="40" step="1" value="9">
-            </label>
-            <label class="eq-slider">
-              <span class="eq-slider-top">
-                <span>Meter Smoothing</span>
-                <strong data-eq-smooth-readout>0.55 · Balanced</strong>
-              </span>
-              <input type="range" data-eq-smooth min="0.35" max="0.90" step="0.01" value="0.55">
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-eq-cleanup>
-              Browser Noise Cleanup
-            </label>
-          </div>
-          <div class="eq-faders" role="group" aria-label="HUD 5-band graphic EQ">
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="0">-4 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="0"></span>
-                <input type="range" min="-12" max="12" step="1" value="-4" data-eq-band="0" aria-label="HUD 100 Hz Low and Rumble">
-              </div>
-              <span class="eq-fader-freq">100 Hz</span>
-              <span class="eq-fader-name">Low</span>
-            </div>
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="1">-1 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="1"></span>
-                <input type="range" min="-12" max="12" step="1" value="-1" data-eq-band="1" aria-label="HUD 300 Hz Warmth">
-              </div>
-              <span class="eq-fader-freq">300 Hz</span>
-              <span class="eq-fader-name">Warmth</span>
-            </div>
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="2">+3 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="2"></span>
-                <input type="range" min="-12" max="12" step="1" value="3" data-eq-band="2" aria-label="HUD 1 kHz Voice">
-              </div>
-              <span class="eq-fader-freq">1 kHz</span>
-              <span class="eq-fader-name">Voice</span>
-            </div>
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="3">+4 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="3"></span>
-                <input type="range" min="-12" max="12" step="1" value="4" data-eq-band="3" aria-label="HUD 3.5 kHz Clarity">
-              </div>
-              <span class="eq-fader-freq">3.5 kHz</span>
-              <span class="eq-fader-name">Clarity</span>
-            </div>
-            <div class="eq-fader">
-              <span class="eq-fader-db" data-eq-db="4">+1 dB</span>
-              <div class="eq-fader-well">
-                <span class="eq-fader-level" data-eq-level="4"></span>
-                <input type="range" min="-12" max="12" step="1" value="1" data-eq-band="4" aria-label="HUD 8 kHz Alerts">
-              </div>
-              <span class="eq-fader-freq">8 kHz</span>
-              <span class="eq-fader-name">Alerts</span>
-            </div>
-          </div>
-        </div>
-        <label class="check-row">
-          <input type="checkbox" id="flash-toggle" checked>
-          Urgent-alert visual flash
-        </label>
-        <p class="eyebrow">Simulator</p>
-        <div class="sound-grid compact" id="hud-sound-grid">
-          <button type="button" class="sound-btn" data-sound="doorbell">Doorbell</button>
-          <button type="button" class="sound-btn" data-sound="smoke">Smoke Alarm</button>
-          <button type="button" class="sound-btn" data-sound="siren">Emergency Siren</button>
-          <button type="button" class="sound-btn" data-sound="knock">Knock at Door</button>
-          <button type="button" class="sound-btn" data-sound="bark">Dog Bark</button>
-          <button type="button" class="sound-btn" data-sound="name">Name Called</button>
-          <button type="button" class="sound-btn" data-sound="horn">Car Horn</button>
-          <button type="button" class="sound-btn" data-sound="rain">Rain &amp; Thunder</button>
-        </div>
-        <div class="dir-grid compact" id="hud-dir-grid">
-          <button type="button" class="dir-btn" data-dir="N" aria-pressed="true">N</button>
-          <button type="button" class="dir-btn" data-dir="NE" aria-pressed="false">NE</button>
-          <button type="button" class="dir-btn" data-dir="E" aria-pressed="false">E</button>
-          <button type="button" class="dir-btn" data-dir="SE" aria-pressed="false">SE</button>
-          <button type="button" class="dir-btn" data-dir="S" aria-pressed="false">S</button>
-          <button type="button" class="dir-btn" data-dir="SW" aria-pressed="false">SW</button>
-          <button type="button" class="dir-btn" data-dir="W" aria-pressed="false">W</button>
-          <button type="button" class="dir-btn" data-dir="NW" aria-pressed="false">NW</button>
-          <button type="button" class="dir-btn" data-dir="random" aria-pressed="false">Rnd</button>
-        </div>
-        <p class="eyebrow">Sound Event Log</p>
-        <ol class="event-log" id="event-log" aria-live="polite"></ol>
-      </div>
-    </div>
-  </div>
-
   <div class="visual-alert" id="visual-alert" hidden role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-copy">
-    <div class="alert-card frame">
-      <p class="eyebrow" id="alert-kicker">Visual alert</p>
+    <div class="alert-card">
+      <p class="alert-kicker" id="alert-kicker">Visual alert</p>
       <h2 id="alert-title">Alarm</h2>
       <p id="alert-copy">A silent visual alarm is firing.</p>
-      <button type="button" class="btn btn-solid" id="alert-dismiss">Dismiss alert</button>
+      <button type="button" class="dismiss-btn" id="alert-dismiss">Dismiss</button>
     </div>
   </div>
 
-  <div class="sr-live" id="sr-live" aria-live="assertive"></div>
+  <p class="mic-status" id="mic-status" hidden>Microphone is off.</p>
+  <p class="sr-live" id="sr-live" aria-live="assertive"></p>
+  <span id="mic-fallback" hidden></span>
 
-  <script src="../js/levon.js?v=levon2"></script>
+  <script src="../js/levon.js?v=levon3"></script>
 </body>
 </html>
