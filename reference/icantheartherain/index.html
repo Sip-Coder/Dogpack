@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21191a">
+  <meta name="description" content="I Can’t Hear the Rain — Gabriel’s story, upcoming podcast, hearing-dog journey, and Dogs for Better Lives fundraiser.">
+  <title>I Can’t Hear the Rain — A Real Life Begins</title>
+  <link rel="canonical" href="https://icantheartherain.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="I Can’t Hear the Rain">
+  <meta property="og:url" content="https://icantheartherain.com/">
+  <meta property="og:title" content="I Can’t Hear the Rain — A Real Life Begins">
+  <meta property="og:description" content="Gabriel’s story, upcoming podcast, hearing-dog journey, and Dogs for Better Lives fundraiser.">
+  <meta property="og:image" content="https://icantheartherain.com/assets/i-cant-hear-the-rain-sunset.jpg">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="655">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/gabriel-dog-sunset-favicon-v22.png">
+  <link rel="icon" type="image/x-icon" href="/favicon-v22.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root{--ink:#f8f1e9;--muted:#c9b8ad;--night:#21191a;--deep:#2d2021;--wine:#4a2928;--rose:#d99d89;--amber:#eab96a;--rust:#a94e35;--paper:#f1e6d9;--dark:#261e1d}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--night);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+    header{position:absolute;z-index:5;top:0;left:0;right:0;padding:21px 0;background:linear-gradient(180deg,rgba(20,16,17,.76),transparent)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;font-family:Arial,sans-serif}
+    .brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-decoration:none}
+    .nav-links{display:flex;align-items:center;gap:26px}
+    .nav-links a{font-size:12px;letter-spacing:.09em;text-decoration:none;color:#fff7ef}
+    .nav-links a:hover,.text-link:hover{color:var(--amber)}
+    .nav-cta{border:1px solid rgba(255,255,255,.68);border-radius:99px;padding:9px 14px}
+    .hero{background:#312526}
+    .hero-image{display:block;width:100%;height:auto;max-height:780px;object-fit:cover;object-position:center}
+    .hero-intro{padding:42px 0 58px;background:linear-gradient(110deg,#392528,#261d1e 70%)}
+    .hero-copy{display:flex;align-items:end;justify-content:space-between;gap:44px}
+    .eyebrow,.section-label{font:700 10px/1.4 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--amber)}
+    h1{font-size:clamp(35px,5vw,62px);line-height:1.02;letter-spacing:-.035em;font-weight:400;margin:12px 0 0;max-width:670px}
+    .hero-copy p{max-width:410px;margin:0 0 2px;color:#ead8cc;font-size:18px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:3px;background:var(--paper);color:var(--dark);font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+    .button:hover{background:#fff}
+    .button.outline{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.52)}
+    .button.outline:hover{background:rgba(255,255,255,.08)}
+    .button.disabled{opacity:.7;cursor:default}
+    .section{padding:88px 0}
+    .story-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:center}
+    .story-copy p+p{margin-top:18px}
+    .story-copy .inner-thought{display:block;margin:18px 0;text-align:center;font-family:Georgia,serif;font-style:italic;color:var(--amber)}
+    .story-copy .story-ending{margin-top:36px;text-align:center;color:var(--amber);font-size:25px;letter-spacing:.035em}
+    .story-copy .story-coda{margin-top:36px}
+    .story-copy .levon-letter{position:relative;margin:30px 0;padding:26px clamp(18px,4vw,30px) 28px;border-left:2px solid var(--amber);background:rgba(234,185,106,.055);border-radius:0 12px 12px 0;overflow:hidden}
+    .story-copy .levon .slant{display:inline-block;transform:skewX(-9deg)}
+    .story-copy .levon{position:relative;font-family:Georgia,serif;font-style:italic;font-size:17px;color:var(--ink)}
+    .story-copy .paw-mark{position:absolute;left:50%;top:50%;width:min(360px,76%);height:auto;transform:translate(-50%,-50%);fill:#f3d79e;opacity:.2;pointer-events:none}
+    h2{font-weight:400;letter-spacing:-.04em;line-height:1.08;font-size:clamp(34px,4.5vw,56px);margin:12px 0 20px}
+    .lead{font-size:19px;color:#e6d8ce;max-width:680px;margin:0}
+    .story-grid{align-items:stretch}
+    .story-copy-col{align-self:center}
+    .story-side{position:relative}
+    .story-stick{position:sticky;top:40px;height:calc(100vh - 80px);min-height:520px;display:flex;flex-direction:column}
+    .pack-walk{position:relative;flex:1;margin-top:26px}
+    .pack-walk{overflow:hidden}
+    .pack-walk svg{position:absolute;opacity:0;transition:opacity .35s ease-out;will-change:opacity}
+    .pack-walk svg.on{opacity:var(--o)}
+    .pack-walk .jake{fill:var(--amber);--o:.55}
+    .pack-walk .sadie{fill:#8f8784;--o:.5}
+    .pack-walk .levon{fill:#fbf4ea;--o:.62}
+    .pack-walk .mark{--o:.82}
+    .pack-walk .sadie.mark{fill:#b4aca8}
+    .pack-walk-note{margin:10px 0 0;text-align:right;font:italic 13px Georgia,serif;color:var(--muted);opacity:.7}
+    .story-aside{border-left:1px solid var(--rust);padding:10px 0 10px 28px;color:var(--muted);font-size:16px}
+    .story-aside strong{display:block;color:var(--ink);font-size:24px;font-weight:400;margin-bottom:10px}
+    .music{background:linear-gradient(120deg,#392528,#261d1e 72%)}
+    .music-grid{display:grid;grid-template-columns:1fr .9fr;gap:54px;align-items:center}
+    .music .lead{color:#e6d8ce}
+    .music-player{display:block;width:100%;height:175px;border:0;border-radius:12px;background:#21191a}
+    .podcast{background:var(--paper);color:var(--dark)}
+    .podcast .section-label{color:#95503b}
+    .podcast .lead{color:#5f4c45}
+    .podcast-grid{display:grid;grid-template-columns:1fr .75fr;gap:60px;align-items:center}
+    .show-card{padding:30px;background:#e6d7c8;border:1px solid #c9b4a4;position:relative}
+    .show-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--rust),var(--amber))}
+    .show-card .status{font:700 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#96503b}
+    .show-card h3{font-size:26px;line-height:1.15;font-weight:400;margin:10px 0}
+    .show-card p{color:#5f4c45;margin:0}
+    .dog-section{background:linear-gradient(135deg,#2d2021,#241b1c 72%);border-block:1px solid #493536}
+    .dog-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+    .dog-copy p{color:#e6d8ce;font-size:18px}
+    .dog-image{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 60px rgba(0,0,0,.25)}
+    .dog-caption{font:11px Arial,sans-serif;letter-spacing:.08em;color:#cbb9ad;margin-top:10px}
+    .fundraiser{background:#3a2727}
+    .fundraiser-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+    .fund-card{padding:30px;background:rgba(20,15,16,.3);border:1px solid #6a4a45}
+    .fund-card h3{font-size:25px;line-height:1.18;font-weight:400;margin:8px 0 12px}
+    .fund-card p{color:#e0ccc0;margin:0 0 20px}
+    .fund-card .button{margin-top:2px}
+    .fund-card.secondary{background:rgba(255,255,255,.045)}
+    .social{background:#f1e6d9;color:var(--dark)}
+    .social .section-label{color:#95503b}
+    .social .lead{color:#5f4c45}
+    .platforms{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 12px}
+    .platform{display:inline-flex;padding:10px 15px;border:1px solid #c9b8a9;border-radius:99px;font:700 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#453532}
+    .small-note{font:13px Arial,sans-serif;color:#77645a}
+    .merch{background:#1b1718}
+    .merch-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+    .merch-image{display:block;width:100%;height:auto;border:1px solid #453638}
+    .merch .lead{margin-bottom:22px}
+    .footer{padding:28px 0;color:#b9aaa2;font:11px Arial,sans-serif;letter-spacing:.08em;border-top:1px solid #423536}
+    .footer-inner{display:flex;justify-content:space-between;gap:18px}
+    .text-link{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
+    .footer-social{display:flex;align-items:center;gap:10px}
+    .footer-social a{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border:1px solid #80614c;border-radius:50%;color:var(--amber);text-decoration:none;transition:color .2s,border-color .2s,transform .2s}
+    .footer-social a:hover,.footer-social a:focus-visible{color:var(--cream);border-color:var(--amber);transform:translateY(-1px)}
+    .footer-social a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+    .footer-social svg{display:block;width:16px;height:16px;fill:currentColor}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 32px,600px)}
+      header{padding:15px 0}
+      .nav{align-items:flex-start}
+      .brand{max-width:150px;line-height:1.5}
+      .nav-links{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+      .nav-links a{font-size:10px}
+      .nav-links a:nth-child(2){display:none}
+      .nav-cta{padding:7px 10px}
+      .hero-image{min-height:230px;object-fit:cover;object-position:center}
+      .hero-intro{padding:30px 0 38px}
+      .hero-copy,.story-grid,.music-grid,.podcast-grid,.dog-grid,.fundraiser-grid,.merch-grid{display:grid;grid-template-columns:1fr;gap:25px}
+      .hero-copy p{font-size:17px}
+      .section{padding:62px 0}
+      .story-grid,.podcast-grid,.dog-grid,.merch-grid{gap:26px}
+      .story-aside{margin-top:4px}
+      .story-stick{position:static;height:auto;min-height:0}.pack-walk,.pack-walk-note{display:none}
+      .show-card,.fund-card{padding:23px}
+      .dog-image{order:2}
+      .footer-inner{display:block}
+      .footer-inner span{display:block;margin:5px 0}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pw-jake" viewBox="0 0 100 100"><path d="M19.41 73.70L18.40 77.46L17.87 82.18L17.95 82.87L18.21 83.82L20.14 88.82L20.50 89.48L21.05 90.22L22.87 92.29L23.79 93.13L24.86 93.82L26.71 94.77L27.74 95.16L28.97 95.48L30.13 95.66L32.18 95.80L33.62 95.72L36.15 94.96L39.16 93.78L40.18 93.26L42.30 91.92L43.54 91.43L44.90 91.31L46.96 91.64L48.12 91.68L49.14 91.51L51.33 90.87L52.84 90.74L54.21 90.82L55.44 91.05L58.72 92.04L59.82 92.53L62.28 93.97L65.22 95.16L66.52 95.55L68.09 95.87L69.32 95.99L71.65 95.97L73.09 95.83L75.07 95.41L76.10 95.07L77.53 94.28L78.79 93.37L79.61 92.50L82.05 89.16L82.79 87.86L83.17 86.77L83.39 84.23L83.76 81.64L83.69 79.99L83.14 77.26L82.14 74.04L81.54 72.61L80.79 71.45L77.58 68.20L75.43 66.18L74.32 65.39L72.40 64.42L71.55 63.70L71.11 63.09L70.32 61.53L68.28 59.40L66.18 56.26L64.05 53.65L62.66 51.20L61.38 49.81L59.68 48.60L57.22 47.33L56.26 47.07L54.34 46.97L53.66 46.85L51.06 45.81L50.10 45.74L47.85 45.84L47.02 45.98L45.04 46.75L43.26 47.09L42.44 47.36L41.28 47.96L40.15 48.78L39.39 49.56L36.85 52.70L34.86 55.85L34.54 56.53L34.10 57.90L33.67 58.79L31.81 61.51L29.55 63.63L28.26 65.20L27.50 65.98L26.64 66.67L24.57 68.03L21.82 70.56L20.11 72.49L19.65 73.16ZM11.59 31.31L10.70 31.58L9.96 31.99L9.18 32.63L8.21 33.62L7.31 34.64L6.69 35.53L5.67 37.72L5.23 39.23L4.56 42.78L4.46 48.53L4.57 49.62L5.54 53.32L6.16 55.03L8.12 59.06L8.64 59.87L9.13 60.45L10.22 61.46L11.80 62.67L12.82 63.33L13.71 63.77L14.40 63.97L15.22 64.07L16.93 64.07L18.09 63.94L19.32 63.61L20.21 63.25L22.13 62.09L23.45 61.06L25.55 59.07L27.25 57.80L27.98 57.14L28.54 56.46L28.95 55.78L30.18 52.93L31.73 50.90L31.93 50.17L31.87 49.28L31.50 48.05L30.93 46.82L28.58 43.13L26.16 40.59L24.60 38.81L22.75 36.95L21.19 34.99L20.43 34.18L19.12 33.29L15.83 31.77L14.74 31.46L13.58 31.25L12.55 31.20ZM85.19 30.18L83.96 30.30L82.59 30.79L79.72 32.24L78.83 32.88L78.11 33.55L75.30 36.90L72.11 41.48L69.37 44.99L68.75 46.20L68.52 47.57L68.56 48.39L68.77 49.49L69.07 50.58L69.47 51.61L69.95 52.50L71.59 55.03L72.77 57.41L73.40 58.24L74.39 58.95L76.78 60.02L78.97 61.57L80.20 62.24L81.16 62.60L82.05 62.82L84.44 63.12L85.33 63.06L86.56 62.83L87.38 62.56L88.00 62.25L89.34 61.17L91.25 59.37L92.03 58.50L92.55 57.70L93.10 56.60L94.08 54.21L95.35 49.97L95.55 48.46L95.44 45.52L95.04 43.26L94.66 40.18L94.00 37.31L93.66 36.42L93.07 35.26L91.25 32.46L90.66 31.75L89.91 31.14L89.23 30.78L88.48 30.56ZM33.41 5.17L32.66 5.43L31.84 5.89L31.17 6.42L30.29 7.30L26.67 11.46L25.86 12.69L25.12 14.19L23.90 17.89L23.57 19.19L23.34 20.55L23.18 26.71L23.36 28.42L23.68 29.45L25.39 33.48L26.07 34.76L26.75 35.47L28.25 36.40L29.00 37.00L30.77 38.99L31.38 39.56L32.05 39.94L33.55 40.45L35.94 41.52L37.52 42.07L38.61 42.30L40.80 42.59L41.48 42.62L42.17 42.53L43.39 42.04L43.84 41.68L44.13 41.32L44.25 40.97L44.25 40.66L43.69 39.09L43.66 38.61L43.76 38.20L44.39 37.24L46.63 34.76L46.91 34.29L47.08 33.75L47.07 33.14L46.71 31.29L46.92 28.76L46.58 26.23L46.62 23.77L45.87 19.25L44.93 16.11L44.46 14.94L43.10 12.69L41.84 10.16L40.54 8.04L39.86 7.10L39.33 6.59L38.68 6.12L37.24 5.52L36.08 5.22L35.12 5.08L34.10 5.07ZM62.89 4.09L61.80 4.11L60.77 4.30L59.75 4.64L58.79 5.09L57.93 5.66L57.25 6.28L56.02 7.97L55.44 9.27L54.57 12.89L53.04 17.27L52.52 19.73L51.91 21.85L51.73 23.02L51.67 27.53L51.84 28.69L52.56 31.36L52.57 32.11L52.37 33.89L52.44 34.44L52.62 34.92L53.02 35.60L55.14 38.54L56.09 39.57L57.08 40.13L59.88 41.18L60.64 41.34L61.39 41.32L63.78 41.01L65.08 40.70L66.38 40.28L67.13 39.90L67.96 39.32L70.50 37.16L71.11 36.42L73.52 32.73L74.25 31.36L74.69 30.13L75.06 28.42L75.56 26.64L75.71 25.68L75.66 24.32L74.66 17.89L73.84 15.22L72.26 11.66L70.12 8.38L69.37 7.51L68.37 6.63L66.93 5.59L65.49 4.77L64.19 4.29Z"/></symbol><symbol id="pw-sadie" viewBox="0 0 100 100"><path d="M21.64 76.05L21.33 77.18L21.26 78.13L21.73 82.47L22.30 84.67L23.36 87.32L24.03 89.27L25.14 91.15L25.91 92.10L26.42 92.45L27.88 93.16L29.46 94.42L30.37 94.73L32.25 94.71L35.72 94.35L36.97 94.03L38.92 93.32L39.80 92.92L40.52 92.38L40.94 91.90L41.73 90.69L42.21 90.23L43.61 89.47L45.12 88.37L45.78 88.12L47.29 87.84L49.43 86.88L50.19 86.79L51.13 86.80L52.39 86.93L54.47 87.74L57.99 88.63L59.19 89.11L60.70 89.84L61.45 90.28L62.04 90.74L63.70 92.65L64.41 93.32L66.11 94.61L67.37 95.34L68.56 95.74L69.57 95.93L70.89 95.99L71.96 95.86L72.59 95.66L73.28 95.31L75.84 93.62L77.08 92.41L78.88 90.21L79.45 89.33L79.81 88.51L80.15 86.81L80.86 84.23L81.12 82.97L81.17 82.09L81.09 79.32L80.96 78.38L79.58 74.73L79.02 73.78L77.47 72.32L76.67 70.99L76.31 70.56L74.50 69.43L72.31 67.65L71.62 66.96L70.33 65.38L68.82 63.98L67.43 62.91L65.42 62.05L64.90 61.70L64.48 61.29L63.78 60.26L63.18 58.87L62.85 57.55L62.61 55.85L62.36 55.17L61.82 54.43L59.46 51.94L58.75 51.38L57.99 51.01L55.16 49.96L53.71 49.62L52.64 49.58L51.38 49.64L47.80 50.20L43.64 51.62L42.45 52.19L41.60 52.76L41.19 53.15L40.88 53.60L40.19 55.47L39.75 56.36L38.46 58.62L36.51 61.39L35.22 64.16L34.56 65.13L33.88 65.76L33.14 66.23L29.93 67.44L28.86 67.98L25.34 70.38L24.72 70.96L24.17 71.66L23.30 73.28L22.08 75.17ZM14.70 31.49L13.89 31.78L13.13 32.38L11.21 35.15L10.76 36.16L10.31 37.92L9.47 40.62L9.28 41.76L9.05 44.46L8.69 47.11L8.79 47.86L9.41 50.06L9.59 52.77L10.00 54.22L11.36 57.30L12.12 58.50L13.20 59.75L15.33 61.58L16.65 62.43L17.59 62.85L18.91 63.29L19.61 63.41L20.17 63.37L22.06 62.77L23.63 62.52L24.33 62.28L24.95 61.94L26.72 60.69L28.73 59.87L29.63 59.19L30.23 58.43L31.99 55.73L33.31 53.02L34.49 50.94L35.05 49.50L35.16 48.80L35.13 48.11L34.94 47.49L34.57 46.91L33.94 46.22L33.26 45.72L32.82 45.54L32.38 45.46L31.12 45.56L30.56 45.52L29.86 45.28L29.35 44.91L29.15 44.54L29.23 44.24L29.48 44.04L30.51 43.53L30.74 43.29L30.89 42.93L30.91 42.51L30.82 42.07L30.25 41.00L29.62 40.22L28.86 39.49L24.95 36.62L21.05 33.04L20.30 32.51L19.48 32.19L17.59 31.97L15.64 31.49ZM83.85 30.31L83.05 30.48L82.34 31.03L82.00 31.64L81.66 32.99L81.19 33.63L80.71 33.92L79.39 34.40L78.76 34.78L76.93 36.35L74.60 38.04L73.68 38.96L72.98 39.87L72.05 41.38L70.46 43.46L69.86 44.40L68.23 47.29L67.83 48.30L67.71 49.06L67.82 51.38L67.66 53.71L67.78 54.72L68.07 55.54L68.46 56.29L69.38 57.74L70.11 58.66L71.21 59.60L72.84 60.68L74.35 61.82L75.17 62.30L76.24 62.60L77.88 62.62L78.57 62.72L79.20 62.96L80.58 63.71L81.65 63.98L83.16 63.85L83.73 63.67L84.30 63.37L85.18 62.72L86.30 61.71L87.10 60.88L87.60 60.19L88.04 59.31L88.98 56.61L90.42 53.27L91.19 49.56L91.32 48.62L91.32 47.55L91.16 44.84L90.63 42.51L90.24 40.06L89.89 38.99L88.97 36.97L88.12 34.08L87.60 33.15L86.79 32.27L84.89 30.69L84.35 30.41ZM63.91 4.69L62.71 4.60L60.51 4.82L59.44 5.15L58.46 5.79L57.34 7.02L55.80 9.29L55.03 10.92L54.49 12.75L53.96 16.84L53.71 17.78L53.00 19.61L52.77 20.80L52.81 21.75L53.14 23.38L53.21 24.20L52.86 27.09L52.72 29.30L52.74 30.05L53.02 31.81L53.06 32.57L52.69 35.02L52.63 36.09L52.77 37.54L53.45 41.06L53.67 41.53L54.00 41.91L54.42 42.19L54.85 42.34L55.60 42.40L56.54 42.31L61.70 41.25L62.96 40.78L66.05 39.38L66.79 38.96L68.75 37.49L70.89 36.25L71.99 35.29L73.05 34.13L73.78 33.01L74.33 31.18L75.08 29.61L75.31 28.92L75.44 27.72L75.46 24.95L75.31 23.82L74.76 21.49L74.74 18.79L74.38 17.34L73.65 15.39L71.62 11.80L70.47 10.10L69.37 8.72L68.25 7.64L65.73 5.60L64.79 5.01ZM38.17 4.06L37.23 4.22L36.28 4.53L34.33 5.46L33.20 6.19L31.50 7.69L30.65 8.56L28.61 11.49L27.39 13.75L26.80 15.20L26.39 16.46L26.05 17.91L25.40 21.37L25.25 22.63L25.26 23.70L25.83 27.60L26.59 31.00L26.94 32.00L27.59 32.99L29.17 34.56L31.63 36.44L33.64 38.10L34.46 38.61L36.03 39.22L36.77 39.63L37.33 40.11L38.65 41.50L39.24 41.95L39.93 42.25L40.62 42.30L41.38 42.13L42.83 41.41L43.39 41.21L43.96 41.12L45.53 41.16L46.29 41.11L47.11 40.88L47.92 40.45L48.75 39.74L49.20 38.98L49.36 38.17L49.34 36.72L49.15 35.53L48.35 32.82L48.05 30.43L47.79 29.74L47.09 28.35L46.86 27.53L46.92 26.53L47.44 24.83L47.55 24.14L47.57 20.17L47.51 19.48L47.36 18.91L47.01 18.16L45.79 16.21L45.12 14.82L44.91 13.94L44.90 12.31L44.80 11.55L44.47 10.54L43.93 9.47L41.54 6.08L40.65 5.06L39.99 4.54L39.43 4.25L38.80 4.09Z"/></symbol><symbol id="pw-levon" viewBox="-120.5 -16 1497 1497"><path fill-rule="evenodd" d="M1015.5,917.9C1005.5,916.5 988.4,912.6 970.3,907.4C932.4,896.7 921.6,886.4 909.5,850.2C901.4,826.1 896.0,824.0 885.9,841.0C872.2,864.1 851.4,870.8 823.0,861.4C778.1,846.4 765.9,812.3 791.3,772.9C801.7,756.7 810.2,748.2 833.0,731.3C854.0,715.7 861.7,707.0 875.5,682.6C890.8,655.6 929.3,601.9 949.4,579.6C993.9,530.3 1049.5,513.4 1112.8,530.0C1153.2,540.6 1174.9,558.7 1199.8,602.8C1219.2,637.2 1221.5,688.5 1205.8,738.0C1194.6,773.2 1181.6,799.3 1156.5,837.0C1134.4,870.2 1122.5,883.5 1104.6,895.5C1078.7,912.7 1043.0,921.7 1015.5,917.9Z M198.8,869.9C179.8,867.8 155.1,853.8 114.0,822.1C87.4,801.7 60.1,764.1 50.2,734.3C37.1,695.3 37.7,629.7 51.5,578.3C58.5,552.6 73.1,529.6 100.4,501.3C124.6,476.2 141.9,467.8 169.5,467.7C216.5,467.7 261.4,493.3 298.0,541.0C303.2,547.8 315.9,563.9 326.1,576.7C336.4,589.6 353.3,612.1 363.6,626.8C390.3,664.6 395.7,670.7 416.0,686.7C431.7,699.0 436.5,706.5 436.5,719.0C436.5,732.2 431.6,741.0 412.0,762.9C395.3,781.6 389.7,788.7 381.3,801.5C376.6,808.6 371.1,817.0 369.2,820.0C363.3,828.9 351.4,840.1 343.4,844.3C331.7,850.3 327.3,851.1 299.5,852.0C271.0,853.0 268.0,853.5 243.0,862.3C221.7,869.8 212.0,871.5 198.8,869.9Z M783.1,523.5C774.3,521.5 765.6,517.2 751.5,508.0C744.9,503.7 733.9,496.9 727.0,493.0C692.4,472.9 676.3,455.9 659.5,421.5C643.8,389.4 641.2,367.8 647.5,320.5C648.8,310.6 650.8,292.4 652.0,280.0C655.3,243.7 657.6,232.8 670.9,191.4C675.2,177.7 680.7,160.6 683.0,153.4C702.2,92.5 750.3,57.7 815.5,57.5C846.2,57.5 873.2,66.0 902.0,84.8C943.5,111.9 959.8,134.6 965.5,172.9C967.8,188.0 969.0,225.9 968.0,250.5C967.5,262.1 967.1,282.1 967.1,295.1C967.0,323.7 966.0,333.9 961.6,353.5C959.7,361.8 955.6,379.6 952.5,393.2C936.7,463.1 930.0,474.3 888.2,500.9C859.0,519.5 845.5,523.4 806.1,524.5C793.7,524.9 787.9,524.6 783.1,523.5Z M387.0,479.9C376.2,477.8 329.1,451.2 312.2,437.6C292.8,422.1 278.5,394.8 275.0,366.7C273.3,352.7 270.0,293.8 270.0,276.7C270.0,219.9 280.3,180.7 307.5,134.5C315.8,120.4 323.3,110.5 339.2,92.8C374.4,53.5 381.3,49.7 426.0,44.1C486.0,36.6 499.0,39.8 535.0,71.5C566.7,99.4 576.3,115.5 581.9,150.5C583.0,157.7 585.8,174.8 588.1,188.5C592.9,217.2 593.7,233.5 592.3,265.5C591.8,276.5 591.8,291.2 592.3,300.5C594.4,338.1 593.7,348.3 587.4,373.3C586.0,378.7 582.9,393.1 580.4,405.2C574.0,436.6 568.9,447.5 556.6,455.7C543.0,464.9 530.7,464.4 494.0,453.2C453.8,441.0 442.2,442.8 419.1,465.4C403.4,480.6 399.6,482.4 387.0,479.9Z M260.8,1421.1C243.4,1415.5 224.5,1400.1 200.8,1372.2C175.6,1342.6 163.5,1317.1 156.0,1277.5C150.4,1247.9 152.1,1183.3 159.1,1160.5C166.1,1137.4 182.4,1118.9 204.3,1109.1C213.7,1104.9 229.4,1100.0 254.1,1093.6C307.0,1080.0 330.0,1066.4 363.3,1029.0C387.6,1001.8 395.4,994.5 418.1,977.9C431.1,968.4 439.3,960.3 452.3,944.1C468.1,924.6 499.9,888.2 507.3,881.3C516.2,873.0 526.9,865.9 541.0,858.9C576.3,841.3 599.4,835.8 628.0,838.1C675.7,841.9 699.8,859.5 739.3,919.5C762.2,954.4 770.2,974.6 775.0,1009.5C782.5,1064.8 790.2,1077.1 839.2,1111.9C859.8,1126.5 863.5,1129.6 889.9,1155.0C923.2,1186.9 936.8,1203.7 947.1,1225.4C953.6,1239.3 955.4,1247.0 955.4,1260.5C955.4,1283.0 946.5,1300.6 923.6,1323.4C890.4,1356.6 867.7,1365.5 845.1,1354.4C838.5,1351.2 835.5,1348.7 822.0,1335.0C800.8,1313.6 790.9,1306.6 772.8,1300.6C756.5,1295.1 725.5,1290.6 708.7,1291.2C689.2,1291.9 683.6,1296.3 671.0,1321.0C660.8,1341.0 654.1,1348.7 641.9,1354.5C627.7,1361.2 617.2,1361.2 586.9,1354.6C562.8,1349.3 551.0,1350.2 517.3,1359.6C474.7,1371.5 463.1,1371.9 445.0,1362.4C435.3,1357.3 425.9,1348.2 407.0,1325.5C384.3,1298.2 379.1,1294.4 366.1,1295.2C346.0,1296.4 334.3,1312.7 323.9,1354.1C316.6,1383.6 311.2,1397.4 302.7,1408.1C292.3,1421.2 276.5,1426.1 260.8,1421.1Z"/></symbol></defs></svg>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">I Can’t Hear the Rain</a>
+      <div class="nav-links">
+        <a href="#story">The story</a>
+        <a href="#podcast">Podcast</a>
+        <a href="#hearing-dog">Hearing dog</a>
+        <a href="/shop.html">Shop</a>
+        <a class="nav-cta" href="#support">Support</a>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/i-cant-hear-the-rain-sunset.jpg" alt="A man and dog walk toward the sunset on a road beneath glowing pink, orange, and purple clouds, with the words I Can’t Hear the Rain — A Real Life Begins">
+      <div class="hero-intro">
+        <div class="wrap hero-copy">
+          <div>
+            <div class="eyebrow">Gabriel’s story · podcast · hearing-dog journey</div>
+            <h1 id="hero-title">A real life begins.</h1>
+            <div class="actions">
+              <a class="button" href="#podcast">Explore the podcast</a>
+              <a class="button outline" href="#support">Support the journey</a>
+            </div>
+          </div>
+          <p>A personal story about hearing loss, a dog who makes his life richer, and a new chapter beginning to unfold.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="wrap story-grid">
+        <div>
+          <div class="section-label">Gabriel’s story</div>
+          <h2>I can’t hear the rain.</h2>
+          <div class="story-copy">
+            <p class="lead">That’s the small sound that goes first. Then the doorbell, the oven timer, the smoke alarm. Someone calling my name from the other room. Then you don’t hear the phone ring. You don’t realize the details you’re missing in your favorite song. Then most of the world goes quiet, you would think—except for the tinnitus. It never stops.</p>
+            <p class="lead">On May 25, 2015, on my way to the WSOP (World Series of Poker), I was crossing the New Bridge over the Mississippi in Louisiana when an 18-wheeler pushed my little Mini Cooper into the outside guardrail. My front tire blew, and the car rolled 3 1/2 times before landing upside down.</p>
+            <p class="lead">At the hospital, I was diagnosed with a T3 compression fracture, a burst compression fracture at L1, a cracked sternum, a broken thumb, and a severe traumatic brain injury. The blast of all 6 airbags going off took my hearing.</p>
+            <p class="lead">So now, here I am, over a decade later. I have just moved to Las Vegas. I’m flat broke; I have no job, and I’m just now realizing how bad it is. I am turning 62. I can’t hear. I live in constant pain. And because of the TBI, sometimes I wake up unsure of where I am. The only thing I am sure of is… <span class="inner-thought">“I’m alone”</span></p>
+            <p class="lead">During my first month here, I realized I can’t hear if someone comes into the house or if the smoke alarm goes off. Hell, I don’t even hear the tea kettle whistling.</p>
+            <p class="lead">With my pride in my pocket and my tail between my legs, I went to Health and Welfare. They helped me. They gave me EBT and medical assistance. The wonderful woman behind the desk put her hand on mine and told me, “We’ve got you; you’ll be okay.”</p>
+            <p class="lead">I came home and cried. I had a full meltdown alone at two in the morning, with no one to talk to. So I started talking to my AI. It told me what I needed was a hearing service dog. I had never heard of such a thing, so I reached out to Dogs for Better Lives and started my journey to get one.</p>
+            <p class="lead">As part of this journey, I’ve seen a regular doctor and an audiologist. I’ve also received guidance about my back and brain injury. Since then, I’ve lost 30 pounds and decided to become a hearing aid specialist.</p>
+            <p class="lead">I’ve contacted Nevada Vocational Rehabilitation, hoping they’ll pay for my schooling. And with the help of Dustin Dove and his hearing center, I will have a job!</p>
+            <p class="lead">Then, out of nowhere, I received the news from Dogs for Better Lives: I made the cut! I’m on the list to receive a hearing service dog… <span class="inner-thought">“I am not sure I deserve this.”</span></p>
+            <p class="lead">So, now I’m in a holding pattern. No date. It could be a day, a week, two years — nobody can tell me, and the not-knowing… well, it sucks.</p>
+            <p class="lead">So I’m getting ready. Twelve books stacked by the bed, and I’ll read every one. I’ve printed the handbook and read it twice already. Grass in the backyard. A doggy door cut into the back door for a dog that isn’t here yet. A new vacuum cleaner for hair that doesn’t exist. And a job to get by.</p>
+            <p class="lead">I’m building a home for a dog I haven’t met.</p>
+            <p class="lead">I’m doing it because there’s nobody else in it. No one to say my name from the next room. No one to notice if I don’t get up all day. No one to make sure I eat, or get out.</p>
+            <p class="lead">That’s the part nobody tells you about losing your hearing. The walls move in, and it gets harder and harder to get out.</p>
+            <p class="lead">It’ll be the first thing in this house that needs me. The first thing that hears me. I talk out loud, and now someone will hear it.</p>
+            <p class="lead">This is the last thing I’ve got — the last chance, the last plan, the last door left open.</p>
+            <p class="lead">So I’m doing my part while I wait. Sharing this. Helping Dogs for Better Lives raise money so somebody else can start their own countdown.</p>
+            <div class="levon-letter">
+              <svg class="paw-mark" viewBox="40 34 1176 1397" aria-hidden="true"><mask id="gj-mask" maskUnits="userSpaceOnUse" x="40" y="34" width="1176" height="1397"><rect x="40" y="34" width="1176" height="1397" fill="#fff"/><path transform="translate(571.7 1117.9) scale(0.5336) translate(-393.6 -473.7)" fill="#000" fill-rule="evenodd" d="M314.1,866.9C292.8,865.0 282.0,861.9 260.5,851.4C232.7,837.9 205.1,811.9 193.1,788.2C185.6,773.3 180.0,751.8 180.0,737.6C180.0,695.2 201.1,652.7 238.0,620.6C260.2,601.3 287.6,583.8 306.5,576.7C342.1,563.3 347.7,561.7 361.6,561.6C369.3,561.5 371.1,561.8 372.9,563.4C377.9,567.9 374.2,571.5 360.2,576.0C345.5,580.7 320.6,594.6 306.0,606.3C278.9,628.0 264.3,649.2 252.7,684.0C245.1,706.6 244.2,710.9 243.4,728.5C241.3,773.2 265.5,816.3 302.6,834.0C322.4,843.5 336.0,845.7 355.1,842.5C397.4,835.5 432.3,810.7 455.2,771.4C462.7,758.6 475.6,725.9 479.6,709.7C481.5,701.9 484.6,689.9 486.5,683.0C493.3,658.6 493.7,655.2 495.1,603.6C496.2,559.8 495.9,557.2 489.8,551.4C484.5,546.5 480.9,545.5 462.5,544.0C438.4,542.1 419.5,534.3 406.2,520.9C390.5,505.0 396.7,478.5 415.2,482.5C417.6,483.1 421.6,486.4 430.5,495.4C441.0,505.9 444.2,508.5 455.5,515.2C462.7,519.4 469.8,523.4 471.3,523.9C475.5,525.5 482.7,525.2 486.6,523.4C495.0,519.4 497.0,511.7 497.0,484.0C497.0,454.2 495.4,450.2 477.4,435.4C459.6,420.8 452.8,411.2 452.9,400.8C452.9,385.7 466.5,369.2 477.0,371.5C482.0,372.6 483.3,375.7 482.5,384.4C481.7,393.1 482.9,398.0 486.7,401.0C490.0,403.6 492.3,403.5 495.5,400.8C501.4,395.6 500.5,383.9 493.5,375.1C489.1,369.5 489.0,365.7 493.0,355.2C497.3,343.8 498.4,338.0 497.1,332.0C495.6,325.1 493.4,321.1 490.4,320.0C485.8,318.2 482.8,320.9 477.0,332.0C472.1,341.2 470.4,343.3 458.1,355.5C437.0,376.1 409.4,400.0 396.5,408.9C385.4,416.5 364.3,427.6 354.5,431.0C342.1,435.3 320.4,440.6 308.6,442.0C296.0,443.6 267.0,442.8 258.0,440.5C225.1,432.4 209.8,423.9 188.5,401.9C164.9,377.6 155.8,350.3 159.0,313.3C160.2,299.9 162.1,288.7 164.4,282.3C167.3,274.3 179.5,250.2 184.0,243.5C186.5,239.7 190.4,233.6 192.5,230.0C205.8,207.7 215.1,195.2 230.3,179.2C262.3,145.4 287.6,126.3 320.0,111.5C327.4,108.1 335.8,104.2 338.6,102.7C346.5,98.7 384.4,85.9 392.9,84.5C397.1,83.8 407.0,82.9 415.0,82.5C423.0,82.2 438.2,81.2 448.7,80.4C476.4,78.4 492.2,80.3 506.0,87.6C537.2,103.9 544.1,133.2 523.8,162.1C519.4,168.5 507.2,179.0 498.3,184.1C480.1,194.6 462.0,192.7 462.0,180.3C462.0,175.3 463.4,172.7 470.8,164.3C482.0,151.6 485.9,141.0 484.7,127.5C483.2,111.7 470.4,97.9 453.9,94.1C444.6,91.9 417.7,93.7 402.4,97.5C398.6,98.5 389.3,101.9 381.8,105.1C374.3,108.4 367.8,111.0 367.5,111.0C365.4,111.0 351.6,119.0 341.4,126.0C277.5,170.2 234.9,226.9 226.9,278.4C225.3,288.3 226.3,327.4 228.4,336.3C230.4,345.0 235.9,358.5 241.1,367.4C247.2,377.7 262.8,393.1 271.1,396.9C284.1,403.0 300.3,405.2 322.4,403.8C357.9,401.6 379.5,392.3 412.3,365.2C419.2,359.5 426.6,351.6 450.7,324.3C454.2,320.3 460.7,314.7 465.9,311.1C475.8,304.3 478.5,300.7 477.5,295.9C475.9,288.6 467.3,283.1 454.3,280.9C448.3,279.9 445.1,280.1 430.4,282.1C408.1,285.1 369.7,285.5 363.9,282.8C354.4,278.3 350.9,267.8 356.6,261.1C362.2,254.4 371.1,253.7 396.2,257.9C445.8,266.2 446.7,266.3 462.8,265.1C479.9,263.8 486.0,262.5 498.8,257.5C510.3,253.1 541.1,245.0 546.6,245.0C549.7,245.0 551.4,245.6 553.4,247.6C557.2,251.4 556.9,256.3 552.1,267.4C547.0,279.3 545.3,285.5 543.9,297.0C540.1,328.9 543.5,335.9 564.1,338.1C574.1,339.1 577.4,339.8 593.2,344.0C617.9,350.6 625.2,356.2 625.2,368.1C625.2,380.6 612.6,387.0 602.4,379.7C600.5,378.4 596.1,374.0 592.6,369.9C589.1,365.8 584.3,361.1 582.0,359.5C573.0,353.3 559.6,355.8 551.5,365.3C546.0,371.7 544.9,377.0 545.0,395.3C545.0,416.6 546.4,422.2 553.0,428.7C558.2,433.8 574.0,441.8 589.7,447.4C612.1,455.3 621.7,461.3 628.1,471.1C638.5,486.9 637.8,498.6 625.5,514.8C616.3,527.0 594.2,539.2 573.6,543.5C554.4,547.5 549.1,552.2 548.4,566.0C548.2,569.6 547.3,588.5 546.4,608.0C545.6,627.5 544.5,646.9 544.0,651.0C541.4,672.7 538.8,688.4 536.7,696.5C535.3,701.5 532.8,710.9 531.1,717.5C525.9,736.8 524.1,741.6 515.5,758.5C494.4,800.2 461.0,833.0 420.5,851.8C396.6,862.9 384.1,865.6 350.0,867.0C325.9,868.0 327.0,868.0 314.1,866.9Z M576.7,522.1C582.2,519.4 592.6,509.6 596.2,504.1C601.8,495.2 599.5,485.4 589.6,475.4C575.4,461.3 557.3,460.5 550.9,473.8C548.9,477.8 548.5,480.5 548.2,491.9C547.6,511.9 550.1,519.9 558.5,523.7C562.6,525.5 571.6,524.8 576.7,522.1Z"/></mask><path d="M1016,918C1005,917 988,913 970,907C932,897 922,886 909,850C901,826 896,824 886,841C872,864 851,871 823,861C778,846 766,812 791,773C802,757 810,748 833,731C854,716 862,707 875,683C891,656 929,602 949,580C994,530 1049,513 1113,530C1153,541 1175,559 1200,603C1219,637 1222,689 1206,738C1195,773 1182,799 1156,837C1134,870 1123,884 1105,895C1079,913 1043,922 1016,918Z M199,870C180,868 155,854 114,822C87,802 60,764 50,734C37,695 38,630 52,578C58,553 73,530 100,501C125,476 142,468 170,468C217,468 261,493 298,541C303,548 316,564 326,577C336,590 353,612 364,627C390,665 396,671 416,687C432,699 436,706 436,719C437,732 432,741 412,763C395,782 390,789 381,802C377,809 371,817 369,820C363,829 351,840 343,844C332,850 327,851 300,852C271,853 268,854 243,862C222,870 212,871 199,870Z M783,524C774,522 766,517 752,508C745,504 734,497 727,493C692,473 676,456 659,422C644,389 641,368 648,320C649,311 651,292 652,280C655,244 658,233 671,191C675,178 681,161 683,153C702,92 750,58 816,58C846,57 873,66 902,85C944,112 960,135 966,173C968,188 969,226 968,250C967,262 967,282 967,295C967,324 966,334 962,354C960,362 956,380 953,393C937,463 930,474 888,501C859,520 846,523 806,525C794,525 788,525 783,524Z M387,480C376,478 329,451 312,438C293,422 279,395 275,367C273,353 270,294 270,277C270,220 280,181 307,134C316,120 323,110 339,93C374,54 381,50 426,44C486,37 499,40 535,72C567,99 576,116 582,150C583,158 586,175 588,188C593,217 594,233 592,266C592,277 592,291 592,300C594,338 594,348 587,373C586,379 583,393 580,405C574,437 569,447 557,456C543,465 531,464 494,453C454,441 442,443 419,465C403,481 400,482 387,480Z"/><path mask="url(#gj-mask)" d="M261,1421C243,1416 225,1400 201,1372C176,1343 164,1317 156,1278C150,1248 152,1183 159,1160C166,1137 182,1119 204,1109C214,1105 229,1100 254,1094C307,1080 330,1066 363,1029C388,1002 395,995 418,978C431,968 439,960 452,944C468,925 500,888 507,881C516,873 527,866 541,859C576,841 599,836 628,838C676,842 700,860 739,920C762,954 770,975 775,1010C782,1065 790,1077 839,1112C860,1126 863,1130 890,1155C923,1187 937,1204 947,1225C954,1239 955,1247 955,1260C955,1283 947,1301 924,1323C890,1357 868,1366 845,1354C838,1351 836,1349 822,1335C801,1314 791,1307 773,1301C757,1295 725,1291 709,1291C689,1292 684,1296 671,1321C661,1341 654,1349 642,1354C628,1361 617,1361 587,1355C563,1349 551,1350 517,1360C475,1371 463,1372 445,1362C435,1357 426,1348 407,1325C384,1298 379,1294 366,1295C346,1296 334,1313 324,1354C317,1384 311,1397 303,1408C292,1421 276,1426 261,1421Z"/></svg>
+            <p class="lead levon">He’s waiting, and he’s no good at it. He never was. He’s bought the books, cut a hole in the back door, put grass where the rocks were — all of it for a dog he hasn’t met. That’s how he loves. He builds.</p>
+            <p class="lead levon">Jake, Sadie, and me. We had a good run, and we all left too early, especially me. He still says our names every night before he goes to bed, and talks out loud in an empty kitchen like one of us might answer.</p>
+            <p class="lead levon">He’s broken and being alone is killing him. Nobody says that part out loud. He doesn’t need fixing. He needs a reason to get up at seven.</p>
+            <p class="lead levon">So whoever you are, coming next — he built you a home before he ever knew your name. Be good to him. He’s got less left than he lets on.</p>
+            <p class="lead levon">And don’t worry — I’ll be at the front door to greet you and introduce you to my dad and your new best friend.</p>
+            <p class="lead levon">We miss you too, Dad.<br>Love, Levon, Jake, Sadie and the rest of the pack.</p>
+            </div>
+            <p class="lead">My life didn’t restart the moment I got the news. It will start the morning the door opens and I know, without looking, who’s at the door.</p>
+            <p class="lead"><span class="inner-thought">“I’ve done enough looking back. From here, everything is looking forward —</span></p>
+            <p class="story-ending">A Real Life Begins</p>
+            <p class="lead story-coda">There’s a song under this. Press play. It says the rest better than I can.</p>
+          </div>
+        </div>
+        <div class="story-side">
+          <div class="story-stick">
+            <aside class="story-aside">
+              <strong>A real life begins.</strong>
+              This project brings together Gabriel’s personal story, an upcoming podcast, and his journey toward a hearing assistance dog.
+            </aside>
+            <div class="pack-walk" aria-hidden="true"></div>
+            <p class="pack-walk-note" aria-hidden="true">Jake, Sadie Ann and Levon</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section music" id="music">
+      <div class="wrap music-grid">
+        <div>
+          <div class="section-label">A song for the journey</div>
+          <h2>Waiting for My Real Life to Begin.</h2>
+          <p class="lead">A song Gabriel chose for this next chapter. Press play to listen through Apple Music.</p>
+          <p class="small-note">Apple Music subscribers can hear the full track; other visitors may hear a preview.</p>
+        </div>
+        <iframe class="music-player" title="Apple Music player: Waiting for My Real Life to Begin (Album Version) by Colin Hay" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" src="https://embed.music.apple.com/us/song/65116322"></iframe>
+      </div>
+    </section>
+
+    <section class="section podcast" id="podcast">
+      <div class="wrap podcast-grid">
+        <div>
+          <div class="section-label">The podcast</div>
+          <h2>Stories worth sitting with.</h2>
+          <p class="lead">Gabriel is creating a podcast under the name <em>I Can’t Hear the Rain</em>—a space to share his perspective, talk about what changes with hearing loss, and explore what a new beginning can look like.</p>
+        </div>
+        <div class="show-card">
+          <span class="status">In the works</span>
+          <h3>The first episode is on its way.</h3>
+          <p>Listening links and new episode announcements will be added here when the show is ready to launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dog-section" id="hearing-dog">
+      <div class="wrap dog-grid">
+        <div class="dog-copy">
+          <div class="section-label">A companion for the road ahead</div>
+          <h2>More awareness. More confidence. More life together.</h2>
+          <p>A trained hearing assistance dog can alert a person to important sounds in daily life. Gabriel is working toward this next chapter and sharing the Dogs for Better Lives program with his community.</p>
+          <a class="text-link" href="https://dogsforbetterlives.org/hearing-dogs/" target="_blank" rel="noopener noreferrer">Learn about Dogs for Better Lives hearing dogs ↗</a>
+        </div>
+        <div>
+          <img class="dog-image" src="assets/embroidered-sunset-preview.jpg" alt="Embroidered sunset-road artwork showing a person and dog heading toward the horizon">
+          <div class="dog-caption">The sunset road artwork is part of Gabriel’s “A Real Life Begins” story.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fundraiser" id="support">
+      <div class="wrap">
+        <div class="section-label">Be part of the next chapter</div>
+        <h2>Support hearing-dog work and Gabriel’s journey.</h2>
+        <p class="lead">Gabriel is fundraising in connection with Dogs for Better Lives and the path toward a hearing assistance dog. We’ll make the destination of each contribution clear, so supporters know whether they’re giving to the organization or to Gabriel’s personal campaign.</p>
+        <div class="fundraiser-grid">
+          <article class="fund-card">
+            <div class="eyebrow">Support the organization</div>
+            <h3>Dogs for Better Lives</h3>
+            <p>Explore the hearing-dog program, or make a gift through the organization’s official giving page.</p>
+            <a class="button" href="https://support.dogsforbetterlives.org/site/SPageNavigator/give.html" target="_blank" rel="noopener noreferrer">Visit official giving page ↗</a>
+          </article>
+          <article class="fund-card secondary">
+            <div class="eyebrow">Gabriel’s personal fundraiser</div>
+            <h3>Help Gabriel hear the world around him again.</h3>
+            <p>The direct link to Gabriel’s fundraiser will be added here as soon as it’s available.</p>
+            <span class="button disabled" aria-disabled="true">Fundraiser link coming soon</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section social" id="connect">
+      <div class="wrap">
+        <div class="section-label">Follow along</div>
+        <h2>Follow Gabriel's Journey</h2>
+        <p class="lead">Stay connected as Gabriel shares his story, podcast updates, and his journey toward a hearing assistance dog. Follow along on your favorite social media platform.</p>
+        <div class="platforms" aria-label="Social platforms">
+          <a class="platform" href="https://www.instagram.com/areallifebegins/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="platform" href="https://www.facebook.com/profile.php?id=61593213784039" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a class="platform" href="https://www.tiktok.com/@areallifebegins" target="_blank" rel="noopener noreferrer" aria-label="Gabriel on TikTok">TikTok ↗</a><a class="platform" href="https://www.youtube.com/@icantheartherain" target="_blank" rel="noopener noreferrer" aria-label="Gabriel on YouTube">YouTube ↗</a><a class="platform" href="https://x.com/ARealLifeBegins" target="_blank" rel="noopener noreferrer">X ↗</a>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section merch" id="merch">
+      <div class="wrap merch-grid">
+        <div>
+          <div class="section-label">Carry the story with you</div>
+          <h2>Artwork, magnets, and more.</h2>
+          <p class="lead">The sunset-road design is becoming a keepsake, with magnets and other merchandise in the works. Shop details will appear here when they’re ready.</p>
+          <a class="button" href="#top">Back to the beginning <span aria-hidden="true">↑</span></a>
+        </div>
+        <img class="merch-image" src="assets/i-cant-hear-the-rain-sunset.jpg" alt="I Can’t Hear the Rain — A Real Life Begins sunset artwork with glowing clouds, a road, Gabriel, and his dog">
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner"><span>© <span id="year">2026</span> I Can’t Hear the Rain</span><span>A real life begins.</span><div class="footer-social" aria-label="Social media"><a href="https://www.youtube.com/@icantheartherain" target="_blank" rel="noopener noreferrer" aria-label="Gabriel on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.8.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.8-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a><a href="https://www.tiktok.com/@areallifebegins" target="_blank" rel="noopener noreferrer" aria-label="Gabriel on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.3V2h-3.4v13.7a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.4a6.4 6.4 0 1 0 5.4 6.3V8.7a8.1 8.1 0 0 0 4.7 1.5V6.8c-.3 0-.6 0-.9-.1Z"/></svg></a></div><span><a class="text-link" href="#connect">Follow the journey</a></span></div>
+  </footer>
+  <script>
+    /* Extra slant for Levon's letter: lean each word a little further than the italic face does. */
+    document.querySelectorAll('.levon').forEach(function(p){
+      Array.prototype.slice.call(p.childNodes).forEach(function(n){
+        if(n.nodeType!==3)return;
+        var f=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t)return;
+          if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}
+          var w=document.createElement('span');w.className='slant';w.textContent=t;f.appendChild(w);
+        });
+        p.replaceChild(f,n);
+      });
+    });
+  </script>
+  <script>
+  (function(){
+    var box=document.querySelector('.pack-walk');if(!box)return;
+    var NS='http://www.w3.org/2000/svg',R=Math.random,PI=Math.PI;
+    function rnd(a,b){return a+R()*(b-a)}
+    // smooth curve through control points (Catmull-Rom)
+    function curve(pts,n){var out=[];for(var i=0;i<pts.length-1;i++){var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+      for(var k=0;k<n;k++){var t=k/n,t2=t*t,t3=t2*t;out.push([
+        .5*(2*p1[0]+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+        .5*(2*p1[1]+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)])}}
+      out.push(pts[pts.length-1]);return out}
+    // walk along a dense line, dropping a print every stride, left/right like real feet
+    function steps(line,base,tag){var out=[],acc=0,side=R()<.5?1:-1,stride=base;
+      for(var i=1;i<line.length;i++){var a=line[i-1],b=line[i],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);acc+=d;
+        if(acc>=stride){acc=0;stride=base*rnd(.82,1.18);var ang=Math.atan2(dy,dx),nx=-dy/(d||1),ny=dx/(d||1),off=side*(tag==='mark'?rnd(1.5,3):rnd(6,10));side=-side;
+          out.push({x:b[0]+nx*off+rnd(-3,3),y:b[1]+ny*off+rnd(-3,3),r:ang*180/PI+90+rnd(-14,14)*(tag==='mark'?.5:1),tag:tag})}}
+      return out}
+    function circle(cx,cy,r,a0,dir,turns){var o=[],n=60*turns;for(var i=0;i<=n;i++){var a=a0+dir*2*PI*turns*i/n;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o}
+    function heart(cx,cy,s){var o=[];for(var i=0;i<=120;i++){var t=PI+2*PI*i/120;
+      o.push([cx+s*16*Math.pow(Math.sin(t),3)/17,cy-s*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17])}return o}
+    function drop(p,dog,size,at,hold,fade){setTimeout(function(){if(!alive)return;
+      var el=document.createElementNS(NS,'svg');el.setAttribute('viewBox','0 0 100 100');el.setAttribute('class',dog+(p.tag==='mark'?' mark':''));
+      var u=document.createElementNS(NS,'use');u.setAttribute('href','#pw-'+dog);u.setAttribute('width','100');u.setAttribute('height','100');el.appendChild(u);
+      var sz=size;el.style.width=el.style.height=sz+'px';el.style.left=(p.x-sz/2)+'px';el.style.top=(p.y-sz/2)+'px';
+      el.style.transform='rotate('+p.r.toFixed(1)+'deg)';box.appendChild(el);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on')})});
+      setTimeout(function(){el.style.transition='opacity '+fade+'ms ease-in';el.classList.remove('on');
+        setTimeout(function(){el.remove()},fade+50)},typeof hold==='function'?hold():hold)},at)}
+    function play(list,dog,size,t0,pace,hold,fade){list.forEach(function(p,i){
+      var at=t0+i*pace*rnd(.8,1.2),h=p.tag==='heart'?hold*3.2:p.tag==='roll'?hold*1.3:hold,f=p.tag==='heart'?fade*2.2:fade;
+      if(p.tag==='mark'){(function(at){h=function(){return Math.max(1500,markUntil-at+rnd(-500,500))}})(at);f=4200}else h+=rnd(-300,300);
+      drop(p,dog,SZ[dog],at,h,f)});return t0+list.length*pace}
+    var markUntil=0,SZ={levon:19,sadie:21,jake:23}; // paw size by weight: Levon 60 lb, Sadie Ann 80 lb, Jake 105 lb
+    // Gabriel's GSJ, traced from his own handwriting. Levon walks the G (Garrett, Gabriel), Sadie Ann the S, Jake the J.
+    var GSJ={G:[[800,452],[770,420],[690,425],[600,455],[515,525],[455,615],[430,705],[450,790],[515,870],[600,910],[690,905],[770,860],[825,800],[845,745]],
+      bar:[[650,695],[760,693],[885,690]],
+      J:[[885,690],[884,880],[882,1080],[880,1280],[872,1400],[840,1470],[760,1502],[660,1465],[580,1390],[562,1310],[600,1240],[668,1188]],
+      S:[[1015,845],[930,842],[860,858],[822,885],[855,935],[915,980],[950,1035],[915,1062],[860,1060],[810,1055]]};
+    var alive=false,timer=null;
+    function scene(){
+      var W=box.clientWidth,H=box.clientHeight,m=R()<.5,X=function(x){return m?W-x*W:x*W},Y=function(y){return y*H},r=Math.min(W,H)*rnd(.16,.21);
+      // Levon: bursts in from the side, runs across, does a loop half way up, takes off
+      var cy=Y(rnd(.42,.55)),cx=X(rnd(.45,.6)),a0=m?0:PI;
+      var lev=curve([[X(-.08),Y(rnd(.78,.92))],[X(.22),Y(rnd(.66,.76))],[cx+(m?r:-r)*0,cy+r]],14)
+        .concat(circle(cx,cy,r,PI/2,m?1:-1,1))
+        .concat(curve([[cx,cy+r],[X(.78),Y(rnd(.3,.4))],[X(1.1),Y(rnd(.08,.2))]],14));
+      var t=play(steps(lev,rnd(30,36),'run'),'levon',27,0,150,2600,2200);
+      // Sadie Ann: shows up from the bottom as he leaves, draws a heart, wanders off the top
+      var hx=W*rnd(.42,.58),hy=H*rnd(.38,.5),hs=Math.min(W*.42,H*.26);
+      var sad=curve([[hx+rnd(-30,30),H+20],[hx+rnd(-20,20),hy+hs*1.4],[hx,hy+hs]],14)
+        .concat(heart(hx,hy,hs))
+        .concat(curve([[hx,hy+hs],[hx+(m?-1:1)*hs*1.3,hy+hs*.9],[(m?-1:1)*W*.1+(m?0:W),hy-hs*.2],[m?-40:W+40,Y(.08)]],12));
+      var sSteps=steps(sad,rnd(24,28),'walk'),hi=0;sSteps.forEach(function(p){var d=Math.hypot(p.x-hx,p.y-hy);if(d<hs*1.15&&p.y<hy+hs*1.05)p.tag='heart'});
+      t=play(sSteps,'sadie',25,t-900,210,2600,2600);
+      // Jake: S-curves up through the middle, with a roll in the grass on the way
+      var amp=W*rnd(.26,.34),ph=rnd(0,2*PI),fr=rnd(2.2,3.2),jl=[],ry=rnd(.4,.65);
+      for(var i=0;i<=80;i++){var f=i/80;jl.push([W/2+amp*Math.sin(f*fr*PI+ph)+rnd(-4,4),H+30-(H+60)*f])}
+      var js=steps(jl,rnd(30,34),'run'),k=Math.floor(js.length*ry),c=js[k]||js[0],roll=[];
+      for(var j=0;j<5;j++){var ra=j*2*PI/5+rnd(-.3,.3),rr=rnd(26,40);roll.push({x:c.x+rr*Math.cos(ra),y:c.y+rr*Math.sin(ra),r:rnd(0,360),tag:'roll'})}
+      js=js.slice(0,k).concat(roll,js.slice(k));
+      t=play(js,'jake',29,t-2600,175,2400,2400);
+      // then, slowly, a pattern nobody recognizes at first: the three of them walk Gabriel's mark
+      var sc=Math.min(H*.7/1080,W*.82/585),ox=W/2,oy=H*.52,P=function(q){return [ox+(q[0]-722)*sc,oy+(q[1]-960)*sc]};
+      function stroke(pts,from,to){return {lead:curve([from,P(pts[0])],10),line:curve(pts.map(P),8),tail:curve([P(pts[pts.length-1]),to],10)}}
+      function walkMark(st,dog,size,t0){
+        var lead=steps(st.lead,30,'run'),body=[],tail=steps(st.tail,30,'run');st.lines.forEach(function(l){body=body.concat(steps(l,SZ[dog],'mark'))});
+        body.forEach(function(p){p.x+=rnd(-1.5,1.5);p.y+=rnd(-1.5,1.5)});
+        var t1=play(lead,dog,size,t0,160,1800,1800);t1=play(body,dog,size,t1,190,0,0);return {end:t1,tail:tail}}
+      // order mixed up so you don't see it coming: Jake's J, then half of Levon's G, then Sadie Ann's S, then Levon finishes the G
+      var J=stroke(GSJ.J,[W*.5,-40],[W*rnd(.2,.8),H+40]),S=stroke(GSJ.S.map(function(q){return [885+(q[0]-885)*1.45,955+(q[1]-955)*1.45]}),[W+40,Y(.4)],[W+40,Y(.75)]);
+      var g1=stroke(GSJ.G.slice(0,8),[X(-.1),Y(.15)],[m?W+40:-40,Y(.62)]),g2=stroke(GSJ.G.slice(7),[m?W+40:-40,Y(.8)],[0,0]);
+      g2.lines=[g2.line,curve(GSJ.bar.map(P),8)];g2.tail=curve([P(GSJ.bar[2]),[m?-40:W+40,Y(.1)]],10);
+      J.lines=[J.line];S.lines=[S.line];g1.lines=[g1.line];
+      var start=t+800;markUntil=1e9;
+      var jk=walkMark(J,'jake',29,start);
+      var lv1=walkMark(g1,'levon',27,start+(jk.end-start)*.55);
+      var sd=walkMark(S,'sadie',25,Math.max(jk.end,lv1.end)-600);
+      var lv2=walkMark(g2,'levon',27,sd.end-400);
+      markUntil=lv2.end+5200;
+      play(jk.tail,'jake',29,jk.end,160,1600,1600);play(lv1.tail,'levon',27,lv1.end,150,1600,1600);
+      play(sd.tail,'sadie',25,sd.end,190,1600,1600);play(lv2.tail,'levon',27,lv2.end,150,1600,1600);
+      t=markUntil+4200;
+      timer=setTimeout(function(){if(alive)scene();else timer=null},t+rnd(4500,7000))}
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(still)return;
+    var firstAt=Date.now()+5000;
+    new IntersectionObserver(function(e){alive=e[0].isIntersecting;if(alive&&!timer)timer=setTimeout(function(){if(alive)scene();else timer=null},Math.max(0,firstAt-Date.now()))}).observe(document.getElementById('story'));
+  })();
+  </script>
+</body>
+</html>
