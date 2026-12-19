@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=levon1">
-  <link rel="stylesheet" href="../css/levon.css?v=levon1">
+  <link rel="stylesheet" href="../css/styles.css?v=levon2">
+  <link rel="stylesheet" href="../css/levon.css?v=levon2">
 </head>
 <body class="levon-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -117,7 +117,7 @@
         <p class="chapter">Audio Awareness Compass</p>
         <p class="eyebrow">Direction · intensity · frequency</p>
         <h2 id="compass-title">See where the sound is coming from.</h2>
-        <p class="lead">The compact compass stays in the top-right corner. Tap it to enlarge the HUD. Use the simulator with no permissions, or opt in to live listening.</p>
+        <p class="lead">The compact compass stays in the top-right corner. Tap it to enlarge the HUD. Use the simulator with no permissions, or opt in to live listening. Tune mic sensitivity and the 5-band EQ on the studio board below.</p>
 
         <div class="mode-row" role="tablist" aria-label="Compass mode">
           <button type="button" class="mode-btn" id="mode-sim" role="tab" aria-selected="true" aria-controls="sim-panel">Sound Simulator</button>
@@ -164,13 +164,116 @@
 
             <div id="live-panel" role="tabpanel" aria-labelledby="mode-live" hidden>
               <p class="eyebrow">Opt-in live listening</p>
-              <p>Live mode uses the Web Audio API. Nothing is recorded or uploaded. The compass reads level, frequency bands, and stereo balance when two channels are available.</p>
+              <p>Live mode uses the Web Audio API. Nothing is recorded or uploaded. Speech is pre-amped, then shaped by the 5-band EQ before the compass reads level, frequency bands, and stereo balance when two channels are available.</p>
               <div class="hero-actions">
                 <button type="button" class="btn btn-solid" id="mic-start">Start microphone</button>
                 <button type="button" class="btn" id="mic-stop" disabled>Stop microphone</button>
               </div>
               <p class="note" id="mic-status">Microphone is off. Simulator mode is ready with zero permissions.</p>
               <p class="note" id="mic-fallback" hidden>This microphone is mono. Direction is shown as an omnidirectional intensity pulse until a stereo input is available.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-board frame" id="eq-board">
+          <div class="eq-board-head">
+            <div>
+              <p class="eyebrow">Studio board</p>
+              <h3 id="eq-heading">EQ &amp; Mic Sensitivity</h3>
+              <p class="note">Raise a normal speaking voice, quiet room hum, and shape rumble, warmth, voice, clarity, and alerts. Settings stay on this device.</p>
+            </div>
+            <p class="eq-active-preset" data-eq-preset-label>Speech Focus</p>
+          </div>
+
+          <div class="eq-presets" role="group" aria-label="EQ presets">
+            <button type="button" class="eq-preset" data-preset="speech" aria-pressed="true">Speech Focus</button>
+            <button type="button" class="eq-preset" data-preset="high" aria-pressed="false">High Sensitivity</button>
+            <button type="button" class="eq-preset" data-preset="alarms" aria-pressed="false">Alarms &amp; Doorbells</button>
+            <button type="button" class="eq-preset" data-preset="flat" aria-pressed="false">Flat</button>
+            <button type="button" class="eq-reset" data-eq-reset>Reset</button>
+          </div>
+
+          <div class="eq-controls">
+            <label class="eq-slider">
+              <span class="eq-slider-top">
+                <span>Mic Sensitivity</span>
+                <strong data-eq-gain-readout>3.0× · +9.5 dB</strong>
+              </span>
+              <input type="range" data-eq-gain min="0.5" max="8" step="0.1" value="3" aria-valuemin="0.5" aria-valuemax="8" aria-valuenow="3">
+            </label>
+            <div class="eq-peak">
+              <div class="eq-slider-top">
+                <span>Input level</span>
+                <strong data-eq-peak-readout>0%</strong>
+              </div>
+              <div class="eq-peak-track" aria-hidden="true"><span data-eq-peak-fill></span></div>
+              <span class="eq-peak-clip" data-eq-clip hidden>Clip</span>
+            </div>
+            <label class="eq-slider">
+              <span class="eq-slider-top">
+                <span>Noise Gate / Floor</span>
+                <strong data-eq-gate-readout>9%</strong>
+              </span>
+              <input type="range" data-eq-gate min="0" max="40" step="1" value="9">
+            </label>
+            <label class="eq-slider">
+              <span class="eq-slider-top">
+                <span>Meter Smoothing</span>
+                <strong data-eq-smooth-readout>0.55 · Balanced</strong>
+              </span>
+              <input type="range" data-eq-smooth min="0.35" max="0.90" step="0.01" value="0.55">
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-eq-cleanup>
+              Browser Noise Cleanup
+            </label>
+          </div>
+
+          <div class="eq-faders" role="group" aria-label="5-band graphic EQ">
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="0">-4 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="0"></span>
+                <input type="range" min="-12" max="12" step="1" value="-4" data-eq-band="0" aria-label="100 Hz Low and Rumble">
+              </div>
+              <span class="eq-fader-freq">100 Hz</span>
+              <span class="eq-fader-name">Low / Rumble</span>
+            </div>
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="1">-1 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="1"></span>
+                <input type="range" min="-12" max="12" step="1" value="-1" data-eq-band="1" aria-label="300 Hz Warmth">
+              </div>
+              <span class="eq-fader-freq">300 Hz</span>
+              <span class="eq-fader-name">Warmth</span>
+            </div>
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="2">+3 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="2"></span>
+                <input type="range" min="-12" max="12" step="1" value="3" data-eq-band="2" aria-label="1 kHz Voice">
+              </div>
+              <span class="eq-fader-freq">1 kHz</span>
+              <span class="eq-fader-name">Voice</span>
+            </div>
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="3">+4 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="3"></span>
+                <input type="range" min="-12" max="12" step="1" value="4" data-eq-band="3" aria-label="3.5 kHz Clarity and Speech">
+              </div>
+              <span class="eq-fader-freq">3.5 kHz</span>
+              <span class="eq-fader-name">Clarity</span>
+            </div>
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="4">+1 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="4"></span>
+                <input type="range" min="-12" max="12" step="1" value="1" data-eq-band="4" aria-label="8 kHz Alerts and Chimes">
+              </div>
+              <span class="eq-fader-freq">8 kHz</span>
+              <span class="eq-fader-name">Alerts</span>
             </div>
           </div>
         </div>
@@ -310,9 +413,104 @@
         </p>
       </div>
       <div class="hud-side">
-        <label class="slider-row">Sensitivity
-          <input type="range" id="sensitivity" min="10" max="100" value="62">
-        </label>
+        <div class="eq-board compact" id="eq-board-hud">
+          <div class="eq-board-head">
+            <div>
+              <p class="eyebrow">Studio board</p>
+              <h3 id="eq-heading-hud">EQ &amp; Mic Sensitivity</h3>
+            </div>
+            <p class="eq-active-preset" data-eq-preset-label>Speech Focus</p>
+          </div>
+          <div class="eq-presets" role="group" aria-label="HUD EQ presets">
+            <button type="button" class="eq-preset" data-preset="speech" aria-pressed="true">Speech Focus</button>
+            <button type="button" class="eq-preset" data-preset="high" aria-pressed="false">High Sensitivity</button>
+            <button type="button" class="eq-preset" data-preset="alarms" aria-pressed="false">Alarms &amp; Doorbells</button>
+            <button type="button" class="eq-preset" data-preset="flat" aria-pressed="false">Flat</button>
+            <button type="button" class="eq-reset" data-eq-reset>Reset</button>
+          </div>
+          <div class="eq-controls">
+            <label class="eq-slider">
+              <span class="eq-slider-top">
+                <span>Mic Sensitivity</span>
+                <strong data-eq-gain-readout>3.0× · +9.5 dB</strong>
+              </span>
+              <input type="range" data-eq-gain min="0.5" max="8" step="0.1" value="3">
+            </label>
+            <div class="eq-peak">
+              <div class="eq-slider-top">
+                <span>Input level</span>
+                <strong data-eq-peak-readout>0%</strong>
+              </div>
+              <div class="eq-peak-track" aria-hidden="true"><span data-eq-peak-fill></span></div>
+              <span class="eq-peak-clip" data-eq-clip hidden>Clip</span>
+            </div>
+            <label class="eq-slider">
+              <span class="eq-slider-top">
+                <span>Noise Gate / Floor</span>
+                <strong data-eq-gate-readout>9%</strong>
+              </span>
+              <input type="range" data-eq-gate min="0" max="40" step="1" value="9">
+            </label>
+            <label class="eq-slider">
+              <span class="eq-slider-top">
+                <span>Meter Smoothing</span>
+                <strong data-eq-smooth-readout>0.55 · Balanced</strong>
+              </span>
+              <input type="range" data-eq-smooth min="0.35" max="0.90" step="0.01" value="0.55">
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-eq-cleanup>
+              Browser Noise Cleanup
+            </label>
+          </div>
+          <div class="eq-faders" role="group" aria-label="HUD 5-band graphic EQ">
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="0">-4 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="0"></span>
+                <input type="range" min="-12" max="12" step="1" value="-4" data-eq-band="0" aria-label="HUD 100 Hz Low and Rumble">
+              </div>
+              <span class="eq-fader-freq">100 Hz</span>
+              <span class="eq-fader-name">Low</span>
+            </div>
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="1">-1 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="1"></span>
+                <input type="range" min="-12" max="12" step="1" value="-1" data-eq-band="1" aria-label="HUD 300 Hz Warmth">
+              </div>
+              <span class="eq-fader-freq">300 Hz</span>
+              <span class="eq-fader-name">Warmth</span>
+            </div>
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="2">+3 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="2"></span>
+                <input type="range" min="-12" max="12" step="1" value="3" data-eq-band="2" aria-label="HUD 1 kHz Voice">
+              </div>
+              <span class="eq-fader-freq">1 kHz</span>
+              <span class="eq-fader-name">Voice</span>
+            </div>
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="3">+4 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="3"></span>
+                <input type="range" min="-12" max="12" step="1" value="4" data-eq-band="3" aria-label="HUD 3.5 kHz Clarity">
+              </div>
+              <span class="eq-fader-freq">3.5 kHz</span>
+              <span class="eq-fader-name">Clarity</span>
+            </div>
+            <div class="eq-fader">
+              <span class="eq-fader-db" data-eq-db="4">+1 dB</span>
+              <div class="eq-fader-well">
+                <span class="eq-fader-level" data-eq-level="4"></span>
+                <input type="range" min="-12" max="12" step="1" value="1" data-eq-band="4" aria-label="HUD 8 kHz Alerts">
+              </div>
+              <span class="eq-fader-freq">8 kHz</span>
+              <span class="eq-fader-name">Alerts</span>
+            </div>
+          </div>
+        </div>
         <label class="check-row">
           <input type="checkbox" id="flash-toggle" checked>
           Urgent-alert visual flash
@@ -356,6 +554,6 @@
 
   <div class="sr-live" id="sr-live" aria-live="assertive"></div>
 
-  <script src="../js/levon.js?v=levon1"></script>
+  <script src="../js/levon.js?v=levon2"></script>
 </body>
 </html>
